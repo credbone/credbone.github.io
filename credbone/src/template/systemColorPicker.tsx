@@ -83,18 +83,24 @@ const SystemColorPicker: React.FC<ColorPickerProps> = ({
     data-space="0"
     bottomsheetProps={{
       "data-space": "0",
-
-      "data-scroll": "",
       "data-direction": "column",
       "data-wrap": "no",
       "data-height": "600",
       "data-scrollbar": "none",
     }}
-    content={(closePopover, isBottomSheet) => (
+    // In the sheet the content scrolls in this group, not the frame, so the handle above
+    // the frame isn't clipped. It gets the popover's scrollRef: a swipe down closes the
+    // sheet only when it's scrolled to the top, otherwise it scrolls
+    content={(closePopover, isBottomSheet, scrollRef) => (
       <group
+        ref={scrollRef}
         data-direction="column"
         data-length={isBottomSheet ? undefined : "300"}
-        //  onClick={closePopover}
+        data-scroll=""
+        data-overscroll-behavior="contain"
+        data-wrap="no"
+        data-height="fit"
+        data-scrollbar={isBottomSheet ? "none" : undefined}
       >
         <group
           data-space={isBottomSheet ? "30" : "20"}

@@ -4,20 +4,60 @@ import { HexColorInput, HexColorPicker } from "react-colorful";
 import Popover from "../../components/popover";
 
 import Ripple from "../../components/Ripple";
-import { ArrowDown, Braces, Copy, Link2, Plus, Share } from "lucide-react";
-import CustomSlider from "../../components/inputs/slider";
+// Link2 is for the commented-out Share Link menu item; re-add it if that comes back
+import { ArrowDown, Braces, Copy, Link2Icon, Plus, Share } from "lucide-react";
+import ConfigSlider from "../../components/inputs/ConfigSlider";
+import ConfigSelect, { SelectOption } from "../../components/inputs/ConfigSelect";
+import ConfigSwap from "../../components/inputs/ConfigSwap";
 import { useSnackbar } from "../../components/snackbar/SnackbarContainer";
 import { isMobile } from "react-device-detect";
 import MenuItem from "../../components/MenuItem";
+import TiltedCard from "../../components/TiltedCard";
 
-type InterpolationMethod = "rgb" | "lrgb" | "lab" | "via";
+type InterpolationMethod = "rgb" | "lrgb" | "lab" | "oklch" | "via";
 type DisplayMode = "gradient" | "steps";
+type HueDirection = "shorter" | "longer";
+
+const METHODS: SelectOption[] = [
+  { value: "rgb", name: "RGB", hint: "Direct blend" },
+  { value: "lrgb", name: "LRGB", hint: "Brighter midtones" },
+  { value: "lab", name: "LAB", hint: "Even, perceptual" },
+  { value: "oklch", name: "OKLCH", hint: "Vivid, around the hue wheel" },
+  { value: "via", name: "VIA", hint: "Through gray" },
+];
+
+type ViaColor = "gray" | "white" | "black";
+
+const VIA_COLORS: SelectOption[] = [
+  { value: "gray", name: "Gray", hint: "Muted" },
+  { value: "white", name: "White", hint: "Pastel" },
+  { value: "black", name: "Black", hint: "Deep" },
+];
+
+const VIA_HEX: Record<ViaColor, string> = {
+  gray: "#808080",
+  white: "#ffffff",
+  black: "#000000",
+};
+
+const HUE_DIRECTIONS: SelectOption[] = [
+  { value: "shorter", name: "Shorter" },
+  { value: "longer", name: "Longer" },
+];
+
+const DISPLAY_MODES: SelectOption[] = [
+  { value: "steps", name: "Steps" },
+  { value: "gradient", name: "Gradient" },
+];
 
 const defaultColors = ["#401cce", "#ffbb00"];
 const defaultSteps = 8;
-const defaultMethod = "lab";
+const defaultMethod: InterpolationMethod = "oklch";
 const defaultDisplayMode = "steps";
 const defaultGamma = 1.0;
+const defaultHue: HueDirection = "shorter";
+const defaultContrast = 100;
+const defaultVia: ViaColor = "gray";
 
 
 
@@ -58,6 +98,9 @@ const ColorMixer: React.FC = () => {
     const methodParam = params.get("method");
     const displayModeParam = params.get("mode");
     const gammaParam = params.get("gamma");
+    const hueParam = params.get("hue");
+    const contrastParam = params.get("contrast");
+    const viaParam = params.get("via");
 
     // Validate colors - if any are invalid, return null for all
     let colors: string[] | null = null;
@@ -66,7 +109,7 @@ const ColorMixer: React.FC = () => {
         .split(",")
         .map((c) => (c.startsWith("#") ? c : `#${c}`));
       const allValid = colorArray.every((c) => isValidHexColor(c));
-      if (allValid && colorArray.length >= 2 && colorArray.length <= 4) {
+      if (allValid && colorArray.length >= 2 && colorArray.length <= 5) {
         colors = colorArray;
       }
     }
@@ -81,7 +124,13 @@ const ColorMixer: React.FC = () => {
     }
 
     // Validate method
-    const validMethods: InterpolationMethod[] = ["rgb", "lrgb", "lab", "via"];
+    const validMethods: InterpolationMethod[] = [
+      "rgb",
+      "lrgb",
+      "lab",
+      "oklch",
+      "via",
+    ];
     const method = validMethods.includes(methodParam as InterpolationMethod)
       ? (methodParam as InterpolationMethod)
       : null;
@@ -101,24 +150,48 @@ const ColorMixer: React.FC = () => {
       }
     }
 
+    // Validate hue direction
+    const hue: HueDirection | null =
+      hueParam === "shorter" || hueParam === "longer" ? hueParam : null;
+
+    // Clamp contrast between 50 and 150
+    let contrast: number | null = null;
+    if (contrastParam) {
+      const parsed = parseInt(contrastParam, 10);
+      if (!isNaN(parsed)) contrast = Math.max(50, Math.min(150, parsed));
+    }
+
+    const via: ViaColor | null =
+      viaParam === "gray" || viaParam === "white" || viaParam === "black"
+        ? viaParam
+        : null;
+
     return {
       colors,
       steps,
       method,
       displayMode,
       gamma,
+      hue,
+      contrast,
+      via,
     };
   };
 
   // Initialize state from URL params or defaults
   const initializeState = () => {
     const urlParams = parseUrlParams();
+    const colors = urlParams.colors || defaultColors;
     return {
-      colors: urlParams.colors || defaultColors,
-      steps: urlParams.steps || defaultSteps,
+      colors,
+      // Never fewer steps than colors, or some picked colors drop out of the mix
+      steps: Math.max(urlParams.steps || defaultSteps, colors.length),
       method: urlParams.method || defaultMethod,
       displayMode: urlParams.displayMode || defaultDisplayMode,
       gamma: urlParams.gamma || defaultGamma,
+      hue: urlParams.hue || defaultHue,
+      contrast: urlParams.contrast || defaultContrast,
+      via: urlParams.via || defaultVia,
     };
   };
 
@@ -135,10 +208,24 @@ const ColorMixer: React.FC = () => {
     initialState.displayMode,
   );
   const [gamma, setGamma] = useState(initialState.gamma);
+  const [hue, setHue] = useState<HueDirection>(initialState.hue);
+  const [contrast, setContrast] = useState(initialState.contrast);
+  const [via, setVia] = useState<ViaColor>(initialState.via);
 
-  // Temporary state for slider dragging (doesn't trigger URL updates)
-  const [tempSteps, setTempSteps] = useState(initialState.steps);
+  // Step Count intro (see the effect below): it starts at the slider's minimum,
+  // or at the real value when there's nothing to count or motion is reduced
+  const [introStart] = useState(() => {
+    const min = Math.max(3, initialState.colors.length);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return !reduced && initialState.steps > min ? min : null;
+  });
+
+  // Temporary state for slider dragging (doesn't trigger URL updates).
+  // Starts at the intro's minimum from the very first render, so the strip
+  // doesn't paint at full width and then shrink before counting up
+  const [tempSteps, setTempSteps] = useState(introStart ?? initialState.steps);
   const [tempGamma, setTempGamma] = useState(initialState.gamma);
+  const [tempContrast, setTempContrast] = useState(initialState.contrast);
 
   // Manual URL update function
   const updateURL = () => {
@@ -168,6 +255,18 @@ const ColorMixer: React.FC = () => {
       params.set("gamma", gamma.toFixed(1));
     }
 
+    if (hue !== defaultHue) {
+      params.set("hue", hue);
+    }
+
+    if (contrast !== defaultContrast) {
+      params.set("contrast", contrast.toString());
+    }
+
+    if (via !== defaultVia) {
+      params.set("via", via);
+    }
+
     const newUrl = params.toString()
       ? `${window.location.pathname}?${params.toString()}`
       : window.location.pathname;
@@ -182,7 +281,7 @@ const ColorMixer: React.FC = () => {
   // Update URL whenever non-color state changes
   useEffect(() => {
     updateURL();
-  }, [steps, method, displayMode, gamma]);
+  }, [steps, method, displayMode, gamma, hue, contrast, via]);
 
   const hexToRgb = (hex: string): [number, number, number] => {
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -346,6 +445,112 @@ const ColorMixer: React.FC = () => {
     return colors;
   };
 
+  // OKLab / OKLCH (Björn Ottosson's matrices), from and to 0–255 sRGB
+  const rgbToOklch = (
+    r: number,
+    g: number,
+    b: number,
+  ): [number, number, number] => {
+    const lr = srgbToLinear(r);
+    const lg = srgbToLinear(g);
+    const lb = srgbToLinear(b);
+
+    const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+    const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+    const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+    const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const bOk = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+
+    const C = Math.hypot(a, bOk);
+    let h = (Math.atan2(bOk, a) * 180) / Math.PI;
+    if (h < 0) h += 360;
+
+    return [L, C, h];
+  };
+
+  // Linear sRGB (unclamped, so callers can tell when a color is out of gamut)
+  const oklchToLinearRgb = (
+    L: number,
+    C: number,
+    h: number,
+  ): [number, number, number] => {
+    const hr = (h * Math.PI) / 180;
+    const a = C * Math.cos(hr);
+    const b = C * Math.sin(hr);
+
+    const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+    const m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+    const s = Math.pow(L - 0.0894841775 * a - 1.291485548 * b, 3);
+
+    return [
+      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+    ];
+  };
+
+  // Out-of-gamut colors lose chroma (binary search) instead of being clipped,
+  // so lightness and hue stay where the blend put them
+  const oklchToHex = (L: number, C: number, h: number): string => {
+    const inGamut = (rgb: number[]) =>
+      rgb.every((v) => v >= -0.0001 && v <= 1.0001);
+
+    let rgb = oklchToLinearRgb(L, C, h);
+    if (!inGamut(rgb)) {
+      let low = 0;
+      let high = C;
+      for (let i = 0; i < 16; i++) {
+        const mid = (low + high) / 2;
+        if (inGamut(oklchToLinearRgb(L, mid, h))) low = mid;
+        else high = mid;
+      }
+      rgb = oklchToLinearRgb(L, low, h);
+    }
+
+    const [r, g, b] = rgb.map((v) =>
+      Math.max(0, Math.min(255, linearToSrgb(Math.max(0, Math.min(1, v))))),
+    );
+    return rgbToHex(r, g, b);
+  };
+
+  const interpolateOklch = (
+    c1: string,
+    c2: string,
+    steps: number,
+  ): string[] => {
+    const [L1, C1, h1Raw] = rgbToOklch(...hexToRgb(c1));
+    const [L2, C2, h2Raw] = rgbToOklch(...hexToRgb(c2));
+
+    // Grays have no real hue: borrow the other color's so the blend doesn't swing
+    const gray = 0.0005;
+    const h1 = C1 < gray ? h2Raw : h1Raw;
+    const h2 = C2 < gray ? h1Raw : h2Raw;
+
+    // Same rules as CSS `shorter hue` / `longer hue`
+    let dh = h2 - h1;
+    if (hue === "shorter") {
+      if (dh > 180) dh -= 360;
+      else if (dh < -180) dh += 360;
+    } else {
+      if (dh > 0 && dh < 180) dh -= 360;
+      else if (dh <= 0 && dh > -180) dh += 360;
+    }
+
+    const colors: string[] = [];
+
+    for (let i = 0; i < steps; i++) {
+      const t = applyGamma(i / (steps - 1), tempGamma);
+      const L = L1 + (L2 - L1) * t;
+      const C = C1 + (C2 - C1) * t;
+      const h = (((h1 + dh * t) % 360) + 360) % 360;
+      colors.push(oklchToHex(L, C, h));
+    }
+
+    return colors;
+  };
+
   const [hasChanged, setHasChanged] = useState(false);
 
   // Debounce the actual state updates (which trigger URL updates)
@@ -368,9 +573,45 @@ const ColorMixer: React.FC = () => {
     setTempSteps(steps);
   }, [steps]);
 
+  // Intro: on first open, Step Count counts up from its minimum to the current
+  // value, one step per tick, so the slider moves and the strip opens tile by tile.
+  // Declared after the sync above so it wins on mount. Skipped for reduced motion
+  useEffect(() => {
+    if (introStart === null) return;
+
+    const target = steps;
+    let current = introStart;
+    // Undo the sync above, which set the real value on mount
+    setTempSteps(introStart);
+    const timer = setInterval(() => {
+      current += 1;
+      setTempSteps(current);
+      if (current >= target) clearInterval(timer);
+    }, 60);
+
+    // Unmounting (or StrictMode's dev remount) mid-count lands on the real value
+    return () => {
+      clearInterval(timer);
+      setTempSteps(target);
+    };
+    // Mount only: it plays once, from the values the page opened with
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     setTempGamma(gamma);
   }, [gamma]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setContrast(tempContrast);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [tempContrast]);
+
+  useEffect(() => {
+    setTempContrast(contrast);
+  }, [contrast]);
 
   // Check if any value has changed from the initial state
   useEffect(() => {
@@ -379,11 +620,14 @@ const ColorMixer: React.FC = () => {
       steps !== defaultSteps ||
       method !== defaultMethod ||
       displayMode !== defaultDisplayMode ||
-      gamma !== defaultGamma
+      gamma !== defaultGamma ||
+      hue !== defaultHue ||
+      contrast !== defaultContrast ||
+      via !== defaultVia
     ) {
       setHasChanged(true);
     }
-  }, [colors, steps, method, displayMode, gamma]);
+  }, [colors, steps, method, displayMode, gamma, hue, contrast, via]);
 
   const resetValues = () => {
     setColors(defaultColors);
@@ -391,8 +635,12 @@ const ColorMixer: React.FC = () => {
     setDisplayMode(defaultDisplayMode);
     setMethod(defaultMethod);
     setGamma(defaultGamma);
+    setHue(defaultHue);
+    setContrast(defaultContrast);
+    setVia(defaultVia);
     setTempSteps(defaultSteps);
     setTempGamma(defaultGamma);
+    setTempContrast(defaultContrast);
     setHasChanged(false);
 
     // Update ref immediately before URL update
@@ -401,7 +649,7 @@ const ColorMixer: React.FC = () => {
   };
 
   const interpolateVia = (c1: string, c2: string, steps: number): string[] => {
-    const midColor = "#808080";
+    const midColor = VIA_HEX[via];
     const half = Math.ceil(steps / 2);
     const firstHalf = interpolateLab(c1, midColor, half);
     const secondHalf = interpolateLab(midColor, c2, steps - half + 1).slice(1);
@@ -416,6 +664,8 @@ const ColorMixer: React.FC = () => {
         return interpolateLrgb(c1, c2, steps);
       case "lab":
         return interpolateLab(c1, c2, steps);
+      case "oklch":
+        return interpolateOklch(c1, c2, steps);
       case "via":
         return interpolateVia(c1, c2, steps);
       default:
@@ -447,39 +697,31 @@ const ColorMixer: React.FC = () => {
       }
     }
 
-    return allColors.slice(0, tempSteps);
+    return adjustSteps(allColors.slice(0, tempSteps));
   };
 
+  // Contrast, applied in OKLCH to the finished steps so it works with every
+  // interpolation method: stretches lightness around the steps' own average
+  const adjustSteps = (list: string[]): string[] => {
+    if (tempContrast === 100) return list;
+
+    const lch = list.map((hex) => rgbToOklch(...hexToRgb(hex)));
+    const pivot = lch.reduce((sum, [L]) => sum + L, 0) / lch.length;
+    const k = tempContrast / 100;
+
+    return lch.map(([L, C, h]) =>
+      oklchToHex(Math.max(0, Math.min(1, pivot + (L - pivot) * k)), C, h),
+    );
+  };
+
+  // Uses the same steps as the Steps view, so both show the adjustments
   const getCssGradient = (): string => {
-    if (colors.length < 2) return "";
-
-    const segments = colors.length - 1;
-    const stepsPerSegment = Math.floor(tempSteps / segments);
-    const remainder = tempSteps % segments;
-
-    const allColors: string[] = [];
-
-    for (let i = 0; i < segments; i++) {
-      const segmentSteps = stepsPerSegment + (i < remainder ? 1 : 0);
-      const segmentColors = interpolatePair(
-        colors[i],
-        colors[i + 1],
-        segmentSteps + 1,
-      );
-
-      if (i === 0) {
-        allColors.push(...segmentColors);
-      } else {
-        allColors.push(...segmentColors.slice(1));
-      }
-    }
-
-    const gradientColors = allColors.slice(0, tempSteps);
-    return `linear-gradient(to right, ${gradientColors.join(", ")})`;
+    if (gradient.length < 2) return "";
+    return `linear-gradient(to right, ${gradient.join(", ")})`;
   };
 
   const addColor = () => {
-    if (colors.length < 4) {
+    if (colors.length < 5) {
       const lastColor = colors[colors.length - 1];
       const [r, g, b] = hexToRgb(lastColor);
       const [L, a, bLab] = rgbToLab(r, g, b);
@@ -491,6 +733,12 @@ const ColorMixer: React.FC = () => {
 
       const newColors = [...colors, newColor];
       setColors(newColors);
+
+      // Keep at least one step per color (the Step Count slider starts there too)
+      if (tempSteps < newColors.length) {
+        setTempSteps(newColors.length);
+        setSteps(newColors.length);
+      }
 
       // Update ref immediately before URL update
       colorsRef.current = newColors;
@@ -653,7 +901,8 @@ const handleNativeShare = async () => {
 
   { icon: <ArrowDown strokeWidth={1.5} size={20} />, title: "Download", description: "Save gradient for later", onClick: downloadSVG, },
   { icon: <Copy strokeWidth={1.5} size={20} />, title: "Copy", description: "Paste in Figma or code ...", onClick: copyToClipboard, },
-  { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
+  // The Share Link button next to Export does this now
+  // { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
   { icon: <Braces strokeWidth={1.5} size={20}/>, title: "CSS", description: "Paste into your stylesheet", onClick: copyCSSGradient, },
 
 
@@ -665,16 +914,27 @@ const handleNativeShare = async () => {
 
 
   return (
-    <group data-align="start" data-direction="column">
-      <group
-        data-space="30"
+    <group data-align="start" data-direction="column" data-height="fit" >
+
+<group data-position="center" data-max-length="1200" data-space="adaptive-30-50" data-gap="30">
+
+
+
+
+
+
+{/* colors */}
+
+<group data-direction="column" data-gap="30">
+        <group
+      
         data-width="auto"
         data-gap="30"
         data-direction="column"
         data-align="start"
       >
         <group data-align="start" data-wrap="no">
-          <group data-gap="10">
+          <group data-gap="15">
             <group>
               <text
                 data-weight="700"
@@ -683,32 +943,21 @@ const handleNativeShare = async () => {
                 data-ellipsis=""
                 data-font-type="hero"
                 data-line="1"
+                data-text-clamp="36"
               >
                 Mix Colors & Create Gradients
               </text>
             </group>
-            <text data-wrap="wrap" data-max-length="240" data-opacity="40">
-              Richer gradients and precise blends across mixing methods.
+            <text data-wrap="wrap" data-max-length="340" data-line="1.5" data-opacity="60">
+              Build vivid gradients and palettes from up to five colors,
+              with no muddy middle tones.
             </text>
           </group>
         </group>
       </group>
 
-      <group
-        data-direction="column"
-        data-gap="30"
-        data-width="auto"
-        data-align="start"
-      >
-        <group
-          data-elevation="2"
-          data-radius="40"
-          data-direction="column"
-          data-contain=""
-          data-length="600"
-        >
           <group
-            data-space="20"
+        
             data-width="auto"
             data-wrap="no"
             data-gap="10"
@@ -891,10 +1140,12 @@ const handleNativeShare = async () => {
                 </group>
               </group>
             ))}
-            {colors.length < 4 && (
+            
+            {colors.length < 5 && (
               <>
                 <Ripple>
                   <group
+                 // data-background="adaptive-gray"
                     data-ink-color="neutral"
                     data-contain=""
                     data-width="auto"
@@ -908,24 +1159,161 @@ const handleNativeShare = async () => {
                     data-animation-duration="3"
                   >
                     <group data-interact="" data-width="auto">
-                      <Plus size={20} />
+                      <Plus size={20} strokeWidth={1.5}/>
                     </group>
                   </group>
                 </Ripple>
               </>
             )}
           </group>
+</group>
 
-          <separator data-horizontal="dotted"></separator>
-          <group
-            data-background="context"
-            data-width="auto"
-            data-space="30"
-            data-gap="30"
-            data-direction="column"
-            data-align="start"
-          >
-            <group data-gap="10">
+
+<separator data-horizontal="dotted" data-opacity="20"></separator>
+
+
+
+<group  data-direction="column" data-index="3" data-space-vertical="30">
+
+<group data-height="70" data-adaptive="desktop">
+
+</group>
+
+            {/* <group>
+              <text
+                data-weight="700"
+                data-wrap="preline"
+                data-text-size="large"
+                data-ellipsis=""
+                data-font-type="hero"
+                data-line="1"
+              >
+                Preview your
+                <br /> perfect mix
+              </text>
+            </group> */}
+
+
+
+
+
+  <group data-width="auto" data-position="center">
+              {/* The glow and the card tilt together. The stage fills this auto-width
+                  wrapper, so the tilt area is the card itself */}
+              <TiltedCard maxTilt={8} lift={20} float reverse>
+              {/* Glow: a blurred copy of the mix behind the card. Groups are
+                  position: relative, so the card after it paints on top */}
+              <group
+                data-position="absolute"
+                data-top="0"
+                data-left="0"
+                data-height="fit"
+                data-radius="25"
+                data-filter="blur-60"
+                data-opacity="40"
+                data-pointer-event="none"
+                aria-hidden="true"
+                style={{ background: getCssGradient() }}
+              />
+
+  <group data-space="5" data-radius="25" data-width="auto" data-elevation="2"
+  
+  // data-background="context"
+  
+  >
+              {displayMode === "steps" ? (
+              // The strip's width follows the step count (45px tiles overlapping by 1px)
+              // and transitions, while the tiles flex to fill it: a new step opens up
+              // from the others and a removed one closes, keeping up with the slider
+              <group
+                data-wrap="no"
+                data-contain=""
+                data-width="auto"
+                data-radius="20"
+                data-transition-prop="width"
+                //data-timing="fancy"
+                data-duration=".125"
+                style={{ width: gradient.length * 44 + 1 }}
+              >
+                {gradient.map((color, index) => (
+                  <group
+                    key={index}
+                    data-length="45"
+                    data-margin-left={index === 0 ? undefined : "-1"}
+                    data-fit="1"
+                      //  data-react="grow-1.5"
+                      //  data-duration="1.25"
+                  >
+                    <Tooltip distance={-10} delay={300} content={color}>
+                      <group
+                        data-interactive=""
+                        data-over-color="neutral"
+                        data-contain=""
+                        data-height="100"
+                        data-shrink="no"
+                        data-direction="column"
+                        data-justify="end"
+                        data-wrap="no"
+                        data-origin="left"
+                      //  data-transition-prop="background-color"
+  
+                     //   data-duration=".175"
+                        style={{
+                          backgroundColor: color,
+                        }}
+                      />
+                    </Tooltip>
+                  </group>
+                ))}
+              </group>
+            ) : (
+              <group
+                data-radius="20"
+                data-contain=""
+                data-height="100"
+                data-length="400"
+                style={{
+                  background: getCssGradient(),
+                }}
+              />
+            )}
+</group>
+              </TiltedCard>
+</group>
+
+
+<group data-height="70" data-adaptive="desktop">
+
+</group>
+
+</group>
+{/* configs + actions */}
+
+<group
+  data-type="grid"
+  data-grid-template="300"
+  data-gap="30"
+  data-row-gap="15"
+  data-align="start"
+  
+>
+          <group data-direction="column" data-gap="30" data-space-bottom="15" data-align="start">
+            <ConfigSwap
+              label="Display"
+              options={DISPLAY_MODES}
+              value={displayMode}
+              onSelect={(value) => setDisplayMode(value as DisplayMode)}
+            />
+
+            <text data-wrap="wrap" data-line="1.5" data-opacity="60" data-length="280">
+              Tap a swatch to recolor it, tune the blend, then export
+              it or share a link to the mix.
+            </text>
+
+            <group data-width="auto" data-gap="30">
+              <separator data-horizontal="dotted" data-opacity="20"></separator>
+
+              <group data-gap="10" data-width="auto">
               <Popover
               data-background="fg"
                 bottomsheet
@@ -975,8 +1363,8 @@ const handleNativeShare = async () => {
                       data-space="15"
                       data-align="center"
                       data-justify="center"
-                      data-background="adaptive-gray"
-                      data-color="adaptive-gray"
+                      data-background="text"
+                      data-color="main-background"
                       data-width="auto"
                       data-interactive=""
                       data-over-color="neutral"
@@ -989,358 +1377,131 @@ const handleNativeShare = async () => {
                 </group>
               </Popover>
 
-              <Ripple>
-                <group
-                  data-gap="15"
-                  data-wrap="no"
-                  data-width="auto"
-                  data-contain=""
+              <Tooltip
+                data-space="15"
+                data-radius="15"
+                placement="top"
+                delay={500}
+              
+                content="Copy a link to this mix"
+              >
+                <group data-width="auto">
+                  <Ripple>
+                    <group
+                      data-contain=""
+                      data-space="15"
+                      data-width="auto"
+                      data-interactive=""
+                      data-over-color="neutral"
+                      data-background="adaptive-gray"
+                      data-radius="15"
+                      data-cursor="pointer"
+                      onClick={copyShareLink}
+                    >
+                     
+                      <text>Share Link</text>
+                    </group>
+                  </Ripple>
+                </group>
+              </Tooltip>
+
+              {hasChanged && (
+                <Tooltip
                   data-space="15"
                   data-radius="15"
-                  data-background="adaptive-gray"
-                  data-interactive=""
-                  data-over-color="neutral"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    setDisplayMode(
-                      displayMode === "steps" ? "gradient" : "steps",
-                    )
-                  }
+                  placement="bottom"
+                  delay={500}
+                  content="Reset all your adjustments to begin again."
                 >
                   <group data-width="auto">
-                    <text data-ellipsis="" data-opacity="40">
-                      Mode
-                    </text>
-                  </group>
-                  <separator data-vertical="" data-height="autofit"></separator>
-                  <group
-                    data-align="center"
-                    data-justify="center"
-                    data-width="auto"
-                    data-contain=""
-                  >
-                    <text
-                      data-ellipsis=""
-                      data-transition-prop="font-size"
-                      data-duration="2"
-                      data-text-size={displayMode === "gradient" ? "" : "0"}
-                    >
-                      Gradient
-                    </text>
-                    <text
-                      data-ellipsis=""
-                      data-transition-prop="font-size"
-                      data-duration="2"
-                      data-text-size={displayMode === "steps" ? "" : "0"}
-                    >
-                      Steps
-                    </text>
-                  </group>
-                </group>
-              </Ripple>
-
-              <Popover
-              data-background="fg"
-                bottomsheet
-                placement="middle"
-                data-space="5"
-                data-radius="15"
-                content={(closePopover, isBottomSheet) => (
-                  <group
-                    //   data-length="200"
-                    data-direction="column"
-                    data-contain=""
-                    onClick={closePopover}
-                  >
-                    {(
-                      ["rgb", "lrgb", "lab", "via"] as InterpolationMethod[]
-                    ).map((m, index) => (
+                    <Ripple>
                       <group
+                        data-contain=""
+                        data-space="15"
                         data-width="auto"
-                        // data-direction="column"
                         data-interactive=""
-                        data-radius="10"
-                        data-space={isBottomSheet ? "20" : "15"}
-                        data-space-horizontal="20"
-                        key={m}
-                        data-cursor="pointer"
                         data-over-color="neutral"
-                        onClick={() => setMethod(m)}
-                        data-background={method === m ? "adaptive-gray" : ""}
-                        data-color={method === m ? "" : ""}
-                        //   data-align="center"
-                        data-wrap="no"
-                        data-gap="15"
+                        data-background="adaptive-gray"
+                        data-radius="15"
+                        data-cursor="pointer"
                         data-animation-name="appear-bottom"
                         data-fill-mode="backwards"
-                        data-animation-duration={2 + index * 0.5}
+                        data-animation-duration="2"
+                        onClick={resetValues}
                       >
-                        {method === m && (
-                          <>
-                            <text data-opacity="30">Interpolation</text>
-                            <separator
-                              data-position="right"
-                              data-vertical=""
-                              data-height="fit"
-                            ></separator>
-                          </>
-                        )}
-
-                        <text
-                          data-text-transform="uppercase"
-                          data-opacity={method === m ? "100" : "60"}
-                        >
-                          {m}
-                        </text>
+                        <text>Reset</text>
                       </group>
-                    ))}
+                    </Ripple>
                   </group>
-                )}
-              >
-                <group data-width="auto">
-                  <Tooltip
-                    data-space="15"
-                    data-radius="15"
-                    placement="bottom"
-                    delay={500}
-                    content={"Control how colors blend between points."}
-                  >
-                    <group data-width="auto">
-                      <Ripple>
-                        <group
-                          data-over-color="neutral"
-                          data-align="center"
-                          data-contain=""
-                          data-interactive=""
-                          data-cursor="pointer"
-                          data-space="15"
-                          data-space-horizontal="20"
-                          data-gap="15"
-                          data-background="adaptive-gray"
-                          data-width="auto"
-                          data-radius="15"
-                          data-wrap="no"
-                        >
-                          <text data-opacity="40">Interpolation Method</text>
-                          <separator
-                            data-vertical=""
-                            data-height="fit"
-                          ></separator>
-                          <text data-text-transform="uppercase">{method}</text>
-                        </group>
-                      </Ripple>
-                    </group>
-                  </Tooltip>
-                </group>
-              </Popover>
-            </group>
-
-            <group>
-              <text
-                data-weight="700"
-                data-wrap="preline"
-                data-text-size="large"
-                data-ellipsis=""
-                data-font-type="hero"
-                data-line="1"
-              >
-                Preview your
-                <br /> perfect mix
-              </text>
-            </group>
-
-            {displayMode === "steps" ? (
-              <group
-                data-wrap="no"
-                data-contain=""
-                data-width="auto"
-                data-radius="15"
-              >
-                {gradient.map((color, index) => (
-                  <group
-                    key={index}
-                    data-length="45"
-                    data-margin-left={index === 0 ? undefined : "-1"}
-                    data-fit="1"
-                  >
-                    <Tooltip distance={-10} delay={300} content={color}>
-                      <group
-                        data-interactive=""
-                        data-over-color="neutral"
-                        data-contain=""
-                        data-height="100"
-                        data-shrink="no"
-                        data-direction="column"
-                        data-justify="end"
-                        data-wrap="no"
-                        data-origin="left"
-                        style={{
-                          backgroundColor: color,
-                        }}
-                      />
-                    </Tooltip>
-                  </group>
-                ))}
-              </group>
-            ) : (
-              <group
-                data-radius="15"
-                data-contain=""
-                data-height="100"
-                style={{
-                  background: getCssGradient(),
-                }}
-              />
-            )}
-
-            <group data-align="center">
-              <group data-gap="15" data-width="auto" data-align="center">
-                <group data-width="auto">
-                  <group data-width="auto">
-                    <text>Step Count</text>
-                  </group>
-                </group>
-
-                <separator
-                  data-vertical=""
-                  data-opacity={tempSteps === 3 ? "0" : undefined}
-                ></separator>
-              </group>
-
-              <group data-fit="1">
-                <CustomSlider
-                  edgeGap={30}
-                  start={3}
-                  end={12}
-                  value={tempSteps}
-                  onValueChange={(value) => setTempSteps(value)}
-                  handlerProps={{ "data-animation-name": "slider-smooth" }}
-                  trackLeftProps={{
-                    "data-margin-right": "0",
-                    "data-height": "1",
-                  }}
-                  trackRightProps={{
-                    "data-opacity": "10",
-                    "data-margin-left": "5",
-                    "data-height": "1",
-                  }}
-                />
+                </Tooltip>
+              )}
               </group>
             </group>
 
-            <group data-align="center">
-              <group data-gap="15" data-width="auto" data-align="center">
-                <group data-width="auto">
-                  <group data-width="auto">
-                    <text>Gamma</text>
-                  </group>
-                </group>
-
-                <separator
-                  data-vertical=""
-                  data-opacity={tempGamma === 0.5 ? "0" : undefined}
-                ></separator>
-              </group>
-              <group data-fit="1">
-                <CustomSlider
-                  edgeGap={30}
-                  start={0.5}
-                  end={2.5}
-                  step={0.1}
-                  value={tempGamma}
-                  onValueChange={(value) => setTempGamma(value)}
-                  handlerProps={{ "data-animation-name": "slider-smooth" }}
-                  trackLeftProps={{
-                    "data-margin-right": "0",
-                    "data-height": "1",
-                  }}
-                  trackRightProps={{
-                    "data-opacity": "10",
-                    "data-margin-left": "5",
-                    "data-height": "1",
-                  }}
-                />
-              </group>
-            </group>
           </group>
-        </group>
 
-        {hasChanged && (
-          <group data-width="auto" data-gap="30">
-            <separator data-horizontal=""></separator>
+          <group data-direction="column" data-gap="15">
+            <ConfigSlider
+              label="Step Count"
+              start={Math.max(3, colors.length)}
+              end={12}
+              value={tempSteps}
+              onValueChange={(value) => setTempSteps(value)}
+            />
 
-            <group
-              data-width="auto"
-              data-space-horizontal="30"
-              data-gap="30"
-              data-wrap="no"
-              data-direction="column"
-              data-align="start"
-            >
-              <group
-                data-animation-name="appear-top"
-                data-fill-mode="forwards"
-                data-animation-duration="2.25"
-              >
-                <text data-wrap="wrap" data-length="200" data-opacity="40">
-                  Reset all your adjustments to begin again.
-                </text>
-              </group>
+            <ConfigSlider
+              label="Gamma"
+              start={0.5}
+              end={2.5}
+              step={0.1}
+              value={tempGamma}
+              onValueChange={(value) => setTempGamma(value)}
+              format={(value) => value.toFixed(1)}
+            />
 
-              <group data-gap="10">
-                <Ripple>
-                  <group
-                    data-contain=""
-                    data-space="15"
-                    data-space-horizontal="25"
-                    data-width="auto"
-                    data-interactive=""
-                    data-over-color="neutral"
-                    data-background="adaptive-gray"
-                    data-radius="15"
-                    data-cursor="pointer"
-                    data-animation-name="appear-top"
-                    data-fill-mode="forwards"
-                    data-animation-duration="2.75"
-                    onClick={resetValues}
-                  >
-                    <text>Reset</text>
-                  </group>
-                </Ripple>
-
-                <Ripple>
-                  <group
-                    data-contain=""
-                    data-space="15"
-                    data-space-horizontal="25"
-                    data-align="center"
-                    data-justify="center"
-                    data-background="adaptive-gray"
-                    data-width="auto"
-                    data-interactive=""
-                    data-over-color="neutral"
-                    data-radius="15"
-                    data-cursor="pointer"
-                    data-animation-name="appear-top"
-                    data-fill-mode="forwards"
-                    data-animation-duration="3.25"
-                    onClick={copyShareLink}
-                  >
-                    <group
-                      data-width="auto"
-                      data-gap="10"
-                      data-align="center"
-                      data-wrap="no"
-                    >
-                      <text>Copy Link</text>
-                    </group>
-                  </group>
-                </Ripple>
-              </group>
-            </group>
+            <ConfigSlider
+              label="Contrast"
+              start={50}
+              end={150}
+              step={5}
+              value={tempContrast}
+              onValueChange={(value) => setTempContrast(value)}
+              format={(value) => `${value}%`}
+            />
           </group>
-        )}
-      </group>
+
+          <group data-direction="column" data-gap="15">
+            <ConfigSelect
+              label="Interpolation"
+              options={METHODS}
+              value={method}
+              onSelect={(value) => setMethod(value as InterpolationMethod)}
+              bottomsheet
+            />
+
+            <ConfigSwap
+              label="Hue Direction"
+              hint={method === "oklch" ? undefined : "OKLCH only"}
+              options={HUE_DIRECTIONS}
+              value={hue}
+              onSelect={(value) => setHue(value as HueDirection)}
+              disabled={method !== "oklch"}
+            />
+
+            <ConfigSelect
+              label="Via Color"
+              options={VIA_COLORS}
+              value={via}
+              onSelect={(value) => setVia(value as ViaColor)}
+              bottomsheet
+              disabled={method !== "via"}
+            />
+          </group>
+</group>
+
+
+</group>
+
     </group>
   );
 };

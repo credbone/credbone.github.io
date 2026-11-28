@@ -92,6 +92,8 @@ interface ConfigSelectProps {
   options: SelectOption[];
   value: string;
   onSelect: (value: string) => void;
+  /** Shown dimmed in place of the option name when `value` matches no option */
+  placeholder?: React.ReactNode;
   /** Show as a bottom sheet on mobile */
   bottomsheet?: boolean;
   /** Dims the content (not the border) and can't be used or focused */
@@ -106,9 +108,13 @@ const ConfigSelect: React.FC<ConfigSelectProps> = ({
   options,
   value,
   onSelect,
+  placeholder,
   bottomsheet,
   disabled = false,
-}) => (
+}) => {
+  const selected = options.find((o) => o.value === value);
+
+  return (
   <group data-space="3" data-radius="15" data-border="" data-contain="">
     <Popover
       placement="align-selected"
@@ -157,13 +163,18 @@ const ConfigSelect: React.FC<ConfigSelectProps> = ({
             >
               <text data-opacity="30">Change</text>
               <separator data-vertical="" data-height="20"></separator>
-              <text>{options.find((o) => o.value === value)?.name}</text>
+              {selected ? (
+                <text>{selected.name}</text>
+              ) : (
+                <text data-opacity="30">{placeholder}</text>
+              )}
             </group>
           </group>
         </Ripple>
       </group>
     </Popover>
   </group>
-);
+  );
+};
 
 export default ConfigSelect;

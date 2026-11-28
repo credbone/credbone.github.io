@@ -13,7 +13,15 @@ import { useLocation } from "react-router-dom";
 export const POPOVER_DISMISS_EVENT = "popover-dismiss";
 
 interface PopoverProps {
-content: ReactNode | ((closePopover: () => void, isBottomSheet: boolean) => ReactNode);
+// scrollRef: attach it to the group that scrolls, when that isn't the frame itself (e.g. so
+// the sheet's handle above the frame isn't clipped). Swipe-to-close reads its scroll position
+content:
+  | ReactNode
+  | ((
+      closePopover: () => void,
+      isBottomSheet: boolean,
+      scrollRef: React.RefObject<HTMLDivElement>,
+    ) => ReactNode);
   children: React.ReactNode;
   placement?: "top" | "bottom" | "left" | "right" | "auto" | "middle" | "align-selected" | "mouse";
   hideOnScroll?: boolean;
@@ -59,6 +67,7 @@ const Popover: React.FC<PopoverProps> = ({
   } | null>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const childRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -336,7 +345,10 @@ if (isBottomSheet) {
 
   const closePopover = () => setIsVisible(false);
   const isBottomSheet = bottomsheet && isMobile;
-const renderedContent = typeof content === "function" ? content(closePopover, isBottomSheet) : content;
+const renderedContent =
+  typeof content === "function"
+    ? content(closePopover, isBottomSheet, scrollRef)
+    : content;
 
 
 
@@ -352,48 +364,60 @@ useEffect(() => {
   const startYRef = { current: null as number | null };
   const startXRef = { current: null as number | null };
   const deltaRef = { current: 0 };
-  const axisRef = { current: null as "x" | "y" | null };
   const THRESHOLD = 100;
-  const startedAtTopRef = { current: false };
+  // Each gesture either drags the sheet or scrolls the content, never both: picked on the
+  // first move (a later one may be too late, once the browser has started scrolling), then
+  // locked until the finger lifts
+  const modeRef = { current: null as "drag" | "scroll" | null };
+  const inScrollerRef = { current: false };
+
+  // The content's own scroller when it attached scrollRef, else the frame
+  const getScroller = () => scrollRef.current ?? el;
 
   const onTouchStart = (e: TouchEvent) => {
-
-     startedAtTopRef.current = el.scrollTop === 0 || e.currentTarget === dim;
+    // Touches on the dim, the handle or anything outside the scroller always drag
+    inScrollerRef.current =
+      e.currentTarget !== dim &&
+      getScroller().contains(e.target as Node);
 
     startXRef.current = e.touches[0].clientX;
     startYRef.current = e.touches[0].clientY;
     deltaRef.current = 0;
-    axisRef.current = null;
+    modeRef.current = null;
     el.style.transitionDuration = "0s";
 
     if (dim) dim.style.transitionDuration = "0s";
   };
 
   const onTouchMove = (e: TouchEvent) => {
-    if (startYRef.current === null) return;
+    if (startYRef.current === null || modeRef.current === "scroll") return;
 
     const deltaY = e.touches[0].clientY - startYRef.current;
     const deltaX = Math.abs(e.touches[0].clientX - startXRef.current!);
 
-    if (axisRef.current === null) {
-      if (deltaY > deltaX) axisRef.current = "y";
-      else axisRef.current = "x";
+    if (modeRef.current === null) {
+      // Drag only on a downward start from the top (<= 0 covers iOS's bounce), and only
+      // while the browser still lets us cancel the move, i.e. it hasn't started scrolling
+      const canDrag =
+        deltaY > deltaX &&
+        e.cancelable &&
+        (!inScrollerRef.current || getScroller().scrollTop <= 0);
+      modeRef.current = canDrag ? "drag" : "scroll";
+      if (!canDrag) return;
     }
 
-if (axisRef.current === "y" && deltaY > 0) {
-  if (!startedAtTopRef.current) return; // ← block if didn't start at top
-  if (e.cancelable) e.preventDefault();
+    if (e.cancelable) e.preventDefault();
 
+    // Reversing above the start point leaves the sheet in place, it doesn't scroll
+    const offset = Math.max(0, deltaY);
 
-  if (deltaRef.current < THRESHOLD && deltaY >= THRESHOLD) {
+    if (deltaRef.current < THRESHOLD && offset >= THRESHOLD) {
       navigator.vibrate?.(10);
     }
 
-
-  deltaRef.current = deltaY;
-  el.style.transform = `translateY(${deltaY}px)`;
-  if (dim) dim.style.opacity = `${1 - deltaY / THRESHOLD}`;
-}
+    deltaRef.current = offset;
+    el.style.transform = `translateY(${offset}px)`;
+    if (dim) dim.style.opacity = `${1 - offset / THRESHOLD}`;
   };
 
   const onTouchEnd = () => {
@@ -405,7 +429,7 @@ if (axisRef.current === "y" && deltaY > 0) {
     startYRef.current = null;
     startXRef.current = null;
     deltaRef.current = 0;
-    axisRef.current = null;
+    modeRef.current = null;
     if (dim) dim.style.opacity = "";
     if (dim) dim.style.transitionDuration = "";
   };
@@ -414,12 +438,14 @@ if (axisRef.current === "y" && deltaY > 0) {
     target.addEventListener("touchstart", onTouchStart, { passive: true });
     target.addEventListener("touchmove", onTouchMove, { passive: false });
     target.addEventListener("touchend", onTouchEnd);
+    target.addEventListener("touchcancel", onTouchEnd);
   };
 
   const detachSwipe = (target: HTMLElement) => {
     target.removeEventListener("touchstart", onTouchStart);
     target.removeEventListener("touchmove", onTouchMove);
     target.removeEventListener("touchend", onTouchEnd);
+    target.removeEventListener("touchcancel", onTouchEnd);
   };
 
   attachSwipe(el);
@@ -501,19 +527,19 @@ useEffect(() => {
             >
               {isBottomSheet && (
                 <group
-                  data-space="10"
-                  onClick={closePopover}
+                  data-space="15"
+             //     onClick={closePopover}
                   data-position="absolute"
                   data-justify="center"
                   data-left="0"
                   data-bottom="100%"
                 >
                   <group
-                    data-height="4"
+                    data-height="5"
                     data-radius="20"
-                    data-length="40"
+                    data-length="50"
                     data-background="text"
-                    data-opacity="30"
+                    data-opacity="20"
                   />
                 </group>
               )}

@@ -397,6 +397,7 @@ export const SheetCloseButton: React.FC<{
         data-align="center"
         data-justify="center"
         data-weight="600"
+        data-pointer-event="initial"
       >
         <text>{label}</text>
       </group>
