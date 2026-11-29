@@ -10,6 +10,8 @@
 
 
 @keyframes rotate { to {transform: rotate(360deg);}}
+/* One full counter-clockwise turn, e.g. a reset icon on press; pair with data-animation-timing / -duration */
+@keyframes rotate-ccw {from {transform: rotate(0);} to {transform: rotate(-360deg);}}
 
 @keyframes to-position {from{transform: translateX(0);}}
 
@@ -62,6 +64,7 @@
 [data-animation-name="pattern-move"] {animation:pattern-move;}
 
 [data-animation-name="rotate"] {animation:rotate;}
+[data-animation-name="rotate-ccw"] {animation-name: rotate-ccw;}
 [data-animation-name="reset"] {animation:reset;}
 
 [data-animation-name="height-60"] {animation:height-60;}

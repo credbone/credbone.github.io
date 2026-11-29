@@ -940,45 +940,41 @@ const ColorMixer: React.FC = () => {
       >
         {/* colors */}
 
-        <group data-direction="column" data-gap="30">
-          <group
-            data-width="auto"
-            data-gap="30"
-            data-direction="column"
-            data-align="start"
-          >
-            <group data-align="start" data-wrap="no">
-              <group data-gap="15">
-                <group>
-                  <text
-                    data-weight="700"
-                    data-wrap="balance"
-                    data-text-size="large"
-                    data-font-type="hero"
-                    data-line="1"
-                    data-text-clamp="36"
-                  >
-                    Mix Colors & Create Gradients
-                  </text>
-                </group>
-                <text
-                  data-wrap="wrap"
-                  data-max-length="340"
-                  data-line="1.5"
-                  data-opacity="60"
-                >
-                  Build vivid gradients and palettes from up to five colors,
+        <group data-direction="column" data-gap="15">
+
+
+
+
+          <group data-gap="15" data-direction="column" data-align="center" data-text-align="center" data-space="15">
+              <text
+                data-weight="700"
+                data-wrap="balance"
+                data-text-size="large"
+                data-font-type="hero"
+                data-line="1"
+                
+              >
+                Mix Colors & <br></br>Create Gradients
+              </text>
+            <text
+              data-wrap="wrap"
+              data-max-length="340"
+              data-line="1.3"
+              data-opacity="50"
+            >
+             Build vivid gradients and palettes from up to five colors,
                   with no muddy middle tones.
-                </text>
-              </group>
-            </group>
+            </text>
           </group>
+
+
 
           <group
             data-width="auto"
             data-wrap="no"
             data-gap="10"
             data-align="center"
+            data-justify="center"
           >
             {colors.map((color, index) => (
               <group

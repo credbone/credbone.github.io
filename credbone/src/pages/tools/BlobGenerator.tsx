@@ -11,6 +11,7 @@ import Ripple from "../../components/Ripple";
 import { ArrowDown, Copy } from "lucide-react";
 import MenuItem from "../../components/MenuItem";
 import Tooltip from "../../components/tooltip";
+import { IconReset } from "../../components/icon/credIcons";
 
 type Mode = "fill" | "stroke";
 
@@ -253,6 +254,31 @@ const BlobGenerator: React.FC = () => {
     setPaths(generatePaths(blobCount, points, growth));
   };
 
+  // Reset turns on with the first customization and stays on until pressed;
+  // the intro growth animation doesn't count
+  const [touched, setTouched] = useState(false);
+  const touch =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value);
+      setTouched(true);
+    };
+
+  // Bumped on each reset to replay the icon's spin (0 = no spin on first load)
+  const [resetSpin, setResetSpin] = useState(0);
+
+  const resetBlob = () => {
+    setTouched(false);
+    setResetSpin((n) => n + 1);
+    setMode("stroke");
+    setSymmetry("none");
+    setStrokeWidth(10);
+    setBlobCount(9);
+    setPoints(10);
+    setGrowth(7);
+    setNesting(0);
+  };
+
   // Solid layers darken one by one, so the last (innermost when nested) is the darkest;
   // shared by the preview and the export so they match
   const layerOpacity = (i: number) =>
@@ -345,31 +371,35 @@ const BlobGenerator: React.FC = () => {
         data-gap="30"
       >
         {/* header (same as Pattern Maker's) */}
-        <group data-gap="30" data-direction="column" data-align="start">
-          <group data-gap="15" data-direction="column">
-            <text
-              data-weight="700"
-              data-wrap="balance"
-              data-text-size="large"
-              data-font-type="hero"
-              data-line="1"
-              data-text-clamp="36"
-            >
-              Don't skip your soul-blob.
-            </text>
+        <group data-gap="15" data-direction="column" data-align="start">
 
+
+
+          <group data-gap="15" data-space="15" data-direction="column" data-align="center" data-text-align="center">
+              <text
+                data-weight="700"
+                data-wrap="balance"
+                data-text-size="large"
+                data-font-type="hero"
+                data-line="1"
+                
+              >
+                Don't skip your soul-blob.
+              </text>
             <text
-              data-opacity="50"
-              data-max-length="240"
-              data-line="1.3"
               data-wrap="wrap"
+              data-max-length="300"
+              data-line="1.3"
+              data-opacity="50"
             >
-              Keep pressing the button until you find a blob you like and
+                 Keep pressing the button until you find a blob you like and
               export it.
             </text>
           </group>
 
-          <group data-gap="10" data-width="auto" data-wrap="no">
+
+
+          <group data-gap="10"  data-wrap="no" data-justify="center" data-align="center">
             <Tooltip
               data-space="15"
               data-radius="15"
@@ -462,11 +492,56 @@ const BlobGenerator: React.FC = () => {
                     data-radius="15"
                     data-cursor="pointer"
                   >
-                    <text>Export</text>
+                    <text>Export Blob</text>
                   </group>
                 </Ripple>
               </group>
             </Popover>
+
+{/* <separator data-vertical="" data-height="20"></separator> */}
+
+            <Tooltip
+              data-space="15"
+              data-radius="15"
+              placement="top"
+
+              delay={500}
+              content="Reset all settings to default."
+            >
+              <group data-width="auto" data-disabled={!touched}>
+                <Ripple>
+                  <group
+                    data-contain=""
+                    data-shrink="no"
+                 //   data-space-vertical="15"
+                    data-space-horizontal="20"
+                    data-height="45"
+                    data-align="center"
+                    data-justify="center"
+                    data-background="adaptive-gray"
+                    data-width="auto"
+                    data-interactive=""
+                    data-over-color="neutral"
+                    data-radius="15"
+                    data-cursor="pointer"
+                    onClick={resetBlob}
+                  >
+                    {/* <text data-opacity={touched ? "" : "30"}>Reset</text> */}
+<group
+                      key={resetSpin}
+                      data-width="auto"
+                      data-interact=""
+                      data-opacity={touched ? "" : "30"}
+                      data-animation-name={resetSpin ? "rotate-ccw" : undefined}
+                      data-animation-timing="fancy"
+                      data-animation-duration="6"
+                    >
+                      <IconReset size={20} stroke={1.5}></IconReset>
+</group>
+                  </group>
+                </Ripple>
+              </group>
+            </Tooltip>
           </group>
         </group>
 
@@ -521,7 +596,7 @@ const BlobGenerator: React.FC = () => {
               start={3}
               end={12}
               value={points}
-              onValueChange={(value) => setPoints(value)}
+              onValueChange={touch(setPoints)}
             />
 
             <ConfigSlider
@@ -529,14 +604,14 @@ const BlobGenerator: React.FC = () => {
               start={2}
               end={9}
               value={growth}
-              onValueChange={(value) => setGrowth(value)}
+              onValueChange={touch(setGrowth)}
             />
 
             <ConfigSelect
               label="Symmetry"
               options={SYMMETRIES}
               value={symmetry}
-              onSelect={(value) => setSymmetry(value as Symmetry)}
+              onSelect={touch((value: string) => setSymmetry(value as Symmetry))}
               bottomsheet
             />
           </group>
@@ -547,7 +622,7 @@ const BlobGenerator: React.FC = () => {
               start={1}
               end={10}
               value={blobCount}
-              onValueChange={(value) => setBlobCount(value)}
+              onValueChange={touch(setBlobCount)}
             />
 
             <ConfigSlider
@@ -555,7 +630,7 @@ const BlobGenerator: React.FC = () => {
               start={0}
               end={10}
               value={nesting}
-              onValueChange={(value) => setNesting(value)}
+              onValueChange={touch(setNesting)}
               format={(value) => `${value}%`}
             />
           </group>
@@ -566,7 +641,7 @@ const BlobGenerator: React.FC = () => {
                 label="Blob Style"
                 options={MODES}
                 value={mode}
-                onSelect={(v) => setMode(v as Mode)}
+                onSelect={touch((v: string) => setMode(v as Mode))}
               />
             </group>
 
@@ -661,7 +736,7 @@ const BlobGenerator: React.FC = () => {
                   start={1}
                   end={20}
                   value={strokeWidth}
-                  onValueChange={(value) => setStrokeWidth(value)}
+                  onValueChange={touch(setStrokeWidth)}
                 />
               </group>
             </group>

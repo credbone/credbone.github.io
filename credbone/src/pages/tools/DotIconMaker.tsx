@@ -17,13 +17,14 @@ import Scroll from "../../components/scroll";
 import Popover from "../../components/popover";
 import { SheetCloseButton } from "./PathBuilder/Panel";
 import FloatingPip from "../../components/FloatingPip";
-import { ArrowDown, Copy, Ellipsis, Plus } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, Copy, Ellipsis, Plus } from "lucide-react";
 import {
   IconEye,
   IconEyeOff,
+  IconFolder,
   IconShapes,
-  IconShare,
 } from "../../components/icon/credIcons";
+import Marquee from "../../components/Marquee";
 
 // Convert a float-encoded Set<number> to the raw string format ("115.2, 131.2, 71, ...")
 // so the editor can decode sizes correctly via predefinedEncodedDots
@@ -205,12 +206,14 @@ function DotIconMaker() {
     return () => ro.disconnect();
   }, [updateGridIndicator, popoverGrid]);
 
-  // Toolbar icon button, with its tooltip (off while its popover is open)
+  // Toolbar icon button, with its tooltip (off while its popover is open).
+  // Optional text label shows beside the icon on desktop
   const renderToolbarButton = (
     title: string,
     icon: React.ReactNode,
     tooltipDisabled = false,
     onClick?: () => void,
+    text?: React.ReactNode,
   ) => (
     <group data-width="auto">
       <Tooltip
@@ -232,9 +235,12 @@ function DotIconMaker() {
               data-radius="15"
               data-height="45"
               data-align="center"
+              data-gap="10"
               onClick={onClick}
             >
-              <icon>{icon}</icon>
+                   <icon>{icon}</icon>
+              {text && <text data-adaptive="desktop">{text}</text>}
+         
             </group>
           </Ripple>
         </group>
@@ -323,29 +329,27 @@ function DotIconMaker() {
       >
         <group
           data-position="center"
-          data-max-length="1200"
+          data-max-length="700"
           data-space="adaptive-30-50"
-          data-gap="30"
+          data-gap="15"
         >
-          {/* title + description (Color Mixer's header format) */}
-          <group data-gap="15" data-direction="column" data-align="start">
-            <group>
+
+          <group data-gap="15" data-space="15" data-direction="column" data-align="center" data-text-align="center">
               <text
                 data-weight="700"
                 data-wrap="balance"
                 data-text-size="large"
                 data-font-type="hero"
                 data-line="1"
-                data-text-clamp="36"
+                
               >
-                Draw and Export Dotted Icons
+                Draw and Export <br></br>Dotted Icons
               </text>
-            </group>
             <text
               data-wrap="wrap"
               data-max-length="340"
-              data-line="1.5"
-              data-opacity="60"
+              data-line="1.3"
+              data-opacity="50"
             >
               Draw with dots in three sizes, or start from a pre-designed icon
               and export it as SVG.
@@ -362,7 +366,7 @@ function DotIconMaker() {
               setIsEraserActive(false);
             }}
           />
-
+<group></group>
           <separator data-horizontal="dotted" data-opacity="20"></separator>
 
           <group data-space-vertical="30">
@@ -380,7 +384,7 @@ function DotIconMaker() {
               onDotsChange={setActiveDots}
             />
           </group>
-        </group>
+
 
         {/* keeps the editor's bottom clear of the floating toolbar when scrolled */}
         <group
@@ -388,6 +392,11 @@ function DotIconMaker() {
           data-shrink="no"
           data-pointer-event="none"
         ></group>
+
+
+        </group>
+
+
       </group>
 
       {/* floating toolbar (same as Path Builder's): New, Export, Pre-designed, "…" */}
@@ -410,20 +419,22 @@ function DotIconMaker() {
           data-wrap="no"
           data-align="center"
           data-gap="5"
+          //data-border="outline-soft"
         >
           <group data-width="auto" data-shrink="no">
             {renderToolbarButton(
-              "New Icon",
+              "Clear the canvas and start over",
               <Plus size={20} strokeWidth={1.5} />,
               false,
               () => editorRef.current?.newIcon(),
+              "New Icon",
             )}
           </group>
 
           {renderToolbarItem(
             "export",
             "Export Icon",
-            <IconShare size={20} stroke={1.5} />,
+            <ArrowDownToLine size={20} strokeWidth={1.5} />,
             (close, isBottomSheet) => (
               <group data-direction="column" onClick={close}>
                 {exportItems.map((item, index) => (
@@ -506,7 +517,11 @@ function DotIconMaker() {
                         "data-hide": "true",
                       }}
                     >
-                      <group ref={setPopoverGrid} data-wrap="no" data-space-horizontal="15">
+                      <group
+                        ref={setPopoverGrid}
+                        data-wrap="no"
+                        data-space-horizontal="15"
+                      >
                         {buttonData.map((button, index) => (
                           <Tooltip
                             content={button.label}
@@ -527,12 +542,15 @@ function DotIconMaker() {
                               data-direction="column"
                             >
                               <group data-interact="">
-                                <DotDisplay size={"fit"} activeIndexes={button.set} />
+                                <DotDisplay
+                                  size={"fit"}
+                                  activeIndexes={button.set}
+                                />
                               </group>
                             </group>
                           </Tooltip>
                         ))}
-              
+
                         <group
                           data-pointer-event="none"
                           data-name="grid-indicator"
@@ -556,7 +574,10 @@ function DotIconMaker() {
 
                   {isBottomSheet && (
                     <>
-                      <separator data-horizontal="" data-opacity="5"></separator>
+                      <separator
+                        data-horizontal=""
+                        data-opacity="5"
+                      ></separator>
                       <group data-space-horizontal="20">
                         <SheetCloseButton onClose={close} label="Done" />
                       </group>
@@ -569,7 +590,7 @@ function DotIconMaker() {
             >
               {renderToolbarButton(
                 presetsTitle,
-                <IconShapes size={20} stroke={1.5} />,
+                <IconFolder size={20} stroke={1.5} />,
                 toolbarOpen === "presets",
               )}
             </Popover>
@@ -585,6 +606,7 @@ function DotIconMaker() {
               ),
               false,
               togglePreview,
+              "Preview",
             )}
           </group>
           <separator data-vertical="" data-height="20"></separator>

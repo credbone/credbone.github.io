@@ -545,15 +545,19 @@ const DotDisplayEdit = forwardRef<DotDisplayEditHandle, DotDisplayEditProps>(({
         data-contain=""
         data-index="2"
         data-margin="auto"
+        // data-background="context"
+        // data-elevation="2"
+        // data-radius="60"
       >
         <group
           data-direction="column"
           data-gap="30"
           data-align="center"
           data-justify="space-between"
+      
         >
           <group
-            data-space="30"
+            data-space="40"
             data-width="auto"
             data-justify="center"
             data-animation-name="appear-bottom"
@@ -1040,7 +1044,7 @@ export const DotToolControls: React.FC<DotToolControlsProps> = ({
       ))}
     </group>
 
-<group data-adaptive="mobile"></group>
+<group></group>
     {/* Cursor size selector pill — S / M / L */}
 
     <group data-width="auto" data-wrap="no">

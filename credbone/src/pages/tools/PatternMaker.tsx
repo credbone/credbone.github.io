@@ -15,6 +15,7 @@ import ConfigSelect, {
 import { SheetCloseButton } from "./PathBuilder/Panel";
 import Scroll from "../../components/scroll";
 import { useTheme } from "../../components/ThemeProvider";
+import { IconReset } from "../../components/icon/credIcons";
 
 // Tiles are drawn on a 48×48 grid (see Tiles.tsx)
 const TILE = 48;
@@ -260,7 +261,11 @@ const PatternMaker: React.FC = () => {
   const isDefault =
     selectedTiles.size === 0 && scale === SCALE.default && rotation === 0;
 
+  // Bumped on each reset to replay the icon's spin (0 = no spin on first load)
+  const [resetSpin, setResetSpin] = useState(0);
+
   const resetPattern = () => {
+    setResetSpin((n) => n + 1);
     setTiles(new Set());
     setScale(SCALE.default);
     setRotation(0);
@@ -664,35 +669,39 @@ const PatternMaker: React.FC = () => {
       >
         <group
           data-position="center"
-          data-max-length="1200"
+          data-max-length="800"
           data-space="adaptive-30-50"
           data-gap="30"
         >
-          <group data-gap="30" data-direction="column" data-align="start">
-            <group data-gap="15" data-direction="column">
+          <group data-gap="15" data-direction="column" data-align="start">
+
+
+
+
+          <group data-gap="15" data-space="15" data-direction="column" data-align="center" data-text-align="center">
               <text
                 data-weight="700"
                 data-wrap="balance"
                 data-text-size="large"
                 data-font-type="hero"
                 data-line="1"
-                data-text-clamp="36"
+                
               >
-                Build Seamless Layered Patterns
+                Build Seamless <br></br>Layered Patterns
               </text>
-
-              <text
-                data-opacity="50"
-                data-max-length="240"
-                data-line="1.3"
-                data-wrap="wrap"
-              >
+            <text
+              data-wrap="wrap"
+              data-max-length="300"
+              data-line="1.3"
+              data-opacity="50"
+            >
                 Choose any tiles you like—they'll layer together into one
                 pattern.
-              </text>
-            </group>
+            </text>
+          </group>
 
-            <group data-wrap="no" data-gap="10" data-align="center">
+
+            <group data-wrap="no" data-gap="10" data-align="center" data-justify="center">
             <Tooltip
               data-space="15"
               data-radius="15"
@@ -1060,7 +1069,10 @@ const PatternMaker: React.FC = () => {
                           data-shrink="no"
                           data-cursor="pointer"
                           data-interactive=""
-                          data-space-vertical="15"
+                          data-over-color="neutral"
+                          data-height="45"
+                          data-align="center"
+                          data-justify="center"
                           data-radius="15"
                           data-space-horizontal="20"
                           data-background="adaptive-gray"
@@ -1069,9 +1081,19 @@ const PatternMaker: React.FC = () => {
                           data-animation-name="appear-bottom"
                           data-animation-duration="4"
                         >
-                          <text data-opacity={isDefault ? "30" : ""}>
-                            Reset
-                          </text>
+                          <group
+                            key={resetSpin}
+                            data-width="auto"
+                            data-interact=""
+                            data-opacity={isDefault ? "30" : ""}
+                            data-animation-name={
+                              resetSpin ? "rotate-ccw" : undefined
+                            }
+                            data-animation-timing="fancy"
+                            data-animation-duration="6"
+                          >
+                            <IconReset size={20} stroke={1.5}></IconReset>
+                          </group>
                         </group>
                       </Ripple>
                     </group>
