@@ -677,6 +677,7 @@ data-react="brightness"
                   >
                     <text
                       data-weight="700"
+                      data-wrap="balance"
                       data-text-size="large"
                       data-font-type="hero"
                     >

@@ -30,6 +30,11 @@ function Settings() {
     localStorage.removeItem("fav_map");
     localStorage.removeItem("dashboardLayout");
 
+    // Dot Icon Maker: preview card on/off and position, drawing animation
+    localStorage.removeItem("dotEditor_preview");
+    localStorage.removeItem("dotEditor_previewPosition");
+    localStorage.removeItem("dotEditor_animation");
+
     rootRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",

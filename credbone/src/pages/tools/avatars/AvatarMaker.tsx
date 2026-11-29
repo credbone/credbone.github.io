@@ -4,16 +4,16 @@ import Ripple from "../../../components/Ripple";
 import CustomSlider from "../../../components/inputs/slider";
 import { SvgPattern_1 } from "../../../components/icon/svgRes";
 import Popover from "../../../components/popover";
+import { SheetCloseButton } from "../PathBuilder/Panel";
 import { HexColorPicker } from "react-colorful";
 
-import { Link2, ArrowDown, Copy, Share, SmilePlus, Radius } from "lucide-react";
+import { Link2, ArrowDown, Copy, Share, SmilePlus } from "lucide-react";
 import { useSnackbar } from "../../../components/snackbar/SnackbarContainer";
 import MenuItem from "../../../components/MenuItem";
 import Scroll from "../../../components/scroll";
 
 const defaultIndex = 1;
 const defaultRadius = 256;
-const defaultBgColor = avatars[0].color;
 
 const isValidHex = (color: string) => /^#?([a-f\d]{6})$/i.test(color);
 
@@ -62,9 +62,6 @@ const AvatarMaker: React.FC = () => {
   const [tempRadius, setTempRadius] = useState(initial.radius);
   const [bgColor, setBgColor] = useState(initial.bgColor);
 
-  const [loadedKeys, setLoadedKeys] = useState<Set<string>>(
-    new Set([avatars[initial.index].key]),
-  );
   const [blobUrls, setBlobUrls] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -85,8 +82,6 @@ const AvatarMaker: React.FC = () => {
       });
     };
   }, []);
-
-  const [isLoading, setIsLoading] = useState(false);
 
   const [hasChanged, setHasChanged] = useState(false);
 
@@ -218,13 +213,11 @@ const AvatarMaker: React.FC = () => {
       selectedIndexRef.current = index;
       bgColorRef.current = newColor;
       updateURL();
-      setIsLoading(false);
     };
 
     if (blobUrls[avatar.key]) {
       run(true);
     } else {
-      setIsLoading(true);
       fetch(avatar.image_3x, { cache: "force-cache" })
         .then((res) => res.blob())
         .then((blob) => {
@@ -232,7 +225,9 @@ const AvatarMaker: React.FC = () => {
           setBlobUrls((prev) => ({ ...prev, [avatar.key]: url }));
           run(false);
         })
-        .catch(() => setIsLoading(false));
+        .catch(() => {
+          // load failed: keep the current avatar
+        });
     }
   };
 
@@ -514,297 +509,303 @@ const AvatarMaker: React.FC = () => {
   const [isColorOpen, setIsColorOpen] = useState(false);
 
   return (
-    <group data-wrap="no" data-gap="30" data-align="start">
+    <group data-align="start" data-wrap="no" data-height="fit" data-contain="">
+      {/* main column */}
       <group
-        data-position="sticky"
-        data-top="30"
+        data-scroll=""
+        data-height="fit"
         data-direction="column"
-        data-align="start"
-        data-gap="20"
-        data-autofit="1-800"
-        data-length="395"
+        data-wrap="no"
+        data-space="adaptive-30-50"
       >
-        <group
-          data-space="25"
-          data-shrink="no"
-          data-elevation="2"
-          //    data-gap="30"
-          data-direction="column"
-          data-align="start"
-          data-background="context"
-          data-radius="40"
-          data-contain=""
-        >
-          <SvgPattern_1 />
-          <group data-wrap="no" data-justify="center">
-            <group data-direction="column" data-space="8" data-contain="">
-              <text
-                data-text-size="medium"
-                data-ellipsis=""
-                data-font-type="hero"
+        <group data-max-length="1200" data-position="center" data-gap="30">
+          <group
+            data-direction="column"
+            data-align="start"
+            data-gap="20"
+            data-position="center"
+            data-length="395"
+          >
+            <group data-wrap="no" data-justify="center" data-space-horizontal="25">
+              <group data-direction="column" data-space="8" data-contain="">
+                <text
+                  data-text-size="medium"
+                  data-ellipsis=""
+                  data-font-type="hero"
+                >
+                  {selected.name}
+                </text>
+                <text data-ellipsis="" data-opacity="40">
+                  {selected.description}
+                </text>
+              </group>
+
+              <Popover
+                //   bottomsheet
+                //    placement="right"
+
+                data-space="5"
+                data-radius="0"
+                data-elevation="0"
+                data-contain="visible"
+                data-background="none"
+                open={isColorOpen}
+                onOpenChange={(isOpen) => {
+                  if (!isOpen) updateURL();
+                  setIsColorOpen(isOpen);
+                }}
+                content={(closePopover) => (
+                  <group data-width="auto" data-direction="column" data-gap="5">
+                    <group
+                      data-animation-name="appear-bottom"
+                      data-fill-mode="backwards"
+                      data-animation-duration="2.25"
+                      data-elevation="2"
+                      data-index="3"
+                      data-background="context"
+                      data-space="5"
+                      data-radius="20"
+                      data-direction="column"
+                      data-name="cred-react-colorful"
+                      data-width="auto"
+                      data-gap="5"
+                    >
+                      <HexColorPicker
+                        color={bgColor}
+                        onMouseUp={updateURL}
+                        onTouchEnd={updateURL}
+                        onChange={handleColorChange}
+                      />
+                    </group>
+
+
+                  </group>
+                )}
               >
-                {selected.name}
-              </text>
-              <text data-ellipsis="" data-opacity="40">
-                {selected.description}
-              </text>
+                <group data-width="auto">
+                  <Ripple>
+                    <group
+                      data-ink-color="neutral"
+                      data-contain=""
+                      data-width="auto"
+                      data-over-color="neutral"
+                      data-space="10"
+                      data-interactive=""
+                      data-cursor="pointer"
+                      data-align="center"
+                      data-wrap="no"
+                      data-radius="30"
+                    >
+                      <group
+                        data-interact=""
+                        data-length="30"
+                        data-height="30"
+                        data-radius="30"
+                        data-border="outline-soft"
+                        style={{ backgroundColor: bgColor }}
+                      />
+                    </group>
+                  </Ripple>
+                </group>
+              </Popover>
             </group>
 
-            <Popover
-              //   bottomsheet
-              //    placement="right"
+            <group
+              data-space="25"
+              data-shrink="no"
+              data-elevation="2"
+              //    data-gap="30"
+              data-direction="column"
+              data-align="start"
+              data-background="context"
+              data-radius="40"
+              data-contain=""
+            >
+              <SvgPattern_1 />
 
-              data-space="5"
-              data-radius="0"
-              data-elevation="0"
-              data-contain="visible"
-              data-background="none"
-              open={isColorOpen}
-              onOpenChange={(isOpen) => {
-                if (!isOpen) updateURL();
-                setIsColorOpen(isOpen);
-              }}
-              content={(closePopover) => (
-                <group data-width="auto" data-direction="column" data-gap="5">
-                  <group
-                    data-animation-name="appear-bottom"
-                    data-fill-mode="backwards"
-                    data-animation-duration="2.25"
-                    data-elevation="2"
-                    data-index="3"
-                    data-background="context"
+              <group data-contain="" data-align="start" data-direction="column">
+                <group data-space="30">
+                  <svg
+                    data-contain="visible"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="0 0 620 620"
+                    fill="none"
+                  >
+                    <defs>
+                      <clipPath
+                        id={`avatar-preview-${selected.key}`}
+                        clipPathUnits="userSpaceOnUse"
+                      >
+                        <rect x="0" y="-70" width="620" height="320" />
+                        <circle cx="310" cy="310" r={tempRadius} />
+                      </clipPath>
+                    </defs>
+
+                    <circle cx="310" cy="310" r={tempRadius} fill={bgColor} />
+                    <image
+                      ref={imageRef}
+                      x="0"
+                      y={imageY}
+                      width="620"
+                      height="620"
+                      clipPath={`url(#avatar-preview-${selected.key})`}
+                      href={blobUrls[selected.key] ?? selected.image_3x}
+                    />
+                  </svg>
+
+
+                </group>
+              </group>
+
+
+
+              <group
+                onMouseDown={() => {
+                  setIsColorOpen(false);
+                }}
+                onTouchStart={() => {
+                  setIsColorOpen(false);
+                }}
+                data-gap="30"
+              >
+                <group
+                  data-position="center"
+                  data-length="260"
+                  data-wrap="no"
+                  data-gap="15"
+                  data-align="center"
+                >
+                  <text>Size</text>
+                  <separator data-vertical=""></separator>
+                  <CustomSlider
+                    showvalue={false}
+                    handlerWidth={50}
+                    // edgeGap={30}
+                    start={220}
+                    end={310}
+                    value={tempRadius}
+                    onValueChange={handleRadiusChange}
+                    handlerProps={{ "data-animation-name": "slider-smooth" }}
+                    trackLeftProps={{
+                      "data-margin-right": "0",
+                      "data-height": "1",
+                    }}
+                    trackRightProps={{
+                      "data-opacity": "10",
+                      "data-margin-left": "5",
+                      "data-height": "1",
+                    }}
+                  />
+                  <text data-font-feature="tnum" data-opacity="30">
+                    {tempRadius}
+                  </text>
+                </group>
+
+                <group data-wrap="no" data-gap={hasChanged ? "10" : undefined}>
+                  <Popover
+                    //   placement="bottom"
+                    bottomsheet
                     data-space="5"
                     data-radius="20"
-                    data-direction="column"
-                    data-name="cred-react-colorful"
-                    data-width="auto"
-                    data-gap="5"
-                  >
-                    <HexColorPicker
-                      color={bgColor}
-                      onMouseUp={updateURL}
-                      onTouchEnd={updateURL}
-                      onChange={handleColorChange}
-                    />
-                  </group>
-
-                  {/* <group
-
-
-              data-animation-name="appear-top"
-                    data-fill-mode="backwards"
-                    data-animation-duration="3.75"
-           
-
-            data-space="5"
-            data-radius="20"
-            data-elevation="2"
-            data-background="context"
-            data-direction="column"
-            data-align="center"
-            //  data-gap="5"
-          >
-
-                            <group
-                              data-name="autoseparation"
-                              data-align="center"
-                              data-direction="column"
-                            >
-                              <separator
-                                data-horizontal=""
-                                data-max-length="100"
-                              ></separator>
-                              <Ripple>
-                                <group
-                                  data-contain=""
-                                  data-ink-color="neutral"
-                                  data-space="15"
-                                  data-interactive=""
-                                  data-over-color="neutral"
-                                  data-cursor="pointer"
-                                  data-radius="15"
-                                  data-align="center"
-                                  data-wrap="no"
-                                  data-justify="center"
-                                  data-gap="10"
-                                  onClick={() => {
-                                   
-                                    closePopover();
-                                  }}
-                                >
-                                  <group data-width="auto">
-                                    <text>Done</text>
-                                  </group>
-                                </group>
-                              </Ripple>
+                    content={(closePopover, isBottomSheet) => (
+                      <group
+                        data-direction="column"
+                        data-length="250"
+                        onClick={closePopover}
+                        data-contain=""
+                      >
+                        {menuItems.map((item, index) => (
+                          <group
+                            key={item.title}
+                            data-name="autoseparation"
+                            data-animation-name="appear-bottom"
+                            data-fill-mode="backwards"
+                            data-animation-duration={2 + index * 0.5}
+                          >
+                            <separator
+                              data-horizontal=""
+                              data-margin-horizontal="10"
+                              data-opacity="5"
+                            ></separator>
+                            <MenuItem
+                              icon={item.icon}
+                              title={item.title}
+                              description={item.description}
+                              onClick={item.onClick}
+                              data-space={isBottomSheet ? "20" : "15"}
+                              data-gap={isBottomSheet ? "20" : "15"}
+                            />
+                          </group>
+                        ))}
+                        {isBottomSheet && (
+                          <>
+                            <group data-height="20"></group>
+                            <group data-direction="column">
+                              <SheetCloseButton onClose={closePopover} label="Close" />
                             </group>
-</group> */}
-                </group>
-              )}
-            >
-              <group data-width="auto">
-                <Ripple>
+                          </>
+                        )}
+                      </group>
+                    )}
+                  >
+                    <group data-fit="2">
+                      <Ripple>
+                        <group
+                          data-contain=""
+                          data-space="15"
+                          data-align="center"
+                          data-justify="center"
+                          data-background="text"
+                          data-interactive=""
+                          data-over-color="neutral"
+                          data-color="main-background"
+                          data-radius="30"
+                          data-cursor="pointer"
+                          data-weight="600"
+                        >
+                          <text>Export</text>
+                        </group>
+                      </Ripple>
+                    </group>
+                  </Popover>
+
                   <group
-                    data-ink-color="neutral"
+                    data-fit={hasChanged ? "1" : "0"}
                     data-contain=""
-                    data-width="auto"
-                    data-over-color="neutral"
-                    data-space="10"
-                    data-interactive=""
-                    data-cursor="pointer"
-                    data-align="center"
-                    data-wrap="no"
-                    data-radius="30"
+                    data-duration=".225"
+                    data-transition-prop="flex"
+                    data-gap="15"
+                    data-position="right"
                   >
-                    <group
-                      data-interact=""
-                      data-length="30"
-                      data-height="30"
-                      data-radius="30"
-                      data-border="outline-soft"
-                      style={{ backgroundColor: bgColor }}
-                    />
+                    <Ripple>
+                      <group
+                        data-opacity={hasChanged ? undefined : "0"}
+                        data-duration=".225"
+                        data-transition-prop="opacity"
+                        data-contain=""
+                        data-space="15"
+                        data-space-horizontal="25"
+                        data-justify="center"
+                        data-interactive=""
+                        data-over-color="neutral"
+                        data-background="adaptive-gray"
+                        data-radius="30"
+                        data-cursor="pointer"
+                        onClick={resetValues}
+                      >
+                        <text>Reset</text>
+                      </group>
+                    </Ripple>
                   </group>
-                </Ripple>
-              </group>
-            </Popover>
-          </group>
-
-          <group data-contain="" data-align="start" data-direction="column">
-            <group data-space="30">
-              <svg
-                data-contain="visible"
-                xmlns="http://www.w3.org/2000/svg"
-                width="100%"
-                height="100%"
-                viewBox="0 0 620 620"
-                fill="none"
-              >
-                <defs>
-                  <clipPath
-                    id={`avatar-preview-${selected.key}`}
-                    clipPathUnits="userSpaceOnUse"
-                  >
-                    <rect x="0" y="-70" width="620" height="320" />
-                    <circle cx="310" cy="310" r={tempRadius} />
-                  </clipPath>
-                </defs>
-
-                <circle cx="310" cy="310" r={tempRadius} fill={bgColor} />
-                <image
-                  ref={imageRef}
-                  x="0"
-                  y={imageY}
-                  width="620"
-                  height="620"
-                  clipPath={`url(#avatar-preview-${selected.key})`}
-                  href={blobUrls[selected.key] ?? selected.image_3x}
-                />
-              </svg>
-
-              {/* {isLoading && (
-    <group
-      data-position="absolute"
-      data-top="0"
-      data-left="0"
-      data-contain=""
-      data-align="center"
-      data-justify="center"
-      data-background=""
-    >
-      <group
-        data-width="auto"
-        data-animation-name="rotate"
-        data-animation-duration="8"
-        data-animation-repeat="infinite"
-        data-animation-timing="linear"
-      >
-        loading
-      </group>
-    </group>
-  )} */}
-            </group>
-          </group>
-
-          {/* <group data-align="center" data-justify="center" data-gap="10">
-
-
-            <separator data-vertical=""></separator>
-
-          {demo_colors.map((c) => (
-            <group key={c.value} data-width="auto">
-              <Ripple>
-                <group
-                  data-background={bgColor === c.value ? "adaptive-gray" : undefined}
-                  data-ink-color="neutral"
-                  data-contain=""
-                  data-width="auto"
-                  data-over-color="neutral"
-                  data-space="10"
-                  data-interactive=""
-                  data-cursor="pointer"
-                  data-align="center"
-                  data-wrap="no"
-                  data-radius="30"
-                 onClick={() => { handleColorChange(c.value); updateURL(); }}
-                >
-                  <group
-                    data-interact=""
-                    data-length="25"
-                    data-height="25"
-                    data-radius="25"
-                    data-border="outline-soft"
-                    style={{ backgroundColor: c.value }}
-                  />
                 </group>
-              </Ripple>
-            </group>
-          ))}
-          </group> */}
-
-          <group
-            onMouseDown={() => {
-              setIsColorOpen(false);
-            }}
-            onTouchStart={() => {
-              setIsColorOpen(false);
-            }}
-            data-gap="30"
-          >
-            <group
-              data-position="center"
-              data-length="260"
-              data-wrap="no"
-              data-gap="15"
-              data-align="center"
-            >
-              <text>Size</text>
-              <separator data-vertical=""></separator>
-              <CustomSlider
-                showvalue={false}
-                handlerWidth={50}
-                // edgeGap={30}
-                start={220}
-                end={310}
-                value={tempRadius}
-                onValueChange={handleRadiusChange}
-                handlerProps={{ "data-animation-name": "slider-smooth" }}
-                trackLeftProps={{
-                  "data-margin-right": "0",
-                  "data-height": "1",
-                }}
-                trackRightProps={{
-                  "data-opacity": "10",
-                  "data-margin-left": "5",
-                  "data-height": "1",
-                }}
-              />
-              <text data-font-feature="tnum" data-opacity="30">
-                {tempRadius}
-              </text>
+              </group>
             </group>
 
-            <group data-adaptive="mobile" data-contain="">
+
+
+            <group data-adaptive="mobile-1000" data-contain="">
               <Popover
                 bottomsheet
                 dim={false}
@@ -813,12 +814,9 @@ const AvatarMaker: React.FC = () => {
                 data-space="0"
                 data-radius="30"
                 data-length="600"
-
-
-                                        data-animation-name="appear-bottom"
-                        data-fill-mode="backwards"
-                        data-animation-duration="2.25"
-
+                data-animation-name="appear-bottom"
+                data-fill-mode="backwards"
+                data-animation-duration="2.25"
                 content={(closePopover, isBottomSheet) => (
                   <group data-direction="column" data-wrap="no" data-contain="">
                     <group
@@ -832,11 +830,7 @@ const AvatarMaker: React.FC = () => {
                           "data-hide": "true",
                         }}
                       >
-                        <group
-                          ref={setStripRef}
-                          data-wrap="no"
-                          data-gap="1"
-                        >
+                        <group ref={setStripRef} data-wrap="no" data-gap="1">
                           {avatarGrid("grid-b", { "data-length": "160" })}
                         </group>
                       </Scroll>
@@ -875,11 +869,9 @@ const AvatarMaker: React.FC = () => {
                         data-align="center"
                         data-justify="center"
                         data-weight="600"
-
-                                                                data-animation-name="appear-bottom"
+                        data-animation-name="appear-bottom"
                         data-fill-mode="backwards"
                         data-animation-duration="2.75"
-
                       >
                         <text>Done</text>
                       </group>
@@ -912,115 +904,60 @@ const AvatarMaker: React.FC = () => {
                 </group>
               </Popover>
             </group>
-
-            <group data-wrap="no" data-gap={hasChanged ? "10" : undefined}>
-              <Popover
-                //   placement="bottom"
-                bottomsheet
-                data-space="5"
-                data-radius="20"
-                content={(closePopover, isBottomSheet) => (
-                  <group
-                    data-direction="column"
-                    data-length="250"
-                    onClick={closePopover}
-                    data-contain=""
-                  >
-                    {menuItems.map((item, index) => (
-                      <group
-                        key={item.title}
-                        data-name="autoseparation"
-                        data-animation-name="appear-bottom"
-                        data-fill-mode="backwards"
-                        data-animation-duration={2 + index * 0.5}
-                      >
-                        <separator
-                          data-horizontal=""
-                          data-margin-horizontal="10"
-                          data-opacity="5"
-                        ></separator>
-                        <MenuItem
-                          icon={item.icon}
-                          title={item.title}
-                          description={item.description}
-                          onClick={item.onClick}
-                          data-space={isBottomSheet ? "20" : "15"}
-                          data-gap={isBottomSheet ? "20" : "15"}
-                        />
-                      </group>
-                    ))}
-                  </group>
-                )}
-              >
-                <group data-fit="2">
-                  <Ripple>
-                    <group
-                      data-contain=""
-                      data-space="15"
-                      data-align="center"
-                      data-justify="center"
-                      data-background="text"
-                      data-interactive=""
-                      data-over-color="neutral"
-                      data-color="main-background"
-                      data-radius="30"
-                      data-cursor="pointer"
-                      data-weight="600"
-                    >
-                      <text>Export</text>
-                    </group>
-                  </Ripple>
-                </group>
-              </Popover>
-
-              <group
-                data-fit={hasChanged ? "1" : "0"}
-                data-contain=""
-                data-duration=".225"
-                data-transition-prop="flex"
-                data-gap="15"
-                data-position="right"
-              >
-                <Ripple>
-                  <group
-                    data-opacity={hasChanged ? undefined : "0"}
-                    data-duration=".225"
-                    data-transition-prop="opacity"
-                    data-contain=""
-                    data-space="15"
-                    data-space-horizontal="25"
-                    data-justify="center"
-                    data-interactive=""
-                    data-over-color="neutral"
-                    data-background="adaptive-gray"
-                    data-radius="30"
-                    data-cursor="pointer"
-                    onClick={resetValues}
-                  >
-                    <text>Reset</text>
-                  </group>
-                </Ripple>
-              </group>
-            </group>
           </group>
         </group>
       </group>
 
+      {/* right panel from 1000px (same frame as Pattern Maker's) */}
       <group
+        data-height="fit"
         data-wrap="no"
-        data-gap="1"
-        data-contain=""
-        data-border=""
-        data-radius="40"
-        data-adaptive="desktop"
+        data-length="450-300"
+        data-shrink="no"
+        data-adaptive="desktop-1000"
+        data-animation-name="appear-right"
+        data-animation-duration="2.25"
       >
+        <group data-space-vertical="30" data-width="auto">
+          <separator data-vertical="" data-height="fit"></separator>
+        </group>
         <group
-          data-type="grid"
-          data-gap="1"
-          data-grid-template="180"
-          data-contain=""
+          data-direction="column"
+          data-height="fit"
+          data-scroll=""
+          data-wrap="no"
+          //  data-space-horizontal="30"
+          data-space-vertical="60"
+          data-gap="30"
         >
-          {avatarGrid("grid-a")}
+          <group
+            data-gap="5"
+            data-space-horizontal="30"
+            data-direction="column"
+          >
+            <text
+              data-weight="700"
+              data-text-size="medium"
+              data-ellipsis=""
+              data-font-type="hero"
+              data-line="1"
+            >
+              Characters
+            </text>
+            <text data-wrap="wrap" data-opacity="40">
+              Pick a character for your avatar.
+            </text>
+          </group>
+
+          <group
+            data-shrink="no"
+            data-type="grid"
+            data-gap="1"
+            data-grid-template="120"
+            data-contain=""
+          >
+            {avatarGrid("grid-a")}
+          </group>
         </group>
       </group>
     </group>

@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from "react"; // add useCallback, useRef back with the segmented toggle
 import ConfigSlider from "../../components/inputs/ConfigSlider";
 import ConfigSwap from "../../components/inputs/ConfigSwap";
-import { SelectOption } from "../../components/inputs/ConfigSelect";
+import ConfigSelect, {
+  SelectOption,
+} from "../../components/inputs/ConfigSelect";
 import { useSnackbar } from "../../components/snackbar/SnackbarContainer";
 import Popover from "../../components/popover";
+import { SheetCloseButton } from "./PathBuilder/Panel";
 import Ripple from "../../components/Ripple";
 import { ArrowDown, Copy } from "lucide-react";
 import MenuItem from "../../components/MenuItem";
-import { SvgPattern_1 } from "../../components/icon/svgRes";
+import Tooltip from "../../components/tooltip";
 
 type Mode = "fill" | "stroke";
 
@@ -16,19 +19,48 @@ const MODES: SelectOption[] = [
   { value: "stroke", name: "Outline" },
 ];
 
-const generator = ({ size = 100, growth = 6, edges = 6, seed = null } = {}) => {
-  var { destPoints, seedValue } = _createPoints(size, growth, edges, seed);
+// "none", "mirror" (left–right), or the number of times the shape repeats around its center
+type Symmetry = "none" | "mirror" | "2" | "3" | "4";
+
+const SYMMETRIES: SelectOption[] = [
+  { value: "none", name: "None" },
+  { value: "mirror", name: "Mirror", hint: "Left and right match" },
+  { value: "2", name: "2×", hint: "Repeats twice around the center" },
+  { value: "3", name: "3×", hint: "Repeats 3 times around the center" },
+  { value: "4", name: "4×", hint: "Repeats 4 times around the center" },
+];
+
+// Blobs are drawn on a 100×100 grid with points reaching its edges, so the view is padded
+// by half the widest stroke (20 / 10 / 2 = 1) to keep outlines from being cut off
+const VIEWBOX = "-1 -1 102 102";
+
+const generator = ({
+  size = 100,
+  growth = 6,
+  edges = 6,
+  seed = null as number | null,
+  symmetry = "none" as Symmetry,
+} = {}) => {
+  var { destPoints, seedValue } = _createPoints(
+    size,
+    growth,
+    edges,
+    seed,
+    symmetry,
+  );
   var path = _createSvgPath(destPoints);
   return { path, seedValue };
 };
 
 const _toRad = (deg: number) => deg * (Math.PI / 180.0);
 
+// Angles start at the top (-90°), so a mirror over the vertical axis maps slice i to n - i
+// for any count, and radial copies start from the top too
 const _divide = (count: number) => {
   var deg = 360 / count;
   return Array(count)
     .fill("a")
-    .map((_, i) => i * deg);
+    .map((_, i) => -90 + i * deg);
 };
 
 const _randomDoubleGenerator = (s: number) => {
@@ -54,10 +86,13 @@ const _magicPoint = (value: number, min: number, max: number) => {
   return radius;
 };
 
+// Two decimals, not whole units: rounding 47.5 and 52.5 both up would break mirrored pairs
+const _round = (value: number) => Math.round(value * 100) / 100;
+
 const _point = (origin: number, radius: number, degree: number) => {
   var x = origin + radius * Math.cos(_toRad(degree));
   var y = origin + radius * Math.sin(_toRad(degree));
-  return [Math.round(x), Math.round(y)];
+  return [_round(x), _round(y)];
 };
 
 const _shuffle = (array: any[]) => {
@@ -65,26 +100,41 @@ const _shuffle = (array: any[]) => {
   return array;
 };
 
+// Radial symmetry needs a whole number of points per copy, so the count rounds up
+// to the next multiple (10 edges at 3× gives 12)
+const _edgeCount = (edges: number, symmetry: Symmetry) => {
+  const copies = symmetry === "none" || symmetry === "mirror" ? 1 : Number(symmetry);
+  return Math.ceil(edges / copies) * copies;
+};
+
+// Which random radius each slice uses: its own, its mirrored partner's, or the matching
+// slice of the first copy
+const _sourceSlice = (i: number, count: number, symmetry: Symmetry) => {
+  if (symmetry === "none") return i;
+  if (symmetry === "mirror") return Math.min(i, (count - i) % count);
+  return i % (count / Number(symmetry));
+};
+
 const _createPoints = (
   size: number,
   minGrowth: number,
-  edgesCount: number,
+  edges: number,
   seed: number | null,
+  symmetry: Symmetry,
 ) => {
   let outerRad = size / 2;
   let innerRad = minGrowth * (outerRad / 10);
   let center = size / 2;
+  let edgesCount = _edgeCount(edges, symmetry);
   let slices = _divide(edgesCount);
   let maxRandomValue = _shuffle([99, 999, 9999, 99999, 999999])[0];
   let id = Math.floor(Math.random() * maxRandomValue);
   let seedValue = seed || id;
   let randVal = _randomDoubleGenerator(seedValue);
-  let destPoints: number[][] = [];
-  slices.forEach((degree) => {
-    let O = _magicPoint(randVal(), innerRad, outerRad);
-    let end = _point(center, O, degree);
-    destPoints.push(end);
-  });
+  let radii = slices.map(() => _magicPoint(randVal(), innerRad, outerRad));
+  let destPoints = slices.map((degree, i) =>
+    _point(center, radii[_sourceSlice(i, edgesCount, symmetry)], degree),
+  );
   return { destPoints, seedValue };
 };
 
@@ -107,11 +157,14 @@ const _createSvgPath = (points: string | any[]) => {
 
 const BlobGenerator: React.FC = () => {
   const [mode, setMode] = useState<Mode>("stroke");
+  const [symmetry, setSymmetry] = useState<Symmetry>("none");
   const [strokeWidth, setStrokeWidth] = useState(10);
   const [blobCount, setBlobCount] = useState(9);
 
   const [points, setPoints] = useState(10);
   const [growth, setGrowth] = useState(3);
+  // Per layer: % each one shrinks by
+  const [nesting, setNesting] = useState(0);
   const [paths, setPaths] = useState<string[]>([""]);
 
   /* Segmented mode toggle indicator: kept for later use with the commented toggle below
@@ -178,12 +231,12 @@ const BlobGenerator: React.FC = () => {
   const generatePaths = (count: number, edges: number, growthVal: number) =>
     Array.from(
       { length: count },
-      () => generator({ edges, growth: growthVal }).path,
+      () => generator({ edges, growth: growthVal, symmetry }).path,
     );
 
   useEffect(() => {
     setPaths(generatePaths(blobCount, points, growth));
-  }, [points, growth]);
+  }, [points, growth, symmetry]);
 
   // Keep path count in sync when blobCount changes without regenerating existing paths
   useEffect(() => {
@@ -200,13 +253,44 @@ const BlobGenerator: React.FC = () => {
     setPaths(generatePaths(blobCount, points, growth));
   };
 
+  // Solid layers darken one by one, so the last (innermost when nested) is the darkest;
+  // shared by the preview and the export so they match
+  const layerOpacity = (i: number) =>
+    mode === "fill" && paths.length > 1
+      ? 1 - ((paths.length - i) / (paths.length + 1)) * 0.8
+      : 1;
+
+  // Each layer shrinks a step more than the one before, around the center.
+  // At 10 layers and 10% the last one is still 10% of the full size
+  const layerScale = (i: number) => 1 - (i * nesting) / 100;
+
+  // Stroke divided by the layer's scale, so every outline draws at the same width
+  const layerStroke = (i: number) => strokeWidth / 10 / layerScale(i);
+
   const getPathAttrs = (i: number) => {
-    const opacity = mode === "fill" ? 1 - (i / paths.length) * 0.75 : 1;
+    const opacity = layerOpacity(i);
     const opacityAttr = opacity < 1 ? ` opacity='${opacity.toFixed(2)}'` : "";
 
     return mode === "fill"
       ? `fill='currentColor'${opacityAttr}`
-      : `fill='none' stroke='currentColor' stroke-width='${strokeWidth / 10}'`;
+      : `fill='none' stroke='currentColor' stroke-width='${_round(layerStroke(i))}'`;
+  };
+
+  // Same as the preview's CSS scale, around (50, 50)
+  const getLayerTransform = (i: number) => {
+    const scale = layerScale(i);
+    if (scale === 1) return "";
+    return ` transform='translate(50 50) scale(${_round(scale)}) translate(-50 -50)'`;
+  };
+
+  const buildSVG = () => {
+    const pathElements = paths
+      .map(
+        (p, i) =>
+          `  <path d='${p}' ${getPathAttrs(i)}${getLayerTransform(i)}/>`,
+      )
+      .join("\n");
+    return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${VIEWBOX}'>\n${pathElements}\n</svg>`;
   };
 
   const exportSVG = () => {
@@ -214,36 +298,23 @@ const BlobGenerator: React.FC = () => {
       .toISOString()
       .replace(/[^\w]/g, "")
       .slice(0, 15);
-    const pathElements = paths
-      .map((p, i) => `  <path d='${p}' ${getPathAttrs(i)}/>`)
-      .join("\n");
 
-    const svgBlob = new Blob(
-      [
-        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\n${pathElements}\n</svg>`,
-      ],
-      { type: "image/svg+xml" },
-    );
-
+    const svgBlob = new Blob([buildSVG()], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(svgBlob);
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(svgBlob);
+    link.href = url;
     link.download = `blob-${currentDateTime}.svg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const { addSnackbar } = useSnackbar();
 
   const copySVGToClipboard = async () => {
-    const pathElements = paths
-      .map((p, i) => `  <path d='${p}' ${getPathAttrs(i)}/>`)
-      .join("\n");
-
-    const svgContent = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\n${pathElements}\n</svg>`;
-
     try {
-      await navigator.clipboard.writeText(svgContent);
+      await navigator.clipboard.writeText(buildSVG());
       addSnackbar("SVG copied to clipboard", 1000);
     } catch (err) {
       addSnackbar("Failed to copy", 1000);
@@ -260,208 +331,192 @@ const BlobGenerator: React.FC = () => {
     {
       icon: <Copy strokeWidth={1.5} size={20} />,
       title: "Copy",
-      description: "Paste in Figma or code ...",
+      description: "Paste in Figma or code",
       onClick: copySVGToClipboard,
     },
   ];
 
   return (
-    <group
-      data-type="grid"
-      data-grid-template="280"
-      data-gap="30"
-      data-align="center"
-    >
+    <group data-align="start" data-direction="column" data-height="fit">
       <group
-        data-border=""
-        data-direction="column"
-        data-radius="40"
-        data-contain=""
-        data-elevation="2"
-        data-space="30"
+        data-position="center"
+        data-max-length="1200"
+        data-space="adaptive-30-50"
         data-gap="30"
-        data-index="2"
       >
-        <SvgPattern_1 />
+        {/* header (same as Pattern Maker's) */}
+        <group data-gap="30" data-direction="column" data-align="start">
+          <group data-gap="15" data-direction="column">
+            <text
+              data-weight="700"
+              data-wrap="balance"
+              data-text-size="large"
+              data-ellipsis=""
+              data-font-type="hero"
+              data-line="1"
+              data-text-clamp="36"
+            >
+              Don't skip your soul-blob.
+            </text>
 
-        <group>
-          <text
-            data-weight="700"
-            data-wrap="preline"
-            data-text-size="large"
-            data-ellipsis=""
-            data-font-type="hero"
-            data-line="1"
-          >
-            Don't skip your<br></br> soul-blob.
-          </text>
+            <text
+              data-opacity="50"
+              data-max-length="240"
+              data-line="1.3"
+              data-wrap="wrap"
+            >
+              Keep pressing the button until you find a blob you like and
+              export it.
+            </text>
+          </group>
+
+          <group data-gap="10" data-width="auto" data-wrap="no">
+            <Tooltip
+              data-space="15"
+              data-radius="15"
+              placement="top"
+              delay={500}
+              content="Draw new blobs"
+            >
+              <group data-width="auto">
+                <Ripple>
+                  <group
+                    data-ink-color="gray-shade-20"
+                    data-contain=""
+                    data-space-vertical="15"
+                    data-space-horizontal="20"
+                    data-align="center"
+                    data-justify="center"
+                    data-background="text"
+                    data-color="main-background"
+                    data-interactive=""
+                    data-over-color="neutral"
+                    data-radius="15"
+                    data-cursor="pointer"
+                    data-width="auto"
+                    onClick={regenerateBlob}
+                  >
+                    <text>Randomize</text>
+                  </group>
+                </Ripple>
+              </group>
+            </Tooltip>
+
+            <Popover
+              bottomsheet
+              data-space="5"
+              data-radius="20"
+              content={(closePopover, isBottomSheet) => (
+                <group
+                  data-direction="column"
+                  data-length={isBottomSheet ? undefined : "240"}
+                  onClick={closePopover}
+                  data-contain=""
+                >
+                  {menuItems.map((item, index) => (
+                    <group
+                      key={item.title}
+                      data-name="autoseparation"
+                      data-animation-name="appear-bottom"
+                      data-fill-mode="backwards"
+                      data-animation-duration={2 + index * 0.5}
+                    >
+                      <separator
+                        data-horizontal=""
+                        data-margin-horizontal="10"
+                        data-opacity="5"
+                      ></separator>
+
+                      <MenuItem
+                        icon={item.icon}
+                        title={item.title}
+                        description={item.description}
+                        onClick={item.onClick}
+                        data-space={isBottomSheet ? "20" : "15"}
+                        data-gap={isBottomSheet ? "20" : "15"}
+                      />
+                    </group>
+                  ))}
+                  {isBottomSheet && (
+                    <>
+                      <group data-height="20"></group>
+                      <group data-direction="column">
+                        <SheetCloseButton onClose={closePopover} label="Close" />
+                      </group>
+                    </>
+                  )}
+                </group>
+              )}
+            >
+              <group data-width="auto">
+                <Ripple>
+                  <group
+                    data-contain=""
+                    data-space-vertical="15"
+                    data-space-horizontal="20"
+                    data-align="center"
+                    data-justify="center"
+                    data-background="adaptive-gray"
+                    data-width="auto"
+                    data-interactive=""
+                    data-over-color="neutral"
+                    data-radius="15"
+                    data-cursor="pointer"
+                  >
+                    <text>Export</text>
+                  </group>
+                </Ripple>
+              </group>
+            </Popover>
+          </group>
         </group>
 
+        <separator data-horizontal="dotted" data-opacity="20"></separator>
+
+        {/* preview */}
         <group
-          //  data-cast-shadow="2"
+          data-space-vertical="30"
           data-justify="center"
           data-animation-name="appear-bottom"
           data-animation-duration="2"
-          data-ratio="1:1"
-          data-align="center"
         >
-          <svg width="256" height="256" viewBox="0 0 100 100">
+          <svg width="256" height="256" viewBox={VIEWBOX}>
             {paths.map((p, i) => {
-              const opacity =
-                mode === "fill" && paths.length > 1
-                  ? 1 - ((i + 1) / (paths.length + 1)) * 0.8
-                  : 1;
+              const opacity = layerOpacity(i);
+              // The transform sits on a group, since the path already transitions d.
+              // Its center is the viewBox's center (50, 50)
               return (
-                <path
+                <g
                   key={i}
-                  data-duration="2.25"
-                  data-transition-prop="d"
-                  d={p}
-                  fill={mode === "fill" ? "currentColor" : "none"}
-                  stroke={mode === "stroke" ? "currentColor" : "none"}
-                  strokeWidth={mode === "stroke" ? strokeWidth / 10 : 0}
-                  opacity={opacity}
-                />
+                  data-origin="center"
+                  style={{
+                    transform: `scale(${layerScale(i)})`,
+                  }}
+                >
+                  <path
+                    data-duration="2.25"
+                    data-transition-prop="d"
+                    d={p}
+                    fill={mode === "fill" ? "currentColor" : "none"}
+                    stroke={mode === "stroke" ? "currentColor" : "none"}
+                    strokeWidth={mode === "stroke" ? layerStroke(i) : 0}
+                    opacity={opacity}
+                  />
+                </g>
               );
             })}
           </svg>
         </group>
 
+        {/* settings: shape | layers | style (same grid as Pattern Maker) */}
         <group
-          data-animation-name="appear-bottom"
-          data-fill-mode="backwards"
-          data-animation-duration="4"
+          data-type="grid"
+          data-grid-template="300"
+          data-gap="30"
+          data-row-gap="15"
+          data-align="start"
         >
-          <text
-            data-wrap="wrap"
-            data-line="1.3"
-            data-length="280"
-            data-opacity="50"
-          >
-            Keep pressing the button until you find a blob you like and export
-            it.
-          </text>
-        </group>
-
-        <group
-          data-radius="20"
-          data-gap="10"
-          data-wrap="no"
-          data-animation-name="appear-bottom"
-          data-animation-duration="2"
-        >
-          <Ripple>
-            <group
-              data-ink-color="main-deep"
-              data-space="15"
-              data-align="center"
-              data-justify="center"
-              data-background="main"
-              data-color="main-text"
-              data-contain=""
-              data-interactive=""
-              data-radius="15"
-              data-cursor="pointer"
-              onClick={regenerateBlob}
-              data-animation-name="appear-bottom"
-              data-animation-duration="3"
-            >
-              <text>Randomize</text>
-            </group>
-          </Ripple>
-
-          <Popover
-            bottomsheet
-            data-space="5"
-            data-radius="20"
-            content={(closePopover, isBottomSheet) => (
-              <group
-                data-direction="column"
-                data-length={isBottomSheet ? undefined : "240"}
-                onClick={closePopover}
-                data-contain=""
-              >
-                {menuItems.map((item, index) => (
-                  <group
-                    key={item.title}
-                    data-name="autoseparation"
-                    data-animation-name="appear-bottom"
-                    data-fill-mode="backwards"
-                    data-animation-duration={2 + index * 0.5}
-                  >
-                    <separator
-                      data-horizontal=""
-                      data-margin-horizontal="10"
-                      data-opacity="5"
-                    ></separator>
-
-                    <MenuItem
-                      icon={item.icon}
-                      title={item.title}
-                      description={item.description}
-                      onClick={item.onClick}
-                      data-space={isBottomSheet ? "20" : "15"}
-                      data-gap={isBottomSheet ? "20" : "15"}
-                    />
-                  </group>
-                ))}
-              </group>
-            )}
-          >
-            <group data-width="auto">
-              <Ripple>
-                <group
-                  data-contain=""
-                  data-space="15"
-                  data-space-horizontal="25"
-                  data-align="center"
-                  data-justify="center"
-                  data-background="adaptive-gray"
-                  data-color="adaptive-gray"
-                  data-width="auto"
-                  data-interactive=""
-                  data-over-color="neutral"
-                  data-radius="15"
-                  data-cursor="pointer"
-                  data-animation-name="appear-bottom"
-                  data-animation-duration="4"
-                >
-                  <text>Export</text>
-                </group>
-              </Ripple>
-            </group>
-          </Popover>
-        </group>
-      </group>
-
-      <group data-direcion="column" >
-
-
-        <group 
-    //    data-border=""
-          //data-radius="40"
-          
-          >
-
-
-        <group  data-direction="column" data-space="30" data-space-bottom="0" data-gap="10">
-          <text
-            data-weight="700"
-            data-wrap="preline"
-            data-text-size="large"
-            data-ellipsis=""
-            data-font-type="hero"
-            data-line="1"
-          >
-            Customize
-          </text>
-
-          <text data-wrap="wrap" data-length="200" data-opacity="40">
-            Configure shape smoothness and edge count.
-          </text>
-        </group>
-
-          <group data-direction="column" data-gap="15" data-space="30">
+          <group data-direction="column" data-gap="15">
             <ConfigSlider
               label="Edges"
               start={3}
@@ -478,6 +533,16 @@ const BlobGenerator: React.FC = () => {
               onValueChange={(value) => setGrowth(value)}
             />
 
+            <ConfigSelect
+              label="Symmetry"
+              options={SYMMETRIES}
+              value={symmetry}
+              onSelect={(value) => setSymmetry(value as Symmetry)}
+              bottomsheet
+            />
+          </group>
+
+          <group data-direction="column" data-gap="15">
             <ConfigSlider
               label="Amount"
               start={1}
@@ -485,93 +550,18 @@ const BlobGenerator: React.FC = () => {
               value={blobCount}
               onValueChange={(value) => setBlobCount(value)}
             />
+
+            <ConfigSlider
+              label="Nesting"
+              start={0}
+              end={10}
+              value={nesting}
+              onValueChange={(value) => setNesting(value)}
+              format={(value) => `${value}%`}
+            />
           </group>
 
-          {/* Mode toggle (segmented, sliding indicator): kept for later use.
-              Restore together with the indicator logic above and the useCallback/useRef imports.
-          <group
-            //  data-radius="25"
-            // data-contain=""
-
-            data-justify="center"
-          >
-            <group
-              data-gap="15"
-              data-space-vertical="20"
-           //   data-direction="column"
-           data-align="center"
-              data-wrap="no"
-            >
-              <group data-width="auto" data-space="5" data-opacity="40">
-                <text>Blob Style</text>
-              </group>
-
-              <group
-                ref={modeToggleRef}
-                data-fit="1"
-                data-gap="3"
-                data-space="3"
-                data-radius="15"
-                data-wrap="no"
-                data-background="adaptive-gray"
-             //   data-border=""
-              >
-                // Rendered before the options so their labels paint above the fill
-                <group
-                  ref={modeIndicatorRef}
-                  data-position="absolute"
-                  data-top="0"
-                  data-left="0"
-                  data-height="fit"
-                  data-space="3"
-                  data-pointer-event="none"
-                  data-transition-prop="transform"
-                  data-duration=".325"
-                  data-timing="fancy"
-                  style={{
-                    width: modeIndicatorStyle.width,
-                    transform: `translateX(${modeIndicatorStyle.left}px)`,
-                  }}
-                >
-                  <group
-                    data-height="fit"
-                    data-radius="12"
-                    data-background="white"
-                    data-border="outline"
-                  ></group>
-                </group>
-                {(["fill", "stroke"] as const).map((m) => (
-                  <Ripple key={m}>
-                    <group
-                      data-ink-color="none"
-                      data-over-color="neutral"
-                      key={m}
-                      // data-width="auto"
-                      data-contain=""
-                      data-height="40"
-                      data-space-horizontal="20"
-                      data-align="center"
-                      data-justify="center"
-                      data-selected={mode === m ? "true" : undefined}
-                      data-color={mode === m ? "black" : ""}
-                      data-radius="12"
-                      data-cursor="pointer"
-                      data-interactive=""
-                      onClick={() => setMode(m)}
-                    >
-                      <text>{m === "fill" ? "Solid" : "Outline"}</text>
-                    </group>
-                  </Ripple>
-                ))}
-              </group>
-            </group>
-          </group>
-          */}
-
-
-  <separator data-horizontal="" data-opacity="5"></separator>
-
-<group data-space="30">
+          <group data-direction="column">
             <group data-width="auto">
               <ConfigSwap
                 label="Blob Style"
@@ -580,33 +570,103 @@ const BlobGenerator: React.FC = () => {
                 onSelect={(v) => setMode(v as Mode)}
               />
             </group>
- 
 
-          <group
-          
-            data-opacity={mode === "stroke" ? undefined : "0"}
-          //   data-hide={mode === "stroke" ? undefined : "true"}
-            data-translate-vertical={mode === "stroke" ? undefined : "50%"}
-            data-duration=".125"
-            data-pointer-event={mode === "stroke" ? undefined : "none"}
-            //data-transition-behavior="allow-discrete"
-            data-max-height={mode === "stroke" ? "70" : "0"}
-          >
-            <group data-height="15"></group>
+            {/* Mode toggle (segmented, sliding indicator): kept for later use.
+                Restore together with the indicator logic above and the useCallback/useRef imports.
+            <group data-justify="center">
+              <group
+                data-gap="15"
+                data-space-vertical="20"
+                data-align="center"
+                data-wrap="no"
+              >
+                <group data-width="auto" data-space="5" data-opacity="40">
+                  <text>Blob Style</text>
+                </group>
+
+                <group
+                  ref={modeToggleRef}
+                  data-fit="1"
+                  data-gap="3"
+                  data-space="3"
+                  data-radius="15"
+                  data-wrap="no"
+                  data-background="adaptive-gray"
+                >
+                  // Rendered before the options so their labels paint above the fill
+                  <group
+                    ref={modeIndicatorRef}
+                    data-position="absolute"
+                    data-top="0"
+                    data-left="0"
+                    data-height="fit"
+                    data-space="3"
+                    data-pointer-event="none"
+                    data-transition-prop="transform"
+                    data-duration=".325"
+                    data-timing="fancy"
+                    style={{
+                      width: modeIndicatorStyle.width,
+                      transform: `translateX(${modeIndicatorStyle.left}px)`,
+                    }}
+                  >
+                    <group
+                      data-height="fit"
+                      data-radius="12"
+                      data-background="white"
+                      data-border="outline"
+                    ></group>
+                  </group>
+                  {(["fill", "stroke"] as const).map((m) => (
+                    <Ripple key={m}>
+                      <group
+                        data-ink-color="none"
+                        data-over-color="neutral"
+                        key={m}
+                        data-contain=""
+                        data-height="40"
+                        data-space-horizontal="20"
+                        data-align="center"
+                        data-justify="center"
+                        data-selected={mode === m ? "true" : undefined}
+                        data-color={mode === m ? "black" : ""}
+                        data-radius="12"
+                        data-cursor="pointer"
+                        data-interactive=""
+                        onClick={() => setMode(m)}
+                      >
+                        <text>{m === "fill" ? "Solid" : "Outline"}</text>
+                      </group>
+                    </Ripple>
+                  ))}
+                </group>
+              </group>
+            </group>
+            */}
+
+            {/* Stroke slider slides in for Outline only */}
             <group
+              data-opacity={mode === "stroke" ? undefined : "0"}
               data-translate-vertical={mode === "stroke" ? undefined : "50%"}
-              data-duration=".225"
+              data-duration=".125"
+              data-pointer-event={mode === "stroke" ? undefined : "none"}
+              data-max-height={mode === "stroke" ? "70" : "0"}
             >
-              <ConfigSlider
-                label="Stroke"
-                start={1}
-                end={20}
-                value={strokeWidth}
-                onValueChange={(value) => setStrokeWidth(value)}
-              />
+              <group data-height="15"></group>
+              <group
+                data-translate-vertical={mode === "stroke" ? undefined : "50%"}
+                data-duration=".225"
+              >
+                <ConfigSlider
+                  label="Stroke"
+                  start={1}
+                  end={20}
+                  value={strokeWidth}
+                  onValueChange={(value) => setStrokeWidth(value)}
+                />
+              </group>
             </group>
           </group>
-</group>
         </group>
       </group>
     </group>

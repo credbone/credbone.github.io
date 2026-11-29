@@ -2,12 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import Tooltip from "../../components/tooltip";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 import Popover from "../../components/popover";
+import { SheetCloseButton } from "./PathBuilder/Panel";
 
 import Ripple from "../../components/Ripple";
 // Link2 is for the commented-out Share Link menu item; re-add it if that comes back
 import { ArrowDown, Braces, Copy, Link2Icon, Plus, Share } from "lucide-react";
 import ConfigSlider from "../../components/inputs/ConfigSlider";
-import ConfigSelect, { SelectOption } from "../../components/inputs/ConfigSelect";
+import ConfigSelect, {
+  SelectOption,
+} from "../../components/inputs/ConfigSelect";
 import ConfigSwap from "../../components/inputs/ConfigSwap";
 import { useSnackbar } from "../../components/snackbar/SnackbarContainer";
 import { isMobile } from "react-device-detect";
@@ -58,12 +61,6 @@ const defaultGamma = 1.0;
 const defaultHue: HueDirection = "shorter";
 const defaultContrast = 100;
 const defaultVia: ViaColor = "gray";
-
-
-
-
-
-
 
 const ColorMixer: React.FC = () => {
   const { addSnackbar } = useSnackbar();
@@ -216,7 +213,9 @@ const ColorMixer: React.FC = () => {
   // or at the real value when there's nothing to count or motion is reduced
   const [introStart] = useState(() => {
     const min = Math.max(3, initialState.colors.length);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     return !reduced && initialState.steps > min ? min : null;
   });
 
@@ -455,9 +454,15 @@ const ColorMixer: React.FC = () => {
     const lg = srgbToLinear(g);
     const lb = srgbToLinear(b);
 
-    const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-    const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-    const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+    const l = Math.cbrt(
+      0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb,
+    );
+    const m = Math.cbrt(
+      0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb,
+    );
+    const s = Math.cbrt(
+      0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb,
+    );
 
     const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
     const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
@@ -832,132 +837,145 @@ const ColorMixer: React.FC = () => {
     }
   };
 
+  const svgToPng = (
+    svgString: string,
+    width: number,
+    height: number,
+  ): Promise<File> => {
+    return new Promise((resolve, reject) => {
+      const blob = new Blob([svgString], { type: "image/svg+xml" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
 
+        const scale = 2;
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext("2d");
+        ctx?.scale(scale, scale);
+        ctx?.drawImage(img, 0, 0);
 
-const svgToPng = (svgString: string, width: number, height: number): Promise<File> => {
-  return new Promise((resolve, reject) => {
-    const blob = new Blob([svgString], { type: 'image/svg+xml' });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      
-      const scale = 2;
-canvas.width = width * scale;
-canvas.height = height * scale;
-     const ctx = canvas.getContext('2d');
-ctx?.scale(scale, scale);
-ctx?.drawImage(img, 0, 0);
-      
-      canvas.toBlob(blob => {
+        canvas.toBlob((blob) => {
+          URL.revokeObjectURL(url);
+          if (blob)
+            resolve(new File([blob], "gradient.png", { type: "image/png" }));
+          else reject();
+        }, "image/png");
+      };
+      img.onerror = () => {
         URL.revokeObjectURL(url);
-        if (blob) resolve(new File([blob], 'gradient.png', { type: 'image/png' }));
-        else reject();
-      }, 'image/png');
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(); };
-    img.src = url;
-  });
-};
+        reject();
+      };
+      img.src = url;
+    });
+  };
 
-const handleNativeShare = async () => {
-  if (!('share' in navigator)) return;
+  const handleNativeShare = async () => {
+    if (!("share" in navigator)) return;
 
-  const svg = generateSVG();
-  const width = 45 * gradient.length;
-  const height = 100;
+    const svg = generateSVG();
+    const width = 45 * gradient.length;
+    const height = 100;
 
-  const shareData: ShareData = { url: window.location.href };
+    const shareData: ShareData = { url: window.location.href };
 
-  try {
-    const file = await svgToPng(svg, width, height);
-    if (navigator.canShare?.({ files: [file] })) {
-      shareData.files = [file];
+    try {
+      const file = await svgToPng(svg, width, height);
+      if (navigator.canShare?.({ files: [file] })) {
+        shareData.files = [file];
+      }
+    } catch {
+      // share URL only
     }
-  } catch {
-    // share URL only
-  }
 
-  try {
-    await navigator.share(shareData);
-  } catch (err) {
-    if ((err as DOMException).name !== "AbortError") console.error(err);
-  }
-};
-
-
-
+    try {
+      await navigator.share(shareData);
+    } catch (err) {
+      if ((err as DOMException).name !== "AbortError") console.error(err);
+    }
+  };
 
   const menuItems = [
+    ...("share" in navigator
+      ? [
+          {
+            icon: <Share strokeWidth={1.5} size={20} />,
+            title: "Share",
+            description: "Send gradient via...",
+            onClick: handleNativeShare,
+          },
+        ]
+      : []),
 
-
-      ...('share' in navigator ? [{
-  icon: <Share strokeWidth={1.5} size={20} />,
-  title: "Share",
-  description: "Send gradient via...",
-  onClick: handleNativeShare,
-}] : []),
-
-
-  { icon: <ArrowDown strokeWidth={1.5} size={20} />, title: "Download", description: "Save gradient for later", onClick: downloadSVG, },
-  { icon: <Copy strokeWidth={1.5} size={20} />, title: "Copy", description: "Paste in Figma or code ...", onClick: copyToClipboard, },
-  // The Share Link button next to Export does this now
-  // { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
-  { icon: <Braces strokeWidth={1.5} size={20}/>, title: "CSS", description: "Paste into your stylesheet", onClick: copyCSSGradient, },
-
-
-
-
-
-];
-
-
+    {
+      icon: <ArrowDown strokeWidth={1.5} size={20} />,
+      title: "Download",
+      description: "Save gradient for later",
+      onClick: downloadSVG,
+    },
+    {
+      icon: <Copy strokeWidth={1.5} size={20} />,
+      title: "Copy",
+      description: "Paste in Figma or code ...",
+      onClick: copyToClipboard,
+    },
+    // The Share Link button next to Export does this now
+    // { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
+    {
+      icon: <Braces strokeWidth={1.5} size={20} />,
+      title: "CSS",
+      description: "Paste into your stylesheet",
+      onClick: copyCSSGradient,
+    },
+  ];
 
   return (
-    <group data-align="start" data-direction="column" data-height="fit" >
-
-<group data-position="center" data-max-length="1200" data-space="adaptive-30-50" data-gap="30">
-
-
-
-
-
-
-{/* colors */}
-
-<group data-direction="column" data-gap="30">
-        <group
-      
-        data-width="auto"
+    <group data-align="start" data-direction="column" data-height="fit">
+      <group
+        data-position="center"
+        data-max-length="1200"
+        data-space="adaptive-30-50"
         data-gap="30"
-        data-direction="column"
-        data-align="start"
       >
-        <group data-align="start" data-wrap="no">
-          <group data-gap="15">
-            <group>
-              <text
-                data-weight="700"
-                data-wrap="preline"
-                data-text-size="large"
-                data-ellipsis=""
-                data-font-type="hero"
-                data-line="1"
-                data-text-clamp="36"
-              >
-                Mix Colors & Create Gradients
-              </text>
+        {/* colors */}
+
+        <group data-direction="column" data-gap="30">
+          <group
+            data-width="auto"
+            data-gap="30"
+            data-direction="column"
+            data-align="start"
+          >
+            <group data-align="start" data-wrap="no">
+              <group data-gap="15">
+                <group>
+                  <text
+                    data-weight="700"
+                    data-wrap="balance"
+                    data-text-size="large"
+                    data-ellipsis=""
+                    data-font-type="hero"
+                    data-line="1"
+                    data-text-clamp="36"
+                  >
+                    Mix Colors & Create Gradients
+                  </text>
+                </group>
+                <text
+                  data-wrap="wrap"
+                  data-max-length="340"
+                  data-line="1.5"
+                  data-opacity="60"
+                >
+                  Build vivid gradients and palettes from up to five colors,
+                  with no muddy middle tones.
+                </text>
+              </group>
             </group>
-            <text data-wrap="wrap" data-max-length="340" data-line="1.5" data-opacity="60">
-              Build vivid gradients and palettes from up to five colors,
-              with no muddy middle tones.
-            </text>
           </group>
-        </group>
-      </group>
 
           <group
-        
             data-width="auto"
             data-wrap="no"
             data-gap="10"
@@ -1140,12 +1158,12 @@ const handleNativeShare = async () => {
                 </group>
               </group>
             ))}
-            
+
             {colors.length < 5 && (
               <>
                 <Ripple>
                   <group
-                 // data-background="adaptive-gray"
+                    // data-background="adaptive-gray"
                     data-ink-color="neutral"
                     data-contain=""
                     data-width="auto"
@@ -1159,27 +1177,21 @@ const handleNativeShare = async () => {
                     data-animation-duration="3"
                   >
                     <group data-interact="" data-width="auto">
-                      <Plus size={20} strokeWidth={1.5}/>
+                      <Plus size={20} strokeWidth={1.5} />
                     </group>
                   </group>
                 </Ripple>
               </>
             )}
           </group>
-</group>
+        </group>
 
+        <separator data-horizontal="dotted" data-opacity="20"></separator>
 
-<separator data-horizontal="dotted" data-opacity="20"></separator>
+        <group data-direction="column" data-index="3" data-space-vertical="30">
+          <group data-height="70" data-adaptive="desktop"></group>
 
-
-
-<group  data-direction="column" data-index="3" data-space-vertical="30">
-
-<group data-height="70" data-adaptive="desktop">
-
-</group>
-
-            {/* <group>
+          {/* <group>
               <text
                 data-weight="700"
                 data-wrap="preline"
@@ -1193,14 +1205,10 @@ const handleNativeShare = async () => {
               </text>
             </group> */}
 
-
-
-
-
-  <group data-width="auto" data-position="center">
-              {/* The glow and the card tilt together. The stage fills this auto-width
+          <group data-width="auto" data-position="center">
+            {/* The glow and the card tilt together. The stage fills this auto-width
                   wrapper, so the tilt area is the card itself */}
-              <TiltedCard maxTilt={8} lift={20} float reverse>
+            <TiltedCard maxTilt={8} lift={20} float reverse>
               {/* Glow: a blurred copy of the mix behind the card. Groups are
                   position: relative, so the card after it paints on top */}
               <group
@@ -1216,88 +1224,91 @@ const handleNativeShare = async () => {
                 style={{ background: getCssGradient() }}
               />
 
-  <group data-space="5" data-radius="25" data-width="auto" data-elevation="2"
-  
-  // data-background="context"
-  
-  >
-              {displayMode === "steps" ? (
-              // The strip's width follows the step count (45px tiles overlapping by 1px)
-              // and transitions, while the tiles flex to fill it: a new step opens up
-              // from the others and a removed one closes, keeping up with the slider
               <group
-                data-wrap="no"
-                data-contain=""
+                data-space="5"
+                data-radius="25"
                 data-width="auto"
-                data-radius="20"
-                data-transition-prop="width"
-                //data-timing="fancy"
-                data-duration=".125"
-                style={{ width: gradient.length * 44 + 1 }}
+                data-elevation="2"
+
+                // data-background="context"
               >
-                {gradient.map((color, index) => (
+                {displayMode === "steps" ? (
+                  // The strip's width follows the step count (45px tiles overlapping by 1px)
+                  // and transitions, while the tiles flex to fill it: a new step opens up
+                  // from the others and a removed one closes, keeping up with the slider
                   <group
-                    key={index}
-                    data-length="45"
-                    data-margin-left={index === 0 ? undefined : "-1"}
-                    data-fit="1"
-                      //  data-react="grow-1.5"
-                      //  data-duration="1.25"
+                    data-wrap="no"
+                    data-contain=""
+                    data-width="auto"
+                    data-radius="20"
+                    data-transition-prop="width"
+                    //data-timing="fancy"
+                    data-duration=".125"
+                    style={{ width: gradient.length * 44 + 1 }}
                   >
-                    <Tooltip distance={-10} delay={300} content={color}>
+                    {gradient.map((color, index) => (
                       <group
-                        data-interactive=""
-                        data-over-color="neutral"
-                        data-contain=""
-                        data-height="100"
-                        data-shrink="no"
-                        data-direction="column"
-                        data-justify="end"
-                        data-wrap="no"
-                        data-origin="left"
-                      //  data-transition-prop="background-color"
-  
-                     //   data-duration=".175"
-                        style={{
-                          backgroundColor: color,
-                        }}
-                      />
-                    </Tooltip>
+                        key={index}
+                        data-length="45"
+                        data-margin-left={index === 0 ? undefined : "-1"}
+                        data-fit="1"
+                        //  data-react="grow-1.5"
+                        //  data-duration="1.25"
+                      >
+                        <Tooltip distance={-10} delay={300} content={color}>
+                          <group
+                            data-interactive=""
+                            data-over-color="neutral"
+                            data-contain=""
+                            data-height="100"
+                            data-shrink="no"
+                            data-direction="column"
+                            data-justify="end"
+                            data-wrap="no"
+                            data-origin="left"
+                            //  data-transition-prop="background-color"
+
+                            //   data-duration=".175"
+                            style={{
+                              backgroundColor: color,
+                            }}
+                          />
+                        </Tooltip>
+                      </group>
+                    ))}
                   </group>
-                ))}
+                ) : (
+                  <group
+                    data-radius="20"
+                    data-contain=""
+                    data-height="100"
+                    data-length="400"
+                    style={{
+                      background: getCssGradient(),
+                    }}
+                  />
+                )}
               </group>
-            ) : (
-              <group
-                data-radius="20"
-                data-contain=""
-                data-height="100"
-                data-length="400"
-                style={{
-                  background: getCssGradient(),
-                }}
-              />
-            )}
-</group>
-              </TiltedCard>
-</group>
+            </TiltedCard>
+          </group>
 
+          <group data-height="70" data-adaptive="desktop"></group>
+        </group>
+        {/* configs + actions */}
 
-<group data-height="70" data-adaptive="desktop">
-
-</group>
-
-</group>
-{/* configs + actions */}
-
-<group
-  data-type="grid"
-  data-grid-template="300"
-  data-gap="30"
-  data-row-gap="15"
-  data-align="start"
-  
->
-          <group data-direction="column" data-gap="30" data-space-bottom="15" data-align="start">
+        <group
+          data-type="grid"
+          data-grid-template="300"
+          data-gap="30"
+          data-row-gap="15"
+          data-align="start"
+        >
+          <group
+            data-direction="column"
+            data-gap="30"
+            data-space-bottom="15"
+            data-align="start"
+          >
             <ConfigSwap
               label="Display"
               options={DISPLAY_MODES}
@@ -1305,113 +1316,94 @@ const handleNativeShare = async () => {
               onSelect={(value) => setDisplayMode(value as DisplayMode)}
             />
 
-            <text data-wrap="wrap" data-line="1.5" data-opacity="60" data-length="280">
-              Tap a swatch to recolor it, tune the blend, then export
-              it or share a link to the mix.
+            <text
+              data-wrap="wrap"
+              data-line="1.5"
+              data-opacity="60"
+              data-length="280"
+            >
+              Tap a swatch to recolor it, tune the blend, then export it or
+              share a link to the mix.
             </text>
 
             <group data-width="auto" data-gap="30">
               <separator data-horizontal="dotted" data-opacity="20"></separator>
 
               <group data-gap="10" data-width="auto">
-              <Popover
-              data-background="fg"
-                bottomsheet
-                data-space="5"
-                data-radius="20"
-                content={(closePopover, isBottomSheet) => (
-                  <group
-                    data-direction="column"
-                    data-length="250"
-                    onClick={closePopover}
-                    data-contain=""
-                  >
-                    
+                <Popover
+                  data-background="fg"
+                  bottomsheet
+                  data-space="5"
+                  data-radius="20"
+                  content={(closePopover, isBottomSheet) => (
+                    <group
+                      data-direction="column"
+                      data-length="250"
+                      onClick={closePopover}
+                      data-contain=""
+                    >
+                      {menuItems.map((item, index) => (
+                        <group
+                          key={item.title}
+                          data-name="autoseparation"
+                          data-animation-name="appear-bottom"
+                          data-fill-mode="backwards"
+                          data-animation-duration={2 + index * 0.5}
+                        >
+                          <separator
+                            data-horizontal=""
+                            data-margin-horizontal="10"
+                            data-opacity="5"
+                          ></separator>
 
-                    {menuItems.map((item, index) => (
+                          <MenuItem
+                            icon={item.icon}
+                            title={item.title}
+                            description={item.description}
+                            onClick={item.onClick}
+                            data-space={isBottomSheet ? "20" : "15"}
+                            data-gap={isBottomSheet ? "20" : "15"}
+                          />
+                        </group>
+                      ))}
+                      {isBottomSheet && (
+                        <>
+                          <group data-height="20"></group>
+                          <group data-direction="column">
+                            <SheetCloseButton onClose={closePopover} label="Close" />
+                          </group>
+                        </>
+                      )}
+                    </group>
+                  )}
+                >
+                  <group data-width="auto">
+                    <Ripple>
                       <group
-                       key={item.title}
-                        data-name="autoseparation"
-                        data-animation-name="appear-bottom"
-                        data-fill-mode="backwards"
-                        data-animation-duration={2 + index * 0.5}
+                        data-contain=""
+                        data-space="15"
+                        data-align="center"
+                        data-justify="center"
+                        data-background="text"
+                        data-color="main-background"
+                        data-width="auto"
+                        data-interactive=""
+                        data-over-color="neutral"
+                        data-radius="15"
+                        data-cursor="pointer"
                       >
-                        <separator
-                          data-horizontal=""
-                          data-margin-horizontal="10"
-                          data-opacity="5"
-                        ></separator>
-
-                        <MenuItem
-                         
-                          icon={item.icon}
-                          title={item.title}
-                          description={item.description}
-                          onClick={item.onClick}
-                          data-space={isBottomSheet ? "20" : "15"}
-                          data-gap={isBottomSheet ? "20" : "15"}
-                        />
+                        <text>Export Gradient</text>
                       </group>
-                    ))}
+                    </Ripple>
                   </group>
-                )}
-              >
-                <group data-width="auto">
-                  <Ripple>
-                    <group
-                      data-contain=""
-                      data-space="15"
-                      data-align="center"
-                      data-justify="center"
-                      data-background="text"
-                      data-color="main-background"
-                      data-width="auto"
-                      data-interactive=""
-                      data-over-color="neutral"
-                      data-radius="15"
-                      data-cursor="pointer"
-                    >
-                      <text>Export</text>
-                    </group>
-                  </Ripple>
-                </group>
-              </Popover>
+                </Popover>
 
-              <Tooltip
-                data-space="15"
-                data-radius="15"
-                placement="top"
-                delay={500}
-              
-                content="Copy a link to this mix"
-              >
-                <group data-width="auto">
-                  <Ripple>
-                    <group
-                      data-contain=""
-                      data-space="15"
-                      data-width="auto"
-                      data-interactive=""
-                      data-over-color="neutral"
-                      data-background="adaptive-gray"
-                      data-radius="15"
-                      data-cursor="pointer"
-                      onClick={copyShareLink}
-                    >
-                     
-                      <text>Share Link</text>
-                    </group>
-                  </Ripple>
-                </group>
-              </Tooltip>
-
-              {hasChanged && (
                 <Tooltip
                   data-space="15"
                   data-radius="15"
-                  placement="bottom"
+                  placement="top"
                   delay={500}
-                  content="Reset all your adjustments to begin again."
+                  content="Copy a link to this mix"
                 >
                   <group data-width="auto">
                     <Ripple>
@@ -1424,20 +1416,46 @@ const handleNativeShare = async () => {
                         data-background="adaptive-gray"
                         data-radius="15"
                         data-cursor="pointer"
-                        data-animation-name="appear-bottom"
-                        data-fill-mode="backwards"
-                        data-animation-duration="2"
-                        onClick={resetValues}
+                        onClick={copyShareLink}
                       >
-                        <text>Reset</text>
+                        <text>Share Link</text>
                       </group>
                     </Ripple>
                   </group>
                 </Tooltip>
-              )}
+
+                {hasChanged && (
+                  <Tooltip
+                    data-space="15"
+                    data-radius="15"
+                    placement="bottom"
+                    delay={500}
+                    content="Reset all your adjustments to begin again."
+                  >
+                    <group data-width="auto">
+                      <Ripple>
+                        <group
+                          data-contain=""
+                          data-space="15"
+                          data-width="auto"
+                          data-interactive=""
+                          data-over-color="neutral"
+                          data-background="adaptive-gray"
+                          data-radius="15"
+                          data-cursor="pointer"
+                          data-animation-name="appear-bottom"
+                          data-fill-mode="backwards"
+                          data-animation-duration="2"
+                          onClick={resetValues}
+                        >
+                          <text>Reset</text>
+                        </group>
+                      </Ripple>
+                    </group>
+                  </Tooltip>
+                )}
               </group>
             </group>
-
           </group>
 
           <group data-direction="column" data-gap="15">
@@ -1497,11 +1515,8 @@ const handleNativeShare = async () => {
               disabled={method !== "via"}
             />
           </group>
-</group>
-
-
-</group>
-
+        </group>
+      </group>
     </group>
   );
 };

@@ -215,7 +215,7 @@ export default function App() {
             <group data-gap="10" data-direction="column" data-width="auto">
               <text
                 data-weight="700"
-                data-wrap="preline"
+                data-wrap="balance"
                 data-text-size="large"
                 data-ellipsis=""
                 data-font-type="hero"

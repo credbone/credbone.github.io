@@ -75,6 +75,9 @@
 [data-backdrop="20-adaptive"]{-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);background:var(--adaptive-backdrop) }
 [data-backdrop="20-clear"]{-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px); }
 [data-backdrop="20-contrast"]{-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);background:var(--contrast-backdrop)}
+/* theme tinted: mirror data-background="text" / "context" at 75%, flip with the theme */
+[data-backdrop="20-text"]{-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);background:color-mix(in srgb, var(--text-color) 75%, transparent) }
+[data-backdrop="20-context"]{-webkit-backdrop-filter: blur(20px);backdrop-filter: blur(20px);background:color-mix(in srgb, var(--context) 75%, transparent) }
 
 [data-backdrop="10-dark"]{-webkit-backdrop-filter: blur(10px);backdrop-filter: blur(10px);background:rgba(53, 53, 53, 0.75) }
 [data-backdrop="3"]{-webkit-backdrop-filter: blur(3px);backdrop-filter: blur(3px); }
@@ -432,6 +435,12 @@ text[data-width="auto"]{width: initial;}
 [data-length="355"] { width: 355px; }
 [data-length="395"] { width: 395px; }
 [data-length="400"] { width: 400px; }
+
+/* 450px, narrowing to 300px at 1200px and below */
+[data-length="450-300"] { width: 450px; }
+@media (max-width: 1200px) {
+  [data-length="450-300"] { width: 300px; }
+}
 [data-length="410"] { width: 410px; }
 [data-length="500"]{width:500px;}
 [data-length="600"]{width:600px;}

@@ -927,7 +927,6 @@ export const IconDonut: React.FC<IconProps> = ({
   );
 };
 
-
 export const IconArrow: React.FC<IconProps> = ({
   fill = false,
   stroke = 2,
@@ -935,20 +934,106 @@ export const IconArrow: React.FC<IconProps> = ({
 }) => {
   return (
     <Icon {...restProps}>
-           <g
+      <g
         fill="none"
         stroke="currentcolor"
         strokeLinecap="round"
         strokeMiterlimit="10"
         strokeWidth={stroke}
       >
-<path d="M8 16L15.5 8.5" />
-<rect x="2" y="2" width="20" height="20" rx="4" />
-<path d="M8 8H15C15.5523 8 16 8.44772 16 9V16" />
-</g>
+        <path d="M8 16L15.5 8.5" />
+        <rect x="2" y="2" width="20" height="20" rx="4" />
+        <path d="M8 8H15C15.5523 8 16 8.44772 16 9V16" />
+      </g>
     </Icon>
   );
 };
+
+
+
+export const IconShapes: React.FC<IconProps> = ({
+  fill = false,
+  stroke = 2,
+  ...restProps
+}) => {
+  return (
+    <Icon {...restProps}>
+      <g
+        fill="none"
+        stroke="currentcolor"
+        strokeLinecap="round"
+        strokeMiterlimit="10"
+        strokeWidth={stroke}
+      >
+
+
+  <path
+    d="M7.72 22.28H9.1c2.83 0 4.24 0 5.12-.87.88-.88.88-2.3.88-5.13V14.9c0-2.83 0-4.24-.88-5.12s-2.3-.88-5.12-.88H7.7c-2.82 0-4.24 0-5.12.88s-.87 2.3-.87 5.12v1.4c0 2.82 0 4.24.87 5.12.88.87 2.3.87 5.13.87"
+  ></path>
+  <path d="M7.93 8.9a7.18 7.18 0 1 1 7.18 7.17"></path>
+
+      </g>
+    </Icon>
+  );
+};
+
+
+
+export const IconEye: React.FC<IconProps> = ({
+  fill = false,
+  stroke = 2,
+  ...restProps
+}) => {
+  return (
+    <Icon {...restProps}>
+      <g
+        fill="none"
+        stroke="currentcolor"
+        strokeLinecap="round"
+        strokeMiterlimit="10"
+        strokeWidth={stroke}
+      >
+
+
+	<path  stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M2 12C3.0523 7.3229 7.206 4 12 4C16.794 4 20.9477 7.3229 22 12C20.9477 16.6771 16.794 20 12 20C7.206 20 3.0523 16.6771 2 12ZM15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z" />
+
+   </g>
+    </Icon>
+  );
+};
+
+
+export const IconEyeOff: React.FC<IconProps> = ({
+  fill = false,
+  stroke = 2,
+  ...restProps
+}) => {
+  return (
+    <Icon {...restProps}>
+      <g
+        fill="none"
+        stroke="currentcolor"
+        strokeLinecap="round"
+        strokeMiterlimit="10"
+        strokeWidth={stroke}
+      >
+
+
+	<path  stroke-linejoin="round"  d="M18.035 18.035C16.3283 19.2786 14.2337 20 12 20C7.206 20 3.0523 16.6771 2 12C2.562 9.5021 4.0086 7.3904 5.965 5.965M8.8995 4.4277L9.8779 4.2211C10.565 4.076 11.2752 4 12 4C16.794 4 20.9477 7.3229 22 12C21.7487 13.1169 21.3206 14.1566 20.7491 15.0922L20.0706 16.2029M14.1213 14.1213C13.5785 14.6642 12.8285 15 12 15C10.3431 15 9 13.6569 9 12C9 11.1716 9.3358 10.4216 9.8787 9.8787M1.7071 1.7071L22.2929 22.2929" />
+
+   
+
+      </g>
+    </Icon>
+  );
+};
+
+
+
+
+
+
+
 
 
 export const IconDemo: React.FC = () => {

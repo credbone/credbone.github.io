@@ -18,7 +18,7 @@ import PatternMaker from "./PatternMaker";
 import StuckReporter from "../../components/StuckReporter";
 import ColorMixer from "./ColorMixer";
 import Ripple from "../../components/Ripple";
-import ColorSpaceConverter from "./ColorSpaceConverter";
+// import ColorSpaceConverter from "./ColorSpaceConverter";
 
 import PathBulder from "./PathBuilder/PathBulder";
 import Marquee from "../../components/Marquee";
@@ -366,7 +366,8 @@ data-contain=""
           <Route path="BlobGenerator" element={<BlobGenerator />} />
           <Route path="PatternMaker" element={<PatternMaker />} />
           <Route path="ColorMixer" element={<ColorMixer />} />
-          <Route path="ColorSpaceConverter" element={<ColorSpaceConverter />} />
+          {/* Hidden: Color Converter is being reworked */}
+          {/* <Route path="ColorSpaceConverter" element={<ColorSpaceConverter />} /> */}
           <Route path="PathBuilder" element={<PathBulder />} />
           <Route path="AvatarMaker" element={<AvatarMaker />} />
         </Routes>

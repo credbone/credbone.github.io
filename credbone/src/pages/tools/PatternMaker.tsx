@@ -4,7 +4,7 @@ import { SVG_TILES, SVGTile, PATTERN_PRESETS, TILE_SECTIONS } from "./Tiles";
 import Tooltip from "../../components/tooltip";
 import { useSnackbar } from "../../components/snackbar/SnackbarContainer";
 import Popover from "../../components/popover";
-import { ArrowDown, Copy, Plus, Share2, Trash, Trash2 } from "lucide-react";
+import { ArrowDown, Copy, Plus, Share2 } from "lucide-react";
 import Ripple from "../../components/Ripple";
 import MenuItem from "../../components/MenuItem";
 import ConfigSlider from "../../components/inputs/ConfigSlider";
@@ -14,6 +14,7 @@ import ConfigSelect, {
 // Shared with Path Builder for now; moves to components/ with the tools consistency work
 import { SheetCloseButton } from "./PathBuilder/Panel";
 import Scroll from "../../components/scroll";
+import { useTheme } from "../../components/ThemeProvider";
 
 // Tiles are drawn on a 48×48 grid (see Tiles.tsx)
 const TILE = 48;
@@ -168,6 +169,24 @@ const PatternMaker: React.FC = () => {
   const [rotation, setRotation] = useState(initial.rotation);
   // Hides the add button's tooltip while its picker is open
   const [isPickerOpen, setIsPickerOpen] = useState(false);
+  // Preview only: swaps the card to text background with background-colored tiles
+  const [isInverted, setIsInverted] = useState(false);
+
+  // The page's resolved theme ("auto" follows the system), so the toggle can name the
+  // preview's actual look: inverting a light page gives a dark preview and vice versa
+  const { themeMode } = useTheme();
+  const [prefersDark, setPrefersDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (event: MediaQueryListEvent) => setPrefersDark(event.matches);
+    mediaQuery.addEventListener("change", onChange);
+    return () => mediaQuery.removeEventListener("change", onChange);
+  }, []);
+  const isPageDark =
+    themeMode === "dark" || (themeMode === "auto" && prefersDark);
+  const previewLook = isPageDark !== isInverted ? "dark" : "light";
 
   // The preset the current pattern is, if it matches one exactly (tiles, scale and rotation);
   // "" shows the select's placeholder
@@ -317,7 +336,7 @@ const PatternMaker: React.FC = () => {
     },
     {
       icon: <Copy strokeWidth={1.5} size={20} />,
-      title: "Copy SVG",
+      title: "Copy",
       description: "Paste in Figma or code",
       onClick: copySVGToClipboard,
     },
@@ -635,22 +654,6 @@ const PatternMaker: React.FC = () => {
 
   return (
     <group data-align="start" data-wrap="no" data-height="fit" data-contain="">
-      <svg
-        viewBox="0 0 48 48"
-        style={{ position: "absolute", width: 0, height: 0 }}
-      >
-        <defs>
-          <pattern
-            id={`combined-svg-${patternKey}`}
-            width={TILE}
-            height={TILE}
-            patternUnits="userSpaceOnUse"
-            patternContentUnits="userSpaceOnUse"
-          >
-            {renderTiles(selectedList)}
-          </pattern>
-        </defs>
-      </svg>
 
       {/* main column */}
       <group
@@ -669,14 +672,14 @@ const PatternMaker: React.FC = () => {
             <group data-gap="15" data-direction="column">
               <text
                 data-weight="700"
-                data-wrap="preline"
+                data-wrap="balance"
                 data-text-size="large"
                 data-ellipsis=""
                 data-font-type="hero"
                 data-line="1"
                 data-text-clamp="36"
               >
-                Build Seamless Patterns
+                Build Seamless Layered Patterns
               </text>
 
               <text
@@ -690,6 +693,7 @@ const PatternMaker: React.FC = () => {
               </text>
             </group>
 
+            <group data-wrap="no" data-gap="10" data-align="center">
             <Tooltip
               data-space="15"
               data-radius="15"
@@ -715,6 +719,64 @@ const PatternMaker: React.FC = () => {
                 </Ripple>
               </group>
             </Tooltip>
+
+           
+
+            <Tooltip
+              data-space="15"
+              data-radius="15"
+              placement="top"
+              delay={500}
+              content="Invert preview colors"
+            >
+              <group data-width="auto">
+                <Ripple>
+                  <group
+                    data-contain=""
+                    data-cursor="pointer"
+                    data-interactive=""
+                    data-space-vertical="15"
+                    data-radius="15"
+                    data-space-horizontal="20"
+                    data-background={isInverted ? "text" : "adaptive-gray"}
+                    data-color={isInverted ? "main-background" : undefined}
+                    data-width="auto"
+                    role="button"
+                    data-gap="15"
+                    tabIndex={0}
+                    aria-pressed={isInverted}
+                    onClick={() => setIsInverted((prev) => !prev)}
+                    onKeyDown={(event: React.KeyboardEvent) =>
+                      onPressKey(event, () => setIsInverted((prev) => !prev))
+                    }
+                  >
+                    <text>Preview</text>
+                    <separator data-vertical="" data-height="15"></separator>
+                    <group
+                      data-align="center"
+                      data-justify="center"
+                      data-width="auto"
+                      data-wrap="no"
+                    >
+                      {["light", "dark"].map((look) => (
+                        <text
+                          key={look}
+                          data-ellipsis=""
+                          data-transition-prop="font-size"
+                          data-duration="2"
+                          data-text-size={previewLook === look ? "" : "0"}
+                          aria-hidden={previewLook !== look}
+                        >
+                          {look === "light" ? "Light" : "Dark"}
+                        </text>
+                      ))}
+                    </group>
+                  </group>
+                </Ripple>
+              </group>
+            </Tooltip>
+          </group>
+
           </group>
 
           <separator data-horizontal="dotted" data-opacity="20"></separator>
@@ -730,7 +792,13 @@ const PatternMaker: React.FC = () => {
               data-direction="column"
               data-position="center"
             >
-              <group data-space="10" data-gap="30">
+              <group
+                data-space="10"
+                data-gap="30"
+                data-radius="40"
+                data-background={isInverted ? "text" : undefined}
+                data-color={isInverted ? "main-background" : undefined}
+              >
                 <group
                   data-direction="column"
                   data-ratio="1:1"
@@ -740,6 +808,28 @@ const PatternMaker: React.FC = () => {
                   data-radius="30"
                   data-border="outline-soft"
                 >
+
+
+
+      <svg
+        viewBox="0 0 48 48"
+        style={{ position: "absolute", width: 0, height: 0 }}
+      >
+        <defs>
+          <pattern
+            id={`combined-svg-${patternKey}`}
+            width={TILE}
+            height={TILE}
+            patternUnits="userSpaceOnUse"
+            patternContentUnits="userSpaceOnUse"
+          >
+            {renderTiles(selectedList)}
+          </pattern>
+        </defs>
+      </svg>
+
+
+
                   {selectedTiles.size === 0 && (
                     <group
                       data-width="auto"
@@ -916,6 +1006,14 @@ const PatternMaker: React.FC = () => {
                             </group>
                           ))}
                         </group>
+                        {isBottomSheet && (
+                          <>
+                            <group data-height="20"></group>
+                            <group data-direction="column">
+                              <SheetCloseButton onClose={closePopover} label="Close" />
+                            </group>
+                          </>
+                        )}
                       </group>
                     )}
                   >

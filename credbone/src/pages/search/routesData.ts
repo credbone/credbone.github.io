@@ -210,12 +210,13 @@ export const routesData: RouteData[] = [
     "description": "Tool for blending and experimenting with custom colors.",
     "tags": ["color", "mixer", "gradient", "LAB", "RGB", "swatches", "token", "export", "svg", "CSS", "tools", "figma",]
   },
-  {
-    "path": "../Tools/ColorSpaceConverter",
-    "title": "Color Converter",
-    "description": "Convert colors across spaces and explore theory-based combinations.",
-    "tags": ["color", "converter", "LAB", "RGB", "HSL", "HEX", "color-theory", "harmony", "swatches", "token", "export", "svg", "CSS", "tools", "figma",]
-  },
+  // Hidden: Color Converter is being reworked
+  // {
+  //   "path": "../Tools/ColorSpaceConverter",
+  //   "title": "Color Converter",
+  //   "description": "Convert colors across spaces and explore theory-based combinations.",
+  //   "tags": ["color", "converter", "LAB", "RGB", "HSL", "HEX", "color-theory", "harmony", "swatches", "token", "export", "svg", "CSS", "tools", "figma",]
+  // },
   {
     "path": "../Tools/PathBuilder",
     "title": "Path Builder",
