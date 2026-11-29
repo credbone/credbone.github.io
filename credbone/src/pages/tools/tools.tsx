@@ -86,7 +86,6 @@ function Tools() {
           <text
             data-wrap="wrap"
             data-font-type="hero"
-            data-ellipsis=""
             data-line="1"
             data-text-size="36"
             data-text-clamp="36"

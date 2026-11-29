@@ -334,7 +334,6 @@ function DotIconMaker() {
                 data-weight="700"
                 data-wrap="balance"
                 data-text-size="large"
-                data-ellipsis=""
                 data-font-type="hero"
                 data-line="1"
                 data-text-clamp="36"
