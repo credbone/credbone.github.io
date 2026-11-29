@@ -58,12 +58,13 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Color Space Converter -->
+  <!-- Color Space Converter: hidden while being reworked
   <url>
     <loc>https://credbone.com/Tools/ColorSpaceConverter/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+  -->
 
   <!-- Pattern Maker -->
   <url>

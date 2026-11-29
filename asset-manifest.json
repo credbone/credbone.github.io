@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.3d172b70.css",
-    "main.js": "/static/js/main.e23e90c7.js",
+    "main.css": "/static/css/main.b0944a39.css",
+    "main.js": "/static/js/main.e6917abc.js",
     "static/js/206.eca87e7a.chunk.js": "/static/js/206.eca87e7a.chunk.js",
     "static/media/res_01.mp4": "/static/media/res_01.92563858998726e57605.mp4",
     "static/media/res_04.mp4": "/static/media/res_04.859e3d9b6fa15c7bfe84.mp4",
@@ -25,6 +25,7 @@
     "static/media/Gilroy-Light.ttf": "/static/media/Gilroy-Light.0ac7c2f9cb59ea1ba11c.ttf",
     "static/media/Gilroy-Thin.ttf": "/static/media/Gilroy-Thin.fc813b757bc09eb509dc.ttf",
     "static/media/res-03.jpg": "/static/media/res-03.de776ecd6a3c69b1f867.jpg",
+    "static/media/Gilroy-Regular.ttf": "/static/media/Gilroy-Regular.fa652e766b6a85a1f9cb.ttf",
     "static/media/Gilroy-Semibold.ttf": "/static/media/Gilroy-Semibold.41fa36c3c8e966b35423.ttf",
     "static/media/Gilroy-Black.ttf": "/static/media/Gilroy-Black.4628979a4dac24916ba7.ttf",
     "static/media/Gilroy-Heavy.ttf": "/static/media/Gilroy-Heavy.bf729a99bcad6fccc3f4.ttf",
@@ -81,7 +82,7 @@
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.3d172b70.css",
-    "static/js/main.e23e90c7.js"
+    "static/css/main.b0944a39.css",
+    "static/js/main.e6917abc.js"
   ]
 }
