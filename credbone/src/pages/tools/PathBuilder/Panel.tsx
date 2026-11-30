@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { CanvasConfig, PathPoint, PointType } from "./types";
 import ConfigSlider from "../../../components/inputs/ConfigSlider";
 import ConfigSwap from "../../../components/inputs/ConfigSwap";
+import ConfigToggle from "../../../components/inputs/ConfigToggle";
 import { SelectOption } from "../../../components/inputs/ConfigSelect";
 import Ripple from "../../../components/Ripple";
 import Tooltip from "../../../components/tooltip";
@@ -11,78 +12,6 @@ import MenuItem from "../../../components/MenuItem";
 
 import { CANVAS_SIZE, GRID_SIZE, isApple, isTouchFirst } from "./pathUtils";
 import { Trash2 } from "lucide-react";
-
-// ─── Primitives ───────────────────────────────────────────────────────────────
-
-interface ToggleProps {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-}
-export const Toggle: React.FC<ToggleProps> = ({ checked, onChange }) => (
-  <group
-    data-interact=""
-    data-width="auto"
-    checkbox=""
-    simple=""
-    data-checked={checked ? "true" : "false"}
-  >
-    <box>
-      <check> </check>
-    </box>
-  </group>
-);
-
-interface ToggleRowProps {
-  label: string;
-  checked: boolean;
-  onChange: (v: boolean) => void;
-}
-export const ToggleRow: React.FC<ToggleRowProps> = ({
-  label,
-  checked,
-  onChange,
-}) => {
-  const toggle = () => onChange(!checked);
-  // Same bordered bar as the component demos' toggles (pairs with ConfigSlider / ConfigSwap)
-  return (
-    <group data-space="3" data-radius="15" data-border="" data-contain="">
-      <Ripple>
-        <group
-          data-ink-color="neutral-light"
-          data-gap="15"
-          data-wrap="no"
-          data-height="40"
-          data-align="center"
-          data-space-horizontal="15"
-          data-space-right="10"
-          data-radius="12"
-          data-contain=""
-          data-interactive=""
-          data-over-color="neutral"
-          data-cursor="pointer"
-          role="switch"
-          aria-checked={checked}
-          aria-label={label}
-          tabIndex={0}
-          onClick={toggle}
-          onKeyDown={(e: React.KeyboardEvent) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggle();
-            }
-          }}
-        >
-          <group data-width="auto">
-            <text data-ellipsis="">{label}</text>
-          </group>
-          <group data-width="auto" data-position="right">
-            <Toggle checked={checked} onChange={onChange} />
-          </group>
-        </group>
-      </Ripple>
-    </group>
-  );
-};
 
 // ─── Canvas Config Panel ──────────────────────────────────────────────────────
 interface ConfigPanelProps {
@@ -113,7 +42,7 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({
         onValueChange={(v) => onChange({ height: v })}
       />
 
-      <ToggleRow
+      <ConfigToggle
         label="Snap to Grid"
         checked={config.snapGrid}
         onChange={(v) => onChange({ snapGrid: v })}
@@ -132,13 +61,13 @@ export const ConfigPanel: React.FC<ConfigPanelProps> = ({
 <separator data-horizontal="dotted" data-opacity="20"></separator>
 
     <group data-direction="column" data-gap="15">
-      <ToggleRow
+      <ConfigToggle
         label="Close Path"
         checked={config.closePath}
         onChange={(v) => onChange({ closePath: v })}
       />
 
-      <ToggleRow
+      <ConfigToggle
         label="Show Grid"
         checked={config.showGrid}
         onChange={(v) => onChange({ showGrid: v })}
@@ -580,14 +509,11 @@ export const PointPanel: React.FC<PointPanelProps> = ({
   return (
     <>
       <group data-gap="15" data-direction="column">
-        <group
-          data-gap="15"
-          data-opacity={disabled ? "40" : undefined}
-          data-pointer-event={disabled ? "none" : undefined}
-        >
+        <group data-gap="15">
           <>
             <ConfigSlider
               label="Point X"
+              disabled={disabled}
               value={Math.round(point?.x ?? 0)}
               start={0}
               end={config.width}
@@ -595,6 +521,7 @@ export const PointPanel: React.FC<PointPanelProps> = ({
             />
             <ConfigSlider
               label="Point Y"
+              disabled={disabled}
               value={Math.round(point?.y ?? 0)}
               start={0}
               end={config.height}

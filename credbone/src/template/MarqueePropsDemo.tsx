@@ -5,6 +5,7 @@ import ConfigSlider from "../components/inputs/ConfigSlider";
 import ConfigSelect, { SelectOption } from "../components/inputs/ConfigSelect";
 import ConfigSwap from "../components/inputs/ConfigSwap";
 import Ripple from "../components/Ripple";
+import ConfigToggle from "../components/inputs/ConfigToggle";
 import { useSnackbar } from "../components/snackbar/SnackbarContainer";
 
 import sampleImage_4 from "../styles/images/samples/sample_res/res-02.jpg";
@@ -140,61 +141,14 @@ const MarqueePropsDemo: React.FC = () => {
     }
   };
 
-  // Click-to-flip switch, same pattern as the toggles on the Tilted Card page
-  const renderToggle = (key: ToggleKey, label: string, disabled = false) => {
-    const on = params[key];
-    return (
-      <group
-        data-space="3"
-        data-radius="15"
-        data-border=""
-        data-contain=""
-        data-opacity={disabled ? "40" : undefined}
-        data-disabled={disabled ? "true" : undefined}
-      >
-        <Ripple>
-          <group
-            data-ink-color="neutral-light"
-            data-gap="15"
-            data-wrap="no"
-            data-height="40"
-            data-align="center"
-            data-space-horizontal="15"
-            data-space-right="10"
-            data-radius="12"
-            data-contain=""
-            data-interactive=""
-            data-over-color="neutral"
-            data-cursor="pointer"
-            role="switch"
-            aria-checked={on}
-            aria-disabled={disabled}
-            aria-label={label}
-            tabIndex={disabled ? -1 : 0}
-            onClick={() => setParam(key, !on)}
-            onKeyDown={onKeyActivate(() => setParam(key, !on))}
-          >
-            <group data-width="auto">
-              <text data-ellipsis="">{label}</text>
-            </group>
-            <group data-width="auto" data-position="right">
-              <group
-                data-interact=""
-                data-width="auto"
-                checkbox=""
-                simple=""
-                data-checked={on ? "true" : "false"}
-              >
-                <box>
-                  <check> </check>
-                </box>
-              </group>
-            </group>
-          </group>
-        </Ripple>
-      </group>
-    );
-  };
+  const renderToggle = (key: ToggleKey, label: string, disabled = false) => (
+    <ConfigToggle
+      label={label}
+      checked={params[key]}
+      onChange={(v) => setParam(key, v)}
+      disabled={disabled}
+    />
+  );
 
   return (
     <group data-direction="column" data-gap="30" data-align="center">

@@ -843,7 +843,9 @@ export default function App() {
 
             {canvasPanel}
             <separator data-horizontal=""></separator>
-            <ResetButton onReset={resetCanvas} />
+<group data-position="sticky" data-bottom="-30" data-index="2">
+              <ResetButton onReset={resetCanvas} />
+</group>
           </group>
         </group>
       </group>

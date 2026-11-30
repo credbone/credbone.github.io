@@ -27,7 +27,7 @@ const ConfigSlider: React.FC<ConfigSliderProps> = ({
   format,
   disabled = false,
 }) => (
-  <group data-space="3" data-radius="15" data-border="" data-contain="">
+  <group data-space="3" data-radius="15" data-border="" data-contain="" data-background={disabled ? undefined : "fg-secondary"} >
     <group
       data-position="absolute"
       data-width="fit"

@@ -115,7 +115,7 @@ const ConfigSelect: React.FC<ConfigSelectProps> = ({
   const selected = options.find((o) => o.value === value);
 
   return (
-  <group data-space="3" data-radius="15" data-border="" data-contain="">
+  <group data-space="3" data-radius="15" data-border="" data-contain="" data-background={disabled ? undefined : "fg-secondary"}>
     <Popover
       placement="align-selected"
       bottomsheet={bottomsheet}

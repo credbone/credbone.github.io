@@ -1059,6 +1059,31 @@ export const IconReset: React.FC<IconProps> = ({
   );
 };
 
+export const IconLink: React.FC<IconProps> = ({
+  fill = false,
+  stroke = 2,
+  ...restProps
+}) => {
+  return (
+    <Icon {...restProps}>
+      <g
+        fill="none"
+        stroke="currentcolor"
+        strokeLinecap="round"
+        strokeMiterlimit="10"
+        strokeWidth={stroke}
+      >
+  <path
+    d="M14.86 6.27h1.91a5.73 5.73 0 0 1 4.05 9.78 5.67 5.67 0 0 1-4.05 1.68h-1.91m-5.72 0H7.23A5.73 5.73 0 0 1 3.18 8a5.67 5.67 0 0 1 4.05-1.73h1.91M6.27 12h11.46"
+  />
+      </g>
+    </Icon>
+  );
+};
+
+
+
+
 export const IconDemo: React.FC = () => {
   return (
     <svg

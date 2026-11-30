@@ -5,6 +5,7 @@ import ConfigSlider from "../components/inputs/ConfigSlider";
 import ConfigSelect, { SelectOption } from "../components/inputs/ConfigSelect";
 import ConfigSwap from "../components/inputs/ConfigSwap";
 import Ripple from "../components/Ripple";
+import ConfigToggle from "../components/inputs/ConfigToggle";
 import { useSnackbar } from "../components/snackbar/SnackbarContainer";
 import TemplatePageHeader from "./TemplatePageHeader";
 
@@ -327,91 +328,14 @@ const CarouselPage: React.FC = () => {
       onSelect={(v) => setParam(key, v as Params[SelectKey])}
     />
   );
-
-  // Click-to-flip toggle, same as the Blob Generator "Blob Style" button,
-  // stretched full width: the label fills, the value sits at the end
-  const renderToggle = (key: ToggleKey, label: string) => {
-    const on = params[key];
-    return (
-      <group
-        key={key}
-        data-space="3"
-        data-radius="15"
-        data-border=""
-        data-contain=""
-      >
-        <Ripple>
-          <group
-            data-ink-color="neutral-light"
-            data-gap="15"
-            data-wrap="no"
-            data-height="40"
-            data-align="center"
-            data-space-horizontal="15"
-            data-space-right="10"
-            data-radius="12"
-            data-contain=""
-            data-interactive=""
-            data-over-color="neutral"
-            data-cursor="pointer"
-            role="switch"
-            aria-checked={on}
-            aria-label={label}
-            tabIndex={0}
-            onClick={() => setParam(key, !on)}
-            onKeyDown={(e: React.KeyboardEvent) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setParam(key, !on);
-              }
-            }}
-          >
-            <group data-width="auto">
-              <text data-ellipsis="">{label}</text>
-            </group>
-            <group data-width="auto" data-position="right" data-gap="15">
-              {/* <separator data-vertical="" data-height="20"></separator> */}
-              <group
-                data-align="center"
-                data-justify="center"
-                data-width="auto"
-                data-contain=""
-              >
-                {/* <text
-                data-ellipsis=""
-                data-transition-prop="font-size"
-                data-duration="2"
-                data-text-size={on ? "" : "0"}
-              >
-                On
-              </text>
-              <text
-                data-ellipsis=""
-                data-transition-prop="font-size"
-                data-duration="2"
-                data-text-size={on ? "0" : ""}
-              >
-                Off
-              </text> */}
-
-                <group
-                  data-interact=""
-                  data-width="auto"
-                  checkbox=""
-                  simple=""
-                  data-checked={on ? "true" : "false"}
-                >
-                  <box>
-                    <check> </check>
-                  </box>
-                </group>
-              </group>
-            </group>
-          </group>
-        </Ripple>
-      </group>
-    );
-  };
+  const renderToggle = (key: ToggleKey, label: string) => (
+    <ConfigToggle
+      key={key}
+      label={label}
+      checked={params[key]}
+      onChange={(v) => setParam(key, v)}
+    />
+  );
 
   return (
     <group data-space-vertical="30" data-align="start" data-contain="">

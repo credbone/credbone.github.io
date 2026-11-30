@@ -61,6 +61,7 @@
     --background: #191919;
     --context: #1e1e1e;
     --foreground:#232323;
+          --foreground-secondary:#1e1e1e;
     --border-color: #2b2b2b;
     --overlay: rgba(6, 6, 6, 0.9);
     --highlight: #212121;
@@ -94,6 +95,7 @@
     --background: #191919;
     --context: #1e1e1e;
     --foreground:#232323;
+      --foreground-secondary:#1e1e1e;
     --border-color: #2b2b2b;
     --overlay: rgba(6, 6, 6, 0.9);
     --highlight: #212121;

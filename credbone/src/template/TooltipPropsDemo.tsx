@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Tooltip from "../components/tooltip";
 import Ripple from "../components/Ripple";
+import ConfigToggle from "../components/inputs/ConfigToggle";
 import ConfigSlider from "../components/inputs/ConfigSlider";
 import ConfigSelect, { SelectOption } from "../components/inputs/ConfigSelect";
 import ConfigSwap from "../components/inputs/ConfigSwap";
@@ -214,54 +215,11 @@ const TooltipPropsDemo: React.FC = () => {
     );
   };
 
-  // Click-to-flip switch, same pattern as the toggles on the Marquee page
   const renderToggle = (
     label: string,
     on: boolean,
     setOn: (on: boolean) => void,
-  ) => (
-    <group data-space="3" data-radius="15" data-border="" data-contain="">
-      <Ripple>
-        <group
-          data-ink-color="neutral-light"
-          data-gap="15"
-          data-wrap="no"
-          data-height="40"
-          data-align="center"
-          data-space-horizontal="15"
-          data-space-right="10"
-          data-radius="12"
-          data-contain=""
-          data-interactive=""
-          data-over-color="neutral"
-          data-cursor="pointer"
-          role="switch"
-          aria-checked={on}
-          aria-label={label}
-          tabIndex={0}
-          onClick={() => setOn(!on)}
-          onKeyDown={onKeyActivate(() => setOn(!on))}
-        >
-          <group data-width="auto">
-            <text data-ellipsis="">{label}</text>
-          </group>
-          <group data-width="auto" data-position="right">
-            <group
-              data-interact=""
-              data-width="auto"
-              checkbox=""
-              simple=""
-              data-checked={on ? "true" : "false"}
-            >
-              <box>
-                <check> </check>
-              </box>
-            </group>
-          </group>
-        </group>
-      </Ripple>
-    </group>
-  );
+  ) => <ConfigToggle label={label} checked={on} onChange={setOn} />;
 
   return (
     <>

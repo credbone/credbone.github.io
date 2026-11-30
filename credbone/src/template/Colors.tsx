@@ -774,6 +774,14 @@ bottomsheet
                   return (
                     <Popover
 
+                    bottomsheet
+                    bottomsheetProps={
+                      {
+                        "data-space":"0",
+                        
+                      }
+                    }
+
                     data-contain=""
                       key={shade.key}
                       data-background={undefined}
@@ -784,7 +792,7 @@ bottomsheet
                       data-animation-name="appear-bottom"
                       data-fill-mode="backwards"
                       data-animation-duration="1.75"
-                      content={(closePopover) => (
+                      content={(closePopover, isBottomSheet) => (
                         <group
                           //   onClick={closePopover}
                           data-direction="column"
@@ -795,6 +803,7 @@ bottomsheet
                             <group
                               data-ink-color="neutral"
                               data-cursor="pointer"
+                               data-radius="25"
                               data-background={color.value + shade.suffix}
                               data-color={shade.textColor(
                                 color.value,
@@ -831,6 +840,8 @@ bottomsheet
                                   data-line="1"
                                  // data-opacity="70"
                                   data-text-size="large"
+
+                                  data-text-clamp={isBottomSheet ? "72" : undefined}
                                   data-font-type="hero"
                                 >
                                   {color.description}

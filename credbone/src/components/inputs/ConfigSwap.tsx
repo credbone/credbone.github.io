@@ -33,7 +33,7 @@ const ConfigSwap: React.FC<ConfigSwapProps> = ({
   };
 
   return (
-    <group data-space="3" data-radius="15" data-border="" data-contain="">
+    <group data-space="3" data-radius="15" data-border="" data-contain="" data-background={disabled ? undefined : "fg-secondary"}>
       <Ripple>
         <group
           data-height="40"

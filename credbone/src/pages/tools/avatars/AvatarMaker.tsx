@@ -522,7 +522,7 @@ const AvatarMaker: React.FC = () => {
           <group
             data-direction="column"
             data-align="start"
-            data-gap="20"
+            data-gap="30"
             data-position="center"
             data-length="395"
           >
@@ -610,18 +610,21 @@ const AvatarMaker: React.FC = () => {
               </Popover>
             </group>
 
+<separator data-horizontal="dotted" data-opacity="20"></separator>
+
             <group
-              data-space="25"
+           //   data-space="25"
               data-shrink="no"
-              data-elevation="2"
+          //    data-elevation="2"
               //    data-gap="30"
               data-direction="column"
               data-align="start"
-              data-background="context"
-              data-radius="40"
+         //     data-background="context"
+            //  data-radius="40"
               data-contain=""
             >
-              <SvgPattern_1 />
+            
+              {/* <SvgPattern_1 /> */}
 
               <group data-contain="" data-align="start" data-direction="column">
                 <group data-space="30">
@@ -676,6 +679,7 @@ const AvatarMaker: React.FC = () => {
                   data-wrap="no"
                   data-gap="15"
                   data-align="center"
+                  data-height="45"
                 >
                   <text>Size</text>
                   <separator data-vertical=""></separator>

@@ -6,7 +6,7 @@ import { SheetCloseButton } from "./PathBuilder/Panel";
 
 import Ripple from "../../components/Ripple";
 // Link2 is for the commented-out Share Link menu item; re-add it if that comes back
-import { ArrowDown, Braces, Copy, Link2Icon, Plus, Share } from "lucide-react";
+import { ArrowDown, Braces, Copy, Link2, Link2Icon, Plus, Share } from "lucide-react";
 import ConfigSlider from "../../components/inputs/ConfigSlider";
 import ConfigSelect, {
   SelectOption,
@@ -16,6 +16,7 @@ import { useSnackbar } from "../../components/snackbar/SnackbarContainer";
 import { isMobile } from "react-device-detect";
 import MenuItem from "../../components/MenuItem";
 import TiltedCard from "../../components/TiltedCard";
+import { IconLink, IconReset } from "../../components/icon/credIcons";
 
 type InterpolationMethod = "rgb" | "lrgb" | "lab" | "oklch" | "via";
 type DisplayMode = "gradient" | "steps";
@@ -556,7 +557,6 @@ const ColorMixer: React.FC = () => {
     return colors;
   };
 
-  const [hasChanged, setHasChanged] = useState(false);
 
   // Debounce the actual state updates (which trigger URL updates)
   useEffect(() => {
@@ -618,23 +618,22 @@ const ColorMixer: React.FC = () => {
     setTempContrast(contrast);
   }, [contrast]);
 
-  // Check if any value has changed from the initial state
-  useEffect(() => {
-    if (
-      JSON.stringify(colors) !== JSON.stringify(defaultColors) ||
-      steps !== defaultSteps ||
-      method !== defaultMethod ||
-      displayMode !== defaultDisplayMode ||
-      gamma !== defaultGamma ||
-      hue !== defaultHue ||
-      contrast !== defaultContrast ||
-      via !== defaultVia
-    ) {
-      setHasChanged(true);
-    }
-  }, [colors, steps, method, displayMode, gamma, hue, contrast, via]);
+  // Whether every value is at its default; the reset button is disabled then
+  const isDefault =
+    JSON.stringify(colors) === JSON.stringify(defaultColors) &&
+    steps === defaultSteps &&
+    method === defaultMethod &&
+    displayMode === defaultDisplayMode &&
+    gamma === defaultGamma &&
+    hue === defaultHue &&
+    contrast === defaultContrast &&
+    via === defaultVia;
+
+  // Bumped on each reset to replay the icon's spin (0 = no spin on first load)
+  const [resetSpin, setResetSpin] = useState(0);
 
   const resetValues = () => {
+    setResetSpin((n) => n + 1);
     setColors(defaultColors);
     setSteps(defaultSteps);
     setDisplayMode(defaultDisplayMode);
@@ -646,7 +645,6 @@ const ColorMixer: React.FC = () => {
     setTempSteps(defaultSteps);
     setTempGamma(defaultGamma);
     setTempContrast(defaultContrast);
-    setHasChanged(false);
 
     // Update ref immediately before URL update
     colorsRef.current = defaultColors;
@@ -921,7 +919,7 @@ const ColorMixer: React.FC = () => {
       onClick: copyToClipboard,
     },
     // The Share Link button next to Export does this now
-    // { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
+    { icon: <Link2 strokeWidth={1.5} size={20} />, title: "Share Link", description: "Copy URL for sharing", onClick: copyShareLink, },
     {
       icon: <Braces strokeWidth={1.5} size={20} />,
       title: "CSS",
@@ -1311,11 +1309,12 @@ const ColorMixer: React.FC = () => {
               onSelect={(value) => setDisplayMode(value as DisplayMode)}
             />
 
-            <text
+              <text
               data-wrap="wrap"
               data-line="1.5"
               data-opacity="60"
-              data-length="280"
+              data-length="300"
+
             >
               Tap a swatch to recolor it, tune the blend, then export it or
               share a link to the mix.
@@ -1377,6 +1376,7 @@ const ColorMixer: React.FC = () => {
                       <group
                         data-contain=""
                         data-space="15"
+                        data-space-horizontal="20"
                         data-align="center"
                         data-justify="center"
                         data-background="text"
@@ -1393,7 +1393,7 @@ const ColorMixer: React.FC = () => {
                   </group>
                 </Popover>
 
-                <Tooltip
+                {/* <Tooltip
                   data-space="15"
                   data-radius="15"
                   placement="top"
@@ -1404,51 +1404,66 @@ const ColorMixer: React.FC = () => {
                     <Ripple>
                       <group
                         data-contain=""
-                        data-space="15"
+                        data-space-horizontal="15"
+                        data-height="45"
                         data-width="auto"
                         data-interactive=""
                         data-over-color="neutral"
                         data-background="adaptive-gray"
                         data-radius="15"
                         data-cursor="pointer"
+                        data-align="center"
+                        data-gap="10"
                         onClick={copyShareLink}
+                        data-wrap="no"
                       >
-                        <text>Share Link</text>
+                        <text>Copy Link</text>
+                      </group>
+                    </Ripple>
+                  </group>
+                </Tooltip> */}
+
+                <Tooltip
+                  data-space="15"
+                  data-radius="15"
+                  placement="top"
+                  delay={500}
+                  content="Reset all your adjustments to begin again."
+                >
+                  <group data-width="auto" data-disabled={isDefault}>
+                    <Ripple>
+                      <group
+                        data-contain=""
+                        data-shrink="no"
+                        data-cursor="pointer"
+                        data-interactive=""
+                        data-over-color="neutral"
+                        data-height="45"
+                        data-align="center"
+                        data-justify="center"
+                        data-radius="15"
+                        data-space-horizontal="20"
+                        data-background="adaptive-gray"
+                        data-width="auto"
+                        onClick={resetValues}
+                      >
+                        <group
+                          key={resetSpin}
+                          data-width="auto"
+                          data-interact=""
+                          data-opacity={isDefault ? "30" : ""}
+                          data-animation-name={
+                            resetSpin ? "rotate-ccw" : undefined
+                          }
+                          data-animation-timing="fancy"
+                          data-animation-duration="6"
+                        >
+                          <IconReset size={20} stroke={1.5}></IconReset>
+                        </group>
                       </group>
                     </Ripple>
                   </group>
                 </Tooltip>
-
-                {hasChanged && (
-                  <Tooltip
-                    data-space="15"
-                    data-radius="15"
-                    placement="bottom"
-                    delay={500}
-                    content="Reset all your adjustments to begin again."
-                  >
-                    <group data-width="auto">
-                      <Ripple>
-                        <group
-                          data-contain=""
-                          data-space="15"
-                          data-width="auto"
-                          data-interactive=""
-                          data-over-color="neutral"
-                          data-background="adaptive-gray"
-                          data-radius="15"
-                          data-cursor="pointer"
-                          data-animation-name="appear-bottom"
-                          data-fill-mode="backwards"
-                          data-animation-duration="2"
-                          onClick={resetValues}
-                        >
-                          <text>Reset</text>
-                        </group>
-                      </Ripple>
-                    </group>
-                  </Tooltip>
-                )}
               </group>
             </group>
           </group>

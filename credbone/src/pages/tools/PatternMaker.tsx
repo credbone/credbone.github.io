@@ -721,6 +721,8 @@ const PatternMaker: React.FC = () => {
                     data-background="adaptive-gray"
                     onClick={shufflePattern}
                     data-width="auto"
+                                              data-animation-name="appear-bottom"
+                          data-animation-duration="2.5"
                   >
                     <text>Shuffle</text>
                   </group>
@@ -752,6 +754,8 @@ const PatternMaker: React.FC = () => {
                     role="button"
                     data-gap="15"
                     tabIndex={0}
+                                              data-animation-name="appear-bottom"
+                          data-animation-duration="2"
                     aria-pressed={isInverted}
                     onClick={() => setIsInverted((prev) => !prev)}
                     onKeyDown={(event: React.KeyboardEvent) =>
@@ -849,11 +853,11 @@ const PatternMaker: React.FC = () => {
                         data-opacity="50"
                         data-length="240"
                         data-wrap="wrap"
-                        data-animation-name="appear-top"
+                        data-animation-name="appear-bottom"
                         data-fill-mode="backwards"
                         data-animation-duration="3"
                         data-text-align="center"
-                        data-lin="1.3"
+                        data-lin="1.5"
                       >
                         Add tiles to start. They layer together into one
                         pattern.
@@ -1042,8 +1046,7 @@ const PatternMaker: React.FC = () => {
                           data-cursor="pointer"
                           data-wrap="no"
                           data-gap="15"
-                          data-animation-name="appear-bottom"
-                          data-animation-duration="3"
+
                         >
                           <text
                             data-opacity={selectedTiles.size === 0 ? "30" : ""}
@@ -1078,8 +1081,7 @@ const PatternMaker: React.FC = () => {
                           data-background="adaptive-gray"
                           onClick={resetPattern}
                           data-width="auto"
-                          data-animation-name="appear-bottom"
-                          data-animation-duration="4"
+
                         >
                           <group
                             key={resetSpin}
