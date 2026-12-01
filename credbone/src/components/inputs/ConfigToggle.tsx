@@ -89,6 +89,7 @@ const ConfigToggle: React.FC<ConfigToggleProps> = ({
               checkbox=""
               simple=""
               data-checked={checked ? "true" : "false"}
+              data-opacity={disabled ? "30" : undefined}
             >
               <box>
                 <check> </check>

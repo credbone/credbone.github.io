@@ -259,27 +259,33 @@ const TooltipPopover: React.FC = () => {
           data-contain=""
           data-background="context"
         >
-          <group data-space="20" data-gap="15" data-weight="600">
+          <group data-space="10" data-gap="10" data-weight="600">
             <group>
               <Popover
                 content={SimplePopover}
                 data-width="auto"
                 data-radius="30"
               >
-                <group
-                  data-interactive=""
-                  data-interact="popover"
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-width="auto"
-                >
-                  <text decoration="">Show Simple Popover</text>
+                <group>
+                  <Ripple>
+                    <group
+                      data-interactive=""
+                      data-interact="popover"
+                      data-space="20"
+                      data-radius="20"
+                      data-cursor="pointer"
+                      data-contain=""
+                    >
+                      <text decoration="">Show Simple Popover</text>
+                    </group>
+                  </Ripple>
                 </group>
               </Popover>
             </group>
 
-            <separator data-horizontal=""></separator>
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
 
             <group>
               <Popover
@@ -354,26 +360,28 @@ const TooltipPopover: React.FC = () => {
                 )}
                 data-length="300"
               >
-                <group
-                  data-interactive=""
-                  data-interact="popover"
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-width="auto"
-                >
-                  <text decoration="">Show Rich Popover</text>
+                <group>
+                  <Ripple>
+                    <group
+                      data-interactive=""
+                      data-interact="popover"
+                      data-space="20"
+                      data-radius="20"
+                      data-cursor="pointer"
+                      data-contain=""
+                    >
+                      <text decoration="">Show Rich Popover</text>
+                    </group>
+                  </Ripple>
                 </group>
               </Popover>
             </group>
-            <separator data-horizontal=""></separator>
 
-            <group
-              data-gap="5"
-              data-align="start"
-              data-wrap="no"
-              data-direction="column"
-            >
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
+
+            <group data-direction="column">
               <Popover
                 bottomsheet
                 placement="right"
@@ -384,20 +392,31 @@ const TooltipPopover: React.FC = () => {
                 data-space={undefined}
                 data-space-top="0"
               >
-                <group
-                  data-interactive=""
-                  data-interact="popover"
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-width="auto"
-                >
-                  <text decoration="">Show Mini App</text>
+                <group>
+                  <Ripple>
+                    <group
+                      data-interactive=""
+                      data-interact="popover"
+                      data-space="20"
+                      data-radius="20"
+                      data-cursor="pointer"
+                      data-contain=""
+                    >
+                      <text decoration="">Show Mini App</text>
+                    </group>
+                  </Ripple>
                 </group>
               </Popover>
 
+
+
+
+            </group>
+
+
               <text
-                data-space="15"
+                data-space="20"
+                
                 data-max-length="300"
                 data-wrap="wrap"
                 data-opacity="40"
@@ -407,7 +426,7 @@ const TooltipPopover: React.FC = () => {
                 The popover content can be a separate fully functional
                 component.
               </text>
-            </group>
+
           </group>
         </group>
 
@@ -418,23 +437,29 @@ const TooltipPopover: React.FC = () => {
           data-contain=""
           data-background="context"
         >
-          <group data-space="20" data-gap="15" data-weight="600">
+          <group data-space="10" data-gap="10" data-weight="600">
             <group>
               <Tooltip content="This is Simple Tooltip">
-                <group
-                  data-interactive=""
-                  data-interact="popover"
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-width="auto"
-                >
-                  <text decoration="">Show Simple Tooltip</text>
+                <group>
+                  <Ripple>
+                    <group
+                      data-interactive=""
+                      data-interact="popover"
+                      data-space="20"
+                      data-radius="20"
+                      data-cursor="pointer"
+                      data-contain=""
+                    >
+                      <text decoration="">Show Simple Tooltip</text>
+                    </group>
+                  </Ripple>
                 </group>
               </Tooltip>
             </group>
 
-            <separator data-horizontal=""></separator>
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
 
             <group>
               <Tooltip
@@ -447,15 +472,19 @@ const TooltipPopover: React.FC = () => {
                 data-length="300"
                 motion="zoom"
               >
-                <group
-                  data-interactive=""
-                  data-interact="popover"
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-width="auto"
-                >
-                  <text decoration="">Show Rich Tooltip</text>
+                <group>
+                  <Ripple>
+                    <group
+                      data-interactive=""
+                      data-interact="popover"
+                      data-space="20"
+                      data-radius="20"
+                      data-cursor="pointer"
+                      data-contain=""
+                    >
+                      <text decoration="">Show Rich Tooltip</text>
+                    </group>
+                  </Ripple>
                 </group>
               </Tooltip>
             </group>

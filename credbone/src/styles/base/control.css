@@ -477,6 +477,7 @@ text[data-width="auto"]{width: initial;}
 [data-max-length="280"]{max-width:280px;}
 
 [data-max-length="300"]{max-width:300px;}
+[data-max-length="320"]{max-width:320px;}
 [data-max-length="340"]{max-width:340px;}
 [data-max-length="350"]{max-width:350px;}
 [data-max-length="360"]{max-width:360px;}
@@ -1279,6 +1280,9 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
 
 [data-radius-top="0"]{border-top-left-radius:0px;border-top-right-radius: 0px;}
 
+[data-radius-left="20"]{border-top-left-radius:20px;border-bottom-left-radius: 20px;}
+[data-radius-right="20"]{border-top-right-radius:20px;border-bottom-right-radius: 20px;}
+
 
 [data-shadow="double"]{filter: drop-shadow(0 15px 10px rgba(0, 0, 0, 0.1)) drop-shadow(0 0px 1px rgba(0, 0, 0, 0.2))}
 
@@ -1446,7 +1450,6 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
  /* [data-name="autoseparation"] > separator {transition-duration: .125s; transition-property: opacity;} */
 
 
-    [data-name="separation"]:first-of-type > separator,
     [data-name="autoseparation"]:first-of-type > separator
     
     {display: none;}

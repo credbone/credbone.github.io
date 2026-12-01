@@ -7,7 +7,6 @@ import React, {
   useRef,
   useCallback,
 } from "react";
-import Button from "./button";
 import { useLocation } from "react-router-dom";
 import { ArrowDownLeft, ArrowUpRight, X } from "lucide-react";
 import Tooltip from "./tooltip";
@@ -218,7 +217,7 @@ const Modal: React.FC<ModalProps> = ({
       ></group>
       <group
         ref={panelRef}
-        data-radius="20"
+        data-radius="35"
         data-direction="column"
         data-width={isFullscreen ? "fit" : "auto"}
         data-height={isFullscreen ? "fit" : ""}
@@ -235,7 +234,7 @@ const Modal: React.FC<ModalProps> = ({
             <group
               data-name="modal-header"
               data-align="center"
-              data-space="10"
+              data-space="15"
               data-wrap="no"
               data-contain=""
               data-shrink="no"
@@ -247,7 +246,7 @@ const Modal: React.FC<ModalProps> = ({
               onPointerCancel={handleHeaderPointerUp}
               onDoubleClick={handleHeaderDoubleClick}
             >
-              <text data-space="10" data-ellipsis="">
+              <text data-space-horizontal="15" data-ellipsis="">
                 {title}
               </text>
 
@@ -261,91 +260,128 @@ const Modal: React.FC<ModalProps> = ({
                 {fullscreenbutton && (
                   <>
                     <Tooltip
+                    motion="zoom"
+                    delay={300}
+                    
                       placement={isFullscreen ? "left" : "auto"}
                       content={isFullscreen ? "Minimize" : "Maximize"}
-                    ><group data-width="auto" data-name="autoseparation">
-                      <Button
-                        large
-                        icon={
-                          isFullscreen ? (
-                            <ArrowDownLeft size={20} />
-                          ) : (
-                            <ArrowUpRight size={20} />
-                          )
-                        }
-                        onClick={toggleFullscreen}
-                      ></Button>
+                    >
+                      <group data-width="auto" data-name="autoseparation">
+                        <Ripple>
+                          <group
+                            data-ink-color="neutral"
+                            data-over-color="neutral"
+                            data-interactive=""
+                            data-cursor="pointer"
+                            data-contain=""
+                            data-length="40"
+                            data-height="40"
+                            data-radius="30"
+                            data-align="center"
+                            data-justify="center"
+                            onClick={toggleFullscreen}
+                          >
+                            <icon>
+                              {isFullscreen ? (
+                                <ArrowDownLeft size={20} strokeWidth={1.5} />
+                              ) : (
+                                <ArrowUpRight size={20} strokeWidth={1.5} />
+                              )}
+                            </icon>
+                          </group>
+                        </Ripple>
                       </group>
                     </Tooltip>
-                    
                   </>
                 )}
                 <group data-width="auto" data-align="center" data-name="autoseparation">
-                {fullscreenbutton && (  <separator data-vertical="" data-height="20"></separator>  )}
-                <Button large icon={<X size={20} />} onClick={onClose}></Button>
+                  {/* {fullscreenbutton && (  <separator data-vertical="" data-height="15"></separator>  )} */}
+                  <Ripple>
+                    <group
+                      data-ink-color="neutral"
+                      data-over-color="neutral"
+                      data-interactive=""
+                      data-cursor="pointer"
+                      data-contain=""
+                      data-length="40"
+                      data-height="40"
+                      data-radius="30"
+                      data-align="center"
+                      data-justify="center"
+                      onClick={onClose}
+                    >
+                      <icon>
+                        <X size={20} strokeWidth={1.5} />
+                      </icon>
+                    </group>
+                  </Ripple>
                 </group>
               
               </group>
             </group>
-            <group>
-              <separator data-horizontal=""></separator>
+            <group data-space-horizontal="15">
+              <separator data-horizontal="" data-opacity="5"></separator>
             </group>
           </>
         )}
         {content}
         {hasToolbar && (
           <>
-
+            <group data-space-horizontal="15">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
             <group
               data-name="modal-toolbar"
-             // data-space="30"
-              data-gap="20"
-              data-background="light-gray"
+              data-space="15"
+              
+             // data-background="light-gray"
             >
 
-            <group data-position="absolute" data-left="0" data-top="0">
-              <separator data-horizontal=""></separator>
-            </group>
 
-              <group  data-wrap="no">
+
+              <group data-gap="10"  data-wrap="no">
                 <Ripple>
                     <group
                   onClick={onClose}
                    data-ink-color="neutral"
                    data-over-color="neutral"
                   data-contain=""
-                  data-space="20"
-                  data-height="60"
+                  data-space="15"
+                 data-radius="30"
+                //  data-height="50"
                   data-interactive=""
                   data-cursor="pointer"
                  data-justify="center"
                   data-align="center"
                   data-direction="column"
-                 // data-background="main"
+                  data-background="adaptive-gray"
                //   data-color="main-text"
                 >
-                  <text data-weight="700">Cancel</text>
+                  <text >Cancel</text>
                 </group>
                 </Ripple>
               
 
 <Ripple>
     <group
-      data-ink-color="main-deep"
+      data-ink-color="neutral"
+      data-over-color="neutral"
                   onClick={onClose}
                   data-contain=""
-                  data-space="20"
-                   data-height="60"
+                  data-space="15"
+             //      data-height="50"
+               data-radius="30"
                     data-justify="center"
                   data-interactive=""
                   data-cursor="pointer"
                  
                   data-align="center"
                   data-direction="column"
-                  data-background="main"
-                  data-color="main-text"
+                  data-background="text"
+                  data-color="main-background"
+                 
                 >
-                  <text data-weight="700">OK</text>
+                  <text >OK</text>
                 </group>
 </Ripple>
               

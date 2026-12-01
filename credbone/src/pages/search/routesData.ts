@@ -208,7 +208,7 @@ export const routesData: RouteData[] = [
     "path": "../Tools/ColorMixer",
     "title": "Color Mixer",
     "description": "Tool for blending and experimenting with custom colors.",
-    "tags": ["color", "mixer", "gradient", "LAB", "RGB", "swatches", "token", "export", "svg", "CSS", "tools", "figma",]
+    "tags": ["color", "mixer", "gradient", "OKLCH", "LAB", "RGB", "swatches", "token", "export", "svg", "CSS", "tools", "figma",]
   },
   // Hidden: Color Converter is being reworked
   // {

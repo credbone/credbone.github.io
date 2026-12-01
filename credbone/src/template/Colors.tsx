@@ -146,6 +146,7 @@ const SwatchGrid: React.FC<SwatchGridProps> = ({ group, onCopy, getHex }) => (
               <text
                 data-ellipsis=""
                 data-text-transform="uppercase"
+                data-font-feature="tnum"
                 data-opacity="50"
               >
                 {hex.replace("#", "")}
@@ -274,6 +275,7 @@ const Colors: React.FC = () => {
             data-ellipsis=""
             data-opacity="50"
             data-text-transform="uppercase"
+            data-font-feature="tnum"
           >
             {hex.replace("#", "")}
           </text>
@@ -724,6 +726,7 @@ bottomsheet
                     <text
                       data-ellipsis=""
                       data-text-transform="uppercase"
+                      data-font-feature="tnum"
                       data-opacity="50"
                     >
                       {hex.replace("#", "")}
@@ -864,6 +867,7 @@ bottomsheet
                                   data-wrap="wrap"
                                   data-line="1.2"
                                   data-text-transform="uppercase"
+                                  data-font-feature="tnum"
                                   data-opacity="70"
                                 >
                                   {hex.replace("#", "")}

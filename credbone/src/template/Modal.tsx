@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 
 import { useModal } from "../components/Modal";
-import Checkbox from "../components/inputs/checkbox";
+import ConfigToggle from "../components/inputs/ConfigToggle";
+import ConfigSelect, { SelectOption } from "../components/inputs/ConfigSelect";
 import TooltipPopover from "./TooltipPopover";
 import StuckReporter from "../components/StuckReporter";
 import ThemeToggle from "../components/themeToggle";
@@ -11,136 +12,167 @@ import Ripple from "../components/Ripple";
 import sampleImage from "../styles/images/samples/wide_res_63.webp";
 import TemplatePageHeader from "./TemplatePageHeader";
 import { X } from "lucide-react";
-// import UnitConverter from "../tools/UnitConverter";
-// import Calculator from "../tools/Calculator";
+import { IconInfo } from "../components/icon/credIcons";
 
-// Live options for the Basic Modal; lives inside its content, so it keeps its own state
-const BasicModalOptions: React.FC<{ modalId: string }> = ({ modalId }) => {
+// The modal's dimClose: unset (auto), true or false
+type BackdropClose = "auto" | "on" | "off";
+const BACKDROP_CLOSE_OPTIONS: SelectOption[] = [
+  { value: "auto", name: "Auto", hint: "No header or toolbar", separator: true },
+  { value: "on", name: "On", hint: "Always" },
+  { value: "off", name: "Off", hint: "Never" },
+];
+
+// Live options for the Configs modal; lives inside its content, so it keeps its own state
+const ConfigModalOptions: React.FC<{ modalId: string }> = ({ modalId }) => {
   const { updateModal } = useModal();
   const [draggable, setDraggable] = useState(true);
   const [dim, setDim] = useState(true);
   const [fullscreenButton, setFullscreenButton] = useState(false);
+  const [header, setHeader] = useState(true);
+  const [toolbar, setToolbar] = useState(false);
+  const [backdropClose, setBackdropClose] = useState<BackdropClose>("auto");
+
+  // Mirrors the modal's rule: dimClose decides when set, otherwise only
+  // without header and toolbar
+  const closesOnBackdrop =
+    backdropClose === "on" || (backdropClose === "auto" && !header && !toolbar);
 
   return (
-<>
+    <group data-direction="column">
+      <group data-direction="column" data-gap="15" data-space="30" data-space-top="0">
+        <ConfigToggle
+          label="Header"
+          hint="Title bar"
+          checked={header}
+          onChange={(on) => {
+            setHeader(on);
+            // The fullscreen button lives in the header; drop it (and leave
+            // fullscreen) while the header is hidden, restore it after
+            updateModal(modalId, {
+              hasHeader: on,
+              fullscreenbutton: on && fullscreenButton,
+            });
+          }}
+        />
+        <ConfigToggle
+          label="Draggable"
+          hint="By header"
+          disabled={!header}
+          checked={draggable}
+          onChange={(on) => {
+            setDraggable(on);
+            updateModal(modalId, { draggable: on });
+          }}
+        />
+        <ConfigToggle
+          label="Fullscreen"
+          hint="Header button"
+          disabled={!header}
+          checked={fullscreenButton}
+          onChange={(on) => {
+            setFullscreenButton(on);
+            updateModal(modalId, { fullscreenbutton: on });
+          }}
+        />
 
-<separator data-horizontal="dotted"></separator>
+        <group data-space-vertical="10">
+          <separator data-horizontal="dotted" data-opacity="20"></separator>
+        </group>
 
-    <group data-direction="column" data-gap="20">
-      <Checkbox
+        <ConfigToggle
+          label="Toolbar"
+          hint="Bottom bar"
+          checked={toolbar}
+          onChange={(on) => {
+            setToolbar(on);
+            updateModal(modalId, { hasToolbar: on });
+          }}
+        />
+        <ConfigToggle
+          label="Dim"
+          hint="Backdrop"
+          checked={dim}
+          onChange={(on) => {
+            setDim(on);
+            updateModal(modalId, {
+              dimAttributes: on ? {} : { "data-background": "none" },
+            });
+          }}
+        />
+        <ConfigSelect
+          label="Backdrop close"
+          options={BACKDROP_CLOSE_OPTIONS}
+          value={backdropClose}
+          onSelect={(v) => {
+            const next = v as BackdropClose;
+            setBackdropClose(next);
+            updateModal(modalId, {
+              dimClose: next === "auto" ? undefined : next === "on",
+            });
+          }}
+        />
+      </group>
 
+      {!header && !toolbar && (
+        <group data-contain="" data-background="context">
+          <group>
+            <separator data-horizontal="" data-opacity="5"></separator>
+          </group>
 
-checkboxProps={
+          <group data-space="10">
+            <group
+              data-space="20"
+              data-animation-name="appear-top"
+              data-fill-mode="backwards"
+              data-animation-duration="2.25"
+              data-background="yellow-light"
+              data-color="yellow-darker"
+              data-radius="25"
+              data-gap="20"
+              data-direction="column"
+            >
+              <IconInfo size={20} />
 
-{
-  
- 
-   "data-radius":"15",
-   "data-length":"fit",
-   "data-direction": "row-reverse",
-   "data-space-right":"10"
-  
-}
-
-}
-
-        simple
-        label="Drag by header"
-        checked={draggable}
-        onChange={(e) => {
-          setDraggable(e.target.checked);
-          updateModal(modalId, { draggable: e.target.checked });
-        }}
-      />
-      <separator data-horizontal="dotted"></separator>
-      <Checkbox
-
-checkboxProps={
-
-{
-  
- 
-   "data-radius":"15",
-   "data-length":"fit",
-   "data-direction": "row-reverse",
-      "data-space-right":"10"
-  
-}
-
-}
-
-        simple
-        label="Dim background"
-        checked={dim}
-        onChange={(e) => {
-          setDim(e.target.checked);
-          updateModal(modalId, {
-            dimAttributes: e.target.checked ? {} : { "data-background": "none" },
-          });
-        }}
-      />
-
-      <separator data-horizontal="dotted"></separator>
-
-      <Checkbox
-
-checkboxProps={
-
-{
-  
- 
-   "data-radius":"15",
-   "data-length":"fit",
-   "data-direction": "row-reverse",
-      "data-space-right":"10"
-  
-}
-
-}
-
-        simple
-        label="Enable fullscreen"
-        checked={fullscreenButton}
-        onChange={(e) => {
-          setFullscreenButton(e.target.checked);
-          updateModal(modalId, { fullscreenbutton: e.target.checked });
-        }}
-      />
+              <text data-wrap="wrap" data-line="1.3">
+                {closesOnBackdrop
+                  ? "With no header or toolbar, click outside the modal or press Esc to close it."
+                  : "With no header or toolbar, press Esc to close it."}
+              </text>
+            </group>
+          </group>
+        </group>
+      )}
     </group>
-
-</>
   );
 };
 
 const Modal: React.FC = () => {
   const { openModal, closeModal } = useModal(); // Use the modal hook to control modal behavior
 
-  const renderSampleContent = (extra?: React.ReactNode) => (
+  const renderSampleContent = () => (
     <group
       data-space="30"
-      data-max-length="400"
+      data-max-length="320"
       data-max-height="fit"
       data-scroll=""
       data-gap="20"
     >
-<group data-space="10" data-direction="column" data-gap="20">
+      <group data-space="10" data-direction="column" data-gap="20">
         <text
-        data-ellipsis=""
-        data-font-type="hero"
-        data-text-size="large"
-        data-wrap="preline"
-        data-line="1"
-      >
-        Example of {"\n"} a Modal Component
-      </text>
+          data-ellipsis=""
+          data-font-type="hero"
+          data-text-size="large"
+          data-wrap="preline"
+          data-line="1"
+        >
+          Example of {"\n"} a Modal Component
+        </text>
 
-      <text data-line="20" data-wrap="wrap" data-opacity="70">
-        It uses context to manage multiple modals and ensures only the topmost
-        modal can be interacted with when multiple are open.
-      </text>
-</group>
-
-      {extra}
+        <text data-line="1.5" data-wrap="wrap" data-opacity="70">
+          It uses context to manage multiple modals and ensures only the topmost
+          modal can be interacted with when multiple are open.
+        </text>
+      </group>
     </group>
   );
 
@@ -153,7 +185,6 @@ const Modal: React.FC = () => {
     "data-scroll": "",
     "data-min-height": "fit",
     "data-contain": "scroll",
-
   };
 
   const animationConfig = {
@@ -162,15 +193,44 @@ const Modal: React.FC = () => {
     "data-fill-mode": "backwards",
   };
 
+  // Opened by the hero button: a basic modal with live options
+  const openConfigModal = () =>
+    openModal({
+      id: "modal-config",
+      title: "Configs",
+      customAttributes: { "data-background": "main-background" },
+      content: (
+        <group data-max-height="fit" data-contain="">
+          <group
+            data-max-length="400"
+            data-max-height="fit"
+            data-scroll=""
+          >
+            <group data-space="50" data-direction="column" data-gap="10">
+              <text
+                data-ellipsis=""
+                data-font-type="hero"
+                data-text-size="large"
+                data-wrap="preline"
+                data-line="1"
+              >
+                Configure
+              </text>
+              <text data-line="1.3" data-wrap="wrap" data-opacity="70">
+                Each option below updates the open modal in place, so you can
+                see the change right away.
+              </text>
+            </group>
+
+            <ConfigModalOptions modalId="modal-config" />
+          </group>
+        </group>
+      ),
+    });
+
   const modalData = [
     {
-      title: "Basic Modal",
-      content: renderSampleContent(<BasicModalOptions modalId="modal-map-0" />),
-      toolbar: false,
-      header: true,
-    },
-    {
-      title: " Modal with no Header",
+      title: "Modal with no Header",
       content: renderSampleContent(),
       toolbar: true,
       header: false,
@@ -181,28 +241,29 @@ const Modal: React.FC = () => {
       toolbar: true,
       header: true,
     },
-    //   { title: "Modal With no header and Toolbar", content: ( <group data-max-length="400" data-max-height="fit" data-contain="">  </group> ), toolbar: false, header: false, },
-    // { title: "Success Modal", content: ( <group data-length="500" data-max-height="fit" data-scroll=""> {demoModals} </group> ), toolbar: true, header: false, },
   ];
 
   const demoModals = (
     <group
-      data-space="20"
-      data-gap="15"
+      data-space="10"
+      data-gap="10"
       data-weight="600"
       data-background="context"
     >
       {modalData.map(({ title, content, header, toolbar }, index) => (
-        <group key={index} data-gap="15" data-name="separation">
-          <separator data-horizontal=""></separator>
-          <group>
+        <React.Fragment key={index}>
+          {index > 0 && (
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
+          )}
+          <Ripple>
             <group
-              data-width="auto"
               data-interactive=""
-              // data-interact="popover"
-              data-space="15"
-              data-radius="10"
+              data-space="20"
+              data-radius="20"
               data-cursor="pointer"
+              data-contain=""
               onClick={() =>
                 openModal({
                   id: `modal-map-${index}`,
@@ -220,8 +281,8 @@ const Modal: React.FC = () => {
             >
               <text data-ellipsis="">Open {title}</text>
             </group>
-          </group>
-        </group>
+          </Ripple>
+        </React.Fragment>
       ))}
     </group>
   );
@@ -233,7 +294,7 @@ const Modal: React.FC = () => {
         description="Modals are pop-up windows that capture attention, appearing after a
             user action. They display important content or options, requiring
             interaction before closing, ensuring focus on key tasks."
-        version="1.0.2"
+        version="1.1.0"
         type="Component"
         descriptionProps={{ "data-length": "600" }}
       />
@@ -242,12 +303,10 @@ const Modal: React.FC = () => {
         data-height="auto"
         data-max-height="fit"
         data-radius="50"
-        //       data-border=""
         data-contain=""
       >
         <group
           data-direction="column"
-          //    data-min-height="400"
           data-justify="end"
         >
           <picture
@@ -260,189 +319,46 @@ const Modal: React.FC = () => {
             <img src={sampleImage} alt="" />
           </picture>
 
-            <group data-space="15" data-direction="column" data-align="start">
-              <group
-                data-width="auto"
-                data-background="context"
-                data-direction="column"
-                data-space="15"
-                data-gap="15"
-                data-radius="35"
-                data-backdrop="20-adaptive"
-                data-align="start"
+          <group data-space="15" data-direction="column" data-align="start">
+            <group
+              data-width="auto"
+              data-background="context"
+              data-direction="column"
+              data-space="15"
+              data-gap="15"
+              data-radius="35"
+              data-backdrop="20-adaptive"
+              data-align="start"
             >
               <group
-
- data-space="15"
-
+                data-space="15"
                 data-width="auto"
                 data-gap="20"
                 data-direction="column"
                 data-align="start"
               >
                 <text data-wrap="wrap" data-line="1.5" data-length="300">
-                  Component with customizable headers, toolbars, and attributes,
-                  supporting global management via context and handling
-                  open/close logic.
+                  Header, toolbar, dragging, backdrop and fullscreen are all
+                  configurable. Open the configs to toggle them live on an open
+                  modal.
                 </text>
               </group>
 
-{/* <separator data-horizontal="dotted" data-opacity="20"></separator> */}
-
-            <group
-              data-width="auto"
-              data-interactive=""
-              data-over-color="neutral"
-              data-space="15"
-              data-space-horizontal="40"
-              data-radius="30"
-              data-cursor="pointer"
-              data-background="text"
-              data-color="main-background"
-              onClick={() =>
-                openModal({
-                  id: "modal-01",
-                  title: "Sample Basic Popup",
-              //    fullscreenbutton: true,
-                  customAttributes: {
-                    "data-animation-name": "zoom-in",
-                    "data-animation-duration": "1.75",
-                    "data-fill-mode": "backwards",
-                  },
-                  content: (
-                    <group
-                      //  data-space="30"
-                      data-direction="column"
-                      data-align="start"
-                      data-scroll=""
-                      data-wrap="no"
-                      //data-shrink="no"
-                      data-margin="auto"
-                    >
-                      <group
-                        data-direction="column"
-                        data-align="start"
-                        //     data-gap="30"
-                        data-width="auto"
-                        data-margin="auto"
-                      >
-                        <group
-                          data-direction="column"
-                          data-space="40"
-                          data-align="start"
-                          data-length="400"
-                        >
-
-
-
-
-                          <group data-gap="20" data-direction="column">
-                            <text
-                              data-font-type="hero"
-                              data-text-size="large"
-                              data-wrap="preline"
-                              data-line="1"
-                              data-animation-name="appear-bottom"
-                              data-fill-mode="backwards"
-                              data-animation-duration="1.75"
-                            >
-                              Basic Example {"\n"} of a Modal Component
-                            </text>
-                            <text
-                              data-wrap="wrap"
-                              data-line="1.5"
-                              data-animation-name="appear-bottom"
-                              data-fill-mode="backwards"
-                              data-animation-duration="2"
-                              data-opacity="80"
-                            >
-                              This is a sample modal to demonstrate how content
-                              is displayed. Click the button below to proceed.
-                            </text>
-                          </group>
-                        </group>
-
-
-                        <group data-wrap="no" data-contain="">
-
-                       <group data-position="absolute" data-left="0" data-top="0"> <separator data-horizontal="" ></separator>
-                        </group>
-
-                          <Ripple>
-                            <group
-                              data-ink-color="neutral"
-                              data-contain=""
-                              data-align="center"
-                              data-justify="center"
-                              //   data-width="auto"
-                              data-interactive=""
-                              data-space="20"
-                              data-height="60"
-                              //  data-radius="30"
-                              data-cursor="pointer"
-                              //   data-background="main"
-                              // data-color="main-text"
-                              onClick={() => closeModal("modal-01")}
-                              data-containt=""
-                              data-animation-name="appear-bottom"
-                              data-fill-mode="backwards"
-                              data-animation-duration="2.25"
-                              data-over-color="neutral"
-                            >
-                              <text data-weight="700" data-ellipsis="">
-                                Cancel
-                              </text>
-                            </group>
-                          </Ripple>
-
-                          <Ripple>
-                            <group
-                              data-ink-color="main-deep"
-                              data-contain=""
-                              //   data-border=""
-
-                              data-align="center"
-                              data-justify="center"
-                              //   data-width="auto"
-                              data-interactive=""
-                              data-interact="popover"
-                              data-space="20"
-                              data-height="60"
-                              //  data-radius="30"
-                              data-cursor="pointer"
-                              data-background="main"
-                              data-color="main-text"
-                              onClick={() => closeModal("modal-01")}
-                              data-containt=""
-                              data-animation-name="appear-bottom"
-                              data-fill-mode="backwards"
-                              data-animation-duration="3"
-                            >
-                              <text data-weight="700" data-ellipsis="">
-                                OK
-                              </text>
-                            </group>
-                          </Ripple>
-                        </group>
-                      </group>
-                    </group>
-                  ),
-                  //  hasHeader: false,
-                  //   hasToolbar: false,
-                  //   customAttributes: modalConfig,
-                  // spacing: 0,
-                })
-              }
-            >
-              <text  data-ellipsis="">
-                Open Modal
-              </text>
+              <group
+                data-width="auto"
+                data-interactive=""
+                data-over-color="neutral"
+                data-space="15"
+                data-space-horizontal="40"
+                data-radius="30"
+                data-cursor="pointer"
+                data-background="text"
+                data-color="main-background"
+                onClick={openConfigModal}
+              >
+                <text data-ellipsis="">Open Configs</text>
+              </group>
             </group>
-
-
-            </group>
-
-
           </group>
         </group>
       </group>
@@ -463,89 +379,6 @@ const Modal: React.FC = () => {
           {demoModals}
         </group>
 
-        {/* 
-        <group
-          data-height="auto"
-          data-max-height="fit"
-          data-radius="30"
-          data-border=""
-          data-contain=""
-        >
-                    <group
-            data-space="20"
-            data-gap="15"
-            data-weight="600"
-            data-background="context"
-          >
-
-                      <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-2",
-                      title: "Unit Converter",
-                      content: (
-                        <group data-space="5" data-length="300">
-
-
-<UnitConverter/>
-                        </group>
-                      ),
-                     // hasHeader: false,
-                     // hasToolbar: true,
-
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Sample App</text>
-                </group>
-              </group>
-            </group>
-
-                                  <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-2",
-                      title: "Simple Calculator",
-                      content: (
-                        <group data-space="5" data-length="280">
-
-
-<Calculator></Calculator>                        </group>
-                      ),
-                     // hasHeader: false,
-                     // hasToolbar: true,
-
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Sample App</text>
-                </group>
-              </group>
-            </group>
-
-          </group>
-
-
-          
-
-        </group> */}
-
         <group
           data-size="medium"
           data-height="auto"
@@ -555,447 +388,415 @@ const Modal: React.FC = () => {
           data-contain=""
         >
           <group
-            data-space="20"
-            data-gap="15"
+            data-space="10"
+            data-gap="10"
             data-weight="600"
             data-background="context"
           >
-            <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-1",
-                      title: "Customized Popup",
+            <Ripple>
+              <group
+                data-interactive=""
+                data-space="20"
+                data-radius="20"
+                data-cursor="pointer"
+                data-contain=""
+                onClick={() =>
+                  openModal({
+                    id: "modal-1",
+                    title: "Customized Demo",
 
-                      content: (
-                        <group data-min-height="fit">
-                          <group
-                            data-position="absolute"
-                            data-height="fit"
-                            //  data-background="red"
-                            onClick={() => closeModal("modal-1")}
-                          ></group>
+                    content: (
+                      <group data-min-height="fit">
+                        <group
+                          data-position="absolute"
+                          data-height="fit"
+                          onClick={() => closeModal("modal-1")}
+                        ></group>
+
+                        <group
+                          data-position="center"
+                          data-max-length="500"
+                          data-space="30"
+                        >
+                          <group data-gap="20">
+                            <text
+                              data-weight="700"
+                              data-text-size="x-large"
+                              data-wrap="wrap"
+                              data-ellipsis=""
+                              data-animation-name="appear-bottom"
+                              data-fill-mode="backwards"
+                              data-animation-duration="2.25"
+                              data-font-type="hero"
+                            >
+                              Custom Modal Window
+                            </text>
+
+                            <text
+                              data-animation-name="appear-bottom"
+                              data-fill-mode="backwards"
+                              data-animation-duration="2"
+                              data-weight="600"
+                              data-wrap="wrap"
+                              data-line="1.5"
+                              data-max-length="400"
+                            >
+                              This demo showcases a highly customizable modal
+                              window, configured through dynamic props and
+                              attributes. It includes a custom close button,
+                              highlighting the modal's flexibility and
+                              adaptability for various use cases.
+                            </text>
+                          </group>
+                          <StuckReporter>
+                            {(isSticky) => (
+                              <group
+                                data-duration=".125"
+                                data-space-horizontal={isSticky ? "30" : ""}
+                                data-space-vertical="30"
+                                data-sticky="top"
+                              >
+                                <Ripple>
+                                  <group
+                                    data-animation-name="appear-bottom"
+                                    data-fill-mode="backwards"
+                                    data-animation-duration="1.75"
+                                    data-align="center"
+                                    data-justify="center"
+                                    data-ink-color="main-deep"
+                                    data-background="main"
+                                    data-color="main-text"
+                                    data-interactive=""
+                                    data-width="auto"
+                                    data-cursor="pointer"
+                                    data-space="15"
+                                    data-space-horizontal="20"
+                                    data-radius="30"
+                                    data-contain=""
+                                    onClick={() => closeModal("modal-1")}
+                                    data-gap="10"
+                                  >
+                                    <group data-width="auto" data-interact="">
+                                      <X size={20} />
+                                    </group>
+                                    <text
+                                      data-weight="600"
+                                    >
+                                      Close
+                                    </text>
+                                  </group>
+                                </Ripple>
+                              </group>
+                            )}
+                          </StuckReporter>
 
                           <group
-                            data-position="center"
-                            data-max-length="500"
-                            data-space="30"
-                            // data-gap="30"
+                            data-contain=""
+                            data-radius="25"
+                            data-elevation="2"
+                            data-animation-name="appear-bottom"
+                            data-fill-mode="backwards"
+                            data-animation-duration="1.5"
                           >
+                            {demoModals}
+                          </group>
+                          <group data-height="120"></group>
+                        </group>
+                      </group>
+                    ),
+                    hasHeader: false,
+                    hasToolbar: false,
+                    customAttributes: modalConfig,
+                    spacing: 0,
+                  })
+                }
+              >
+                <text data-ellipsis="">Open Customized Demo</text>
+              </group>
+            </Ripple>
+
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
+            </group>
+
+            <Ripple>
+              <group
+                data-interactive=""
+                data-space="20"
+                data-radius="20"
+                data-cursor="pointer"
+                data-contain=""
+                onClick={() =>
+                  openModal({
+                    id: "modal-2",
+                    title: "Customized Popup",
+                    content: (
+                      <group data-min-height="fit">
+                        <group
+                          data-position="absolute"
+                          data-height="fit"
+                          onClick={() => closeModal("modal-2")}
+                        ></group>
+                        <group data-max-length="500" data-position="center">
+                          <group data-height="120"></group>
+                          <group data-space-horizontal="30">
                             <group data-gap="20">
                               <text
                                 data-weight="700"
                                 data-text-size="x-large"
                                 data-wrap="wrap"
                                 data-ellipsis=""
-                                data-animation-name="appear-bottom"
-                                data-fill-mode="backwards"
-                                data-animation-duration="2.25"
                                 data-font-type="hero"
                               >
                                 Custom Modal Window
                               </text>
 
                               <text
-                                data-animation-name="appear-bottom"
-                                data-fill-mode="backwards"
-                                data-animation-duration="2"
                                 data-weight="600"
                                 data-wrap="wrap"
                                 data-line="1.5"
                                 data-max-length="400"
                               >
-                                This demo showcases a highly customizable modal
-                                window, configured through dynamic props and
-                                attributes. It includes a custom close button,
-                                highlighting the modal's flexibility and
-                                adaptability for various use cases.
+                                This demo showcases a highly customizable
+                                modal window, configured through dynamic props
+                                and attributes. It includes a custom close
+                                button, highlighting the modal's flexibility
+                                and adaptability for various use cases.
                               </text>
                             </group>
-                            <StuckReporter>
-                              {(isSticky) => (
-                                <group
-                                  data-duration=".125"
-                                  data-space-horizontal={isSticky ? "30" : ""}
-                                  data-space-vertical="30"
-                                  data-sticky="top"
-                                >
-                                  <Ripple>
-                                    <group
-                                      data-animation-name="appear-bottom"
-                                      data-fill-mode="backwards"
-                                      data-animation-duration="1.75"
-                                      data-align="center"
-                                      flex-direction="column"
-                                      data-justify="center"
-                                      //data-min-length="140"
-                                      data-ink-color="main-deep"
-                                      data-background="main"
-                                      data-color="main-text"
-                                      data-interactive=""
-                                      data-width="auto"
-                                      data-cursor="pointer"
-                                      data-space="15"
-                                      data-space-horizontal="20"
-                                      data-radius="30"
-                                      data-contain=""
-                                      onClick={() => closeModal("modal-1")}
-                                      data-gap="10"
-                                    >
-                                      <group data-width="auto" data-interact="">
-                                        <X size={20} />
-                                      </group>
-                                      <text
-                                        data-weight="600"
-                                        // data-duration=".225"
-                                        // data-opacity={isSticky ? "0" : ""}
-                                        // data-transition-prop="font-size"
-                                        // data-text-size={isSticky ? "0" : ""}
-                                      >
-                                        Close
-                                      </text>
-                                    </group>
-                                  </Ripple>
-                                </group>
-                              )}
-                            </StuckReporter>
-
-                            <group
-                              data-contain=""
-                              data-radius="25"
-                              data-elevation="2"
-                              data-animation-name="appear-bottom"
-                              data-fill-mode="backwards"
-                              data-animation-duration="1.5"
-                            >
-                              {demoModals}
-                            </group>
-                            <group data-height="120"></group>
                           </group>
-                        </group>
-                      ),
-                      hasHeader: false,
-                      hasToolbar: false,
-                      customAttributes: modalConfig,
-                      spacing: 0,
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Customized Demo</text>
-                </group>
-              </group>
-            </group>
 
-            <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-2",
-                      title: "Customized Popup",
-                      content: (
-                        <group data-min-height="fit">
-                          <group
-                            data-position="absolute"
-                            data-height="fit"
-                            //   data-background="main-background-top"
-                            onClick={() => closeModal("modal-2")}
-                          ></group>
-                          <group data-max-length="500" data-position="center">
-                            <group data-height="120"></group>
-                            <group data-space-horizontal="30">
-                              <group data-gap="20">
-                                <text
-                                  data-weight="700"
-                                  data-text-size="x-large"
-                                  data-wrap="wrap"
-                                  data-ellipsis=""
-                                  data-font-type="hero"
-                                >
-                                  Custom Modal Window
-                                </text>
-
-                                <text
-                                  data-weight="600"
-                                  data-wrap="wrap"
-                                  data-line="1.5"
-                                  data-max-length="400"
-                                >
-                                  This demo showcases a highly customizable
-                                  modal window, configured through dynamic props
-                                  and attributes. It includes a custom close
-                                  button, highlighting the modal's flexibility
-                                  and adaptability for various use cases.
-                                </text>
+                          <StuckReporter>
+                            {(isSticky) => (
+                              <group
+                                data-duration=".125"
+                                data-space-horizontal={isSticky ? "50" : "30"}
+                                data-space-top="20"
+                                data-sticky="top"
+                              >
+                                <Ripple>
+                                  <group
+                                    data-ink-color="main-deep"
+                                    data-background="main"
+                                    data-color="main-text"
+                                    data-interactive=""
+                                    data-width="auto"
+                                    data-cursor="pointer"
+                                    data-space="15"
+                                    data-space-horizontal={
+                                      isSticky ? "" : "20"
+                                    }
+                                    data-radius="30"
+                                    data-contain=""
+                                    onClick={() => closeModal("modal-2")}
+                                    data-gap={isSticky ? "0" : "10"}
+                                    data-align="center"
+                                  >
+                                    <group data-width="auto" data-interact="">
+                                      <X size={20} />
+                                    </group>
+                                    <text
+                                      data-weight="600"
+                                      data-duration=".225"
+                                      data-opacity={isSticky ? "0" : ""}
+                                      data-transition-prop="font-size"
+                                      data-text-size={isSticky ? "0" : ""}
+                                    >
+                                      Custom Close Button
+                                    </text>
+                                  </group>
+                                </Ripple>
                               </group>
-                            </group>
-
-                            {/* <group data-height="20"></group> */}
-
-                            <StuckReporter>
-                              {(isSticky) => (
-                                <group
-                                  data-duration=".125"
-                                  data-space-horizontal={isSticky ? "50" : "30"}
-                                  data-space-top="20"
-                                  data-sticky="top"
-                                >
-                                  <Ripple>
-                                    <group
-                                      data-ink-color="main-deep"
-                                      data-background="main"
-                                      data-color="main-text"
-                                      data-interactive=""
-                                      data-width="auto"
-                                      data-cursor="pointer"
-                                      data-space="15"
-                                      data-space-horizontal={
-                                        isSticky ? "" : "20"
-                                      }
-                                      data-radius="30"
-                                      data-contain=""
-                                      onClick={() => closeModal("modal-2")}
-                                      data-gap={isSticky ? "0" : "10"}
-                                      data-align="center"
-                                    >
-                                      <group data-width="auto" data-interact="">
-                                        <X size={20} />
-                                      </group>
-                                      <text
-                                        data-weight="600"
-                                        data-duration=".225"
-                                        data-opacity={isSticky ? "0" : ""}
-                                        data-transition-prop="font-size"
-                                        data-text-size={isSticky ? "0" : ""}
-                                      >
-                                        Custom Close Button
-                                      </text>
-                                    </group>
-                                  </Ripple>
-                                </group>
-                              )}
-                            </StuckReporter>
-                            <TooltipPopover />
-                          </group>
+                            )}
+                          </StuckReporter>
+                          <TooltipPopover />
                         </group>
-                      ),
-                      hasHeader: false,
-                      hasToolbar: false,
-                      customAttributes: modalConfig,
-                      spacing: 0,
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Customized Popup</text>
-                </group>
+                      </group>
+                    ),
+                    hasHeader: false,
+                    hasToolbar: false,
+                    customAttributes: modalConfig,
+                    spacing: 0,
+                  })
+                }
+              >
+                <text data-ellipsis="">Open Customized Popup</text>
               </group>
+            </Ripple>
+
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
             </group>
 
-            <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-2",
-                      title: "Customized Popup",
-                      content: (
-                        <group data-min-height="fit">
+            <Ripple>
+              <group
+                data-interactive=""
+                data-space="20"
+                data-radius="20"
+                data-cursor="pointer"
+                data-contain=""
+                onClick={() =>
+                  openModal({
+                    id: "modal-3",
+                    title: "Appearance Settings",
+                    content: (
+                      <group data-min-height="fit">
+                        <group
+                          data-position="absolute"
+                          data-height="fit"
+                          onClick={() => closeModal("modal-3")}
+                        ></group>
+                        <group
+                          data-width="auto"
+                          data-position="center"
+                          data-direction="column"
+                          data-align="center"
+                          data-gap="30"
+                          data-space="30"
+                          data-animation-name="appear-bottom"
+                          data-animation-duration="2.75"
+                          data-fill-mode="backwards"
+                        >
                           <group
-                            data-position="absolute"
-                            data-height="fit"
-                            //   data-background="main-background-top"
-                            onClick={() => closeModal("modal-2")}
-                          ></group>
-                          <group
-                            data-width="auto"
-                            data-position="center"
+                            data-gap="20"
                             data-direction="column"
                             data-align="center"
-                            data-gap="30"
-                            data-space="30"
-
-     data-animation-name="appear-bottom"
-    data-animation-duration="2.75"
-    data-fill-mode="backwards"
-
-
+                            data-width="auto"
                           >
-                            <group
-                              data-gap="20"
-                              data-direction="column"
-                              data-align="center"
-                              data-width="auto"
-
-                              
+                            <text
+                              data-font-type="hero"
+                              data-text-size="large"
+                              data-wrap="wrap"
+                              data-ellipsis=""
+                              data-text-align="center"
                             >
-                              <text
-                                data-font-type="hero"
-                                data-text-size="large"
-                                data-wrap="wrap"
-                                data-ellipsis=""
-                                data-text-align="center"
-                              >
-                                Custom Apperance Settings
-                              </text>
+                              Custom Appearance Settings
+                            </text>
 
-                              <text
-                                data-text-align="center"
-                                data-weight="600"
-                                data-wrap="wrap"
-                             //   data-line="20"
-                                data-max-length="400"
-                              >
-                                This demo showcases a highly customizable modal
-                                window, configured through dynamic props and
-                                attributes.
-                              </text>
-                            </group>
-
-                            <separator data-horizontal=""></separator>
-
-                            <group
-                              data-border=""
-                              data-space="5"
-                              data-radius="15"
-                              data-backdrop="10"
-                              data-max-length="300"
-
-
-     data-animation-name="appear-bottom"
-    data-animation-duration="3.75"
-    data-fill-mode="backwards"
-
-
+                            <text
+                              data-text-align="center"
+                              data-weight="600"
+                              data-wrap="wrap"
+                              data-max-length="400"
                             >
-                              <ThemeToggle />
-                            </group>
+                              This demo showcases a highly customizable modal
+                              window, configured through dynamic props and
+                              attributes.
+                            </text>
+                          </group>
+
+                          <separator data-horizontal=""></separator>
+
+                          <group
+                            data-border=""
+                            data-space="5"
+                            data-radius="15"
+                            data-backdrop="10"
+                            data-max-length="300"
+                            data-animation-name="appear-bottom"
+                            data-animation-duration="3.75"
+                            data-fill-mode="backwards"
+                          >
+                            <ThemeToggle />
                           </group>
                         </group>
-                      ),
-                      hasHeader: false,
-                      hasToolbar: false,
-                      customAttributes: modalConfig,
-                      spacing: 0,
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Custom Apperance Settings</text>
-                </group>
+                      </group>
+                    ),
+                    hasHeader: false,
+                    hasToolbar: false,
+                    customAttributes: modalConfig,
+                    spacing: 0,
+                  })
+                }
+              >
+                <text data-ellipsis="">Open Custom Appearance Settings</text>
               </group>
+            </Ripple>
+
+            <group data-space-horizontal="10">
+              <separator data-horizontal="" data-opacity="5"></separator>
             </group>
 
-            <group data-gap="15" data-name="separation">
-              <separator data-horizontal=""></separator>
-              <group>
-                <group
-                  data-width="auto"
-                  data-interactive=""
-                  data-space="15"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  onClick={() =>
-                    openModal({
-                      id: "modal-2",
-                      title: "Customized Popup",
-                      content: (
-                        <group data-min-height="fit">
-                          <group
-                            data-position="absolute"
-                            data-height="fit"
-                            //    data-background="main-background-top"
-                            onClick={() => closeModal("modal-2")}
-                          ></group>
+            <Ripple>
+              <group
+                data-interactive=""
+                data-space="20"
+                data-radius="20"
+                data-cursor="pointer"
+                data-contain=""
+                onClick={() =>
+                  openModal({
+                    id: "modal-4",
+                    title: "Theme Settings",
+                    content: (
+                      <group data-min-height="fit">
+                        <group
+                          data-position="absolute"
+                          data-height="fit"
+                          onClick={() => closeModal("modal-4")}
+                        ></group>
 
+                        <group
+                          data-width="auto"
+                          data-position="center"
+                          data-direction="column"
+                          data-align="center"
+                          data-gap="30"
+                          data-space="30"
+                        >
                           <group
-                            data-width="auto"
-                            data-position="center"
+                            data-gap="20"
                             data-direction="column"
                             data-align="center"
-                            data-gap="30"
-                            data-space="30"
+                            data-width="auto"
+                            data-animation-name="appear-bottom"
+                            data-animation-duration="2.75"
+                            data-fill-mode="backwards"
                           >
-                            <group
-                              data-gap="20"
-                              data-direction="column"
-                              data-align="center"
-                              data-width="auto"
-
-
-                                   data-animation-name="appear-bottom"
-    data-animation-duration="2.75"
-    data-fill-mode="backwards"
-
-
+                            <text
+                              data-font-type="hero"
+                              data-text-size="large"
+                              data-wrap="wrap"
+                              data-ellipsis=""
+                              data-text-align="center"
                             >
-                              <text
-                                data-font-type="hero"
-                                data-text-size="large"
-                                data-wrap="wrap"
-                                data-ellipsis=""
-                                data-text-align="center"
-                              >
-                                Custom Apperance Settings
-                              </text>
+                              Custom Appearance Settings
+                            </text>
 
-                              <text
-                                data-text-align="center"
-                                data-weight="600"
-                                data-wrap="wrap"
-                               // data-line="20"
-                                data-max-length="400"
-                              >
-                                This demo showcases a highly customizable modal
-                                window, configured through dynamic props and
-                                attributes.
-                              </text>
-                            </group>
-
-                            <separator data-horizontal=""></separator>
-                            <group data-width="auto"
-                            
-                            
-                                 data-animation-name="appear-bottom"
-    data-animation-duration="3.75"
-    data-fill-mode="backwards"
-
-
-                            
+                            <text
+                              data-text-align="center"
+                              data-weight="600"
+                              data-wrap="wrap"
+                              data-max-length="400"
                             >
-                              <RichThemePicker pickerType="primary" />
-                            </group>
+                              This demo showcases a highly customizable modal
+                              window, configured through dynamic props and
+                              attributes.
+                            </text>
+                          </group>
+
+                          <separator data-horizontal=""></separator>
+                          <group
+                            data-width="auto"
+                            data-animation-name="appear-bottom"
+                            data-animation-duration="3.75"
+                            data-fill-mode="backwards"
+                          >
+                            <RichThemePicker pickerType="primary" />
                           </group>
                         </group>
-                      ),
-                      hasHeader: false,
-                      hasToolbar: false,
-                      customAttributes: modalConfig,
-                      spacing: 0,
-                    })
-                  }
-                >
-                  <text data-ellipsis="">Open Custom Theme Settings</text>
-                </group>
+                      </group>
+                    ),
+                    hasHeader: false,
+                    hasToolbar: false,
+                    customAttributes: modalConfig,
+                    spacing: 0,
+                  })
+                }
+              >
+                <text data-ellipsis="">Open Custom Theme Settings</text>
               </group>
-            </group>
+            </Ripple>
           </group>
         </group>
       </group>

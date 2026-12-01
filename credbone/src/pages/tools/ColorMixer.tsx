@@ -6,6 +6,8 @@ import { SheetCloseButton } from "./PathBuilder/Panel";
 
 import Ripple from "../../components/Ripple";
 // Link2 is for the commented-out Share Link menu item; re-add it if that comes back
+// Share is for the commented-out native Share menu item
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { ArrowDown, Braces, Copy, Link2, Link2Icon, Plus, Share } from "lucide-react";
 import ConfigSlider from "../../components/inputs/ConfigSlider";
 import ConfigSelect, {
@@ -835,6 +837,25 @@ const ColorMixer: React.FC = () => {
     }
   };
 
+  const copyHex = async (color: string) => {
+    try {
+      await navigator.clipboard.writeText(color.toUpperCase());
+      addSnackbar(
+        <text>
+          <text data-opacity="60">Color copied</text>{" "}
+          <text data-weight="700" data-text-transform="uppercase" data-font-feature="tnum">
+            {color.replace("#", "")}
+          </text>
+        </text>,
+        1500,
+        "color-mixer-hex",
+        true,
+      );
+    } catch {
+      addSnackbar("Failed to copy", 1000);
+    }
+  };
+
   const svgToPng = (
     svgString: string,
     width: number,
@@ -869,6 +890,8 @@ const ColorMixer: React.FC = () => {
     });
   };
 
+  // Unused while the native Share menu item is commented out
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleNativeShare = async () => {
     if (!("share" in navigator)) return;
 
@@ -895,16 +918,17 @@ const ColorMixer: React.FC = () => {
   };
 
   const menuItems = [
-    ...("share" in navigator
-      ? [
-          {
-            icon: <Share strokeWidth={1.5} size={20} />,
-            title: "Share",
-            description: "Send gradient via...",
-            onClick: handleNativeShare,
-          },
-        ]
-      : []),
+    // Native share is hidden for now; uncomment to bring it back
+    // ...("share" in navigator
+    //   ? [
+    //       {
+    //         icon: <Share strokeWidth={1.5} size={20} />,
+    //         title: "Share",
+    //         description: "Send gradient via...",
+    //         onClick: handleNativeShare,
+    //       },
+    //     ]
+    //   : []),
 
     {
       icon: <ArrowDown strokeWidth={1.5} size={20} />,
@@ -1248,9 +1272,23 @@ const ColorMixer: React.FC = () => {
                         //  data-react="grow-1.5"
                         //  data-duration="1.25"
                       >
-                        <Tooltip distance={-10} delay={300} content={color}>
+                        <Tooltip distance={-10} delay={500} data-space="15" data-radius="15" motion="zoom" content={<text data-text-transform="uppercase" data-font-feature="tnum">{color.replace("#", "")}</text>}>
+                          <group>
+                          <Ripple>
                           <group
                             data-interactive=""
+                            data-cursor="pointer"
+                            data-ink-color="neutral"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Copy ${color.replace("#", "").toUpperCase()}`}
+                            onClick={() => copyHex(color)}
+                            onKeyDown={(e: React.KeyboardEvent) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                copyHex(color);
+                              }
+                            }}
                             data-over-color="neutral"
                             data-contain=""
                             data-height="100"
@@ -1266,6 +1304,8 @@ const ColorMixer: React.FC = () => {
                               backgroundColor: color,
                             }}
                           />
+                          </Ripple>
+                          </group>
                         </Tooltip>
                       </group>
                     ))}

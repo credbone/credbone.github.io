@@ -24,7 +24,8 @@ openModal({
 
 `useModal()` throws if it's called outside `ModalProvider`.
 
-`updateModal(id, options)` merges new options into an open modal, e.g. from controls inside its content: `updateModal("modal-map-0", { draggable: false })`. The demo's Basic Modal (`template/Modal.tsx`, `BasicModalOptions`) uses it for its drag, dim and fullscreen toggles. Turning `fullscreenbutton` off restores a maximized panel to its initial size. Turning drag off recenters a moved panel.
+`updateModal(id, options)` merges new options into an open modal, e.g. from controls inside its content: `updateModal("modal-config", { draggable: false })`. Passing `undefined` for an option unsets it (`dimClose: undefined` goes back to the default rule). The demo's Configs modal uses it for every option (see Demo page). Turning `fullscreenbutton` off restores a maximized panel to its initial size. Turning drag off recenters a moved panel.
+
 ## `openModal` options
 
 | Option | Default | Effect |
@@ -87,6 +88,26 @@ The maximized state is local to each `Modal` and starts from `fullscreen`.
 - **Custom action buttons** (`template/dotDisplayEdit.tsx`): leave `hasToolbar` off and build the buttons inside `content`, calling `closeModal(id)` yourself.
 - **Live content** (`template/Cards.tsx`): `content` is a component that holds its own state (see known issue 2).
 - **URL-driven modal** (`template/Cards.tsx` `?item=`, `template/quickDemos.tsx` `?demo=paint`): an effect on the search params opens the modal when the param appears and calls `closeModal` when it goes, with a ref so it opens only once. Opening, Back and deep links all go through the URL. Pass `onClose` so Esc also clears the param. Quick Demos also remembers whether Launch pushed the history entry: if it did, Exit calls `navigate(-1)` so Back doesn't reopen; for a direct link it removes the param with `replace`.
+
+## Demo page
+
+`template/Modal.tsx` (page version 1.1.0).
+
+- **Hero "Open Configs" button:** opens the Configs modal (`id: "modal-config"`, `customAttributes: { "data-background": "main-background" }`, default entrance animation). Its content markup is written inline in `openConfigModal`, not built by `renderSampleContent`, so its design can be edited in place.
+- **`ConfigModalOptions`:** the live options inside the Configs modal. It holds its own state (see known issue 2) and calls `updateModal` on every change. Its initial state matches the modal's defaults, so the controls and the modal agree on open.
+
+  | Control | Component | Option it sets | Notes |
+  |---|---|---|---|
+  | Header | `ConfigToggle` | `hasHeader` | Turning it off also sends `fullscreenbutton: false` (leaving fullscreen); turning it back on restores the Fullscreen setting |
+  | Draggable | `ConfigToggle` | `draggable` | Disabled while the header is off |
+  | Fullscreen | `ConfigToggle` | `fullscreenbutton` | Disabled while the header is off |
+  | Toolbar | `ConfigToggle` | `hasToolbar` | Below a dotted separator, with the options that don't need the header |
+  | Dim | `ConfigToggle` | `dimAttributes` | Off sends `{ "data-background": "none" }` |
+  | Backdrop close | `ConfigSelect` | `dimClose` | Auto (unset) / On (`true`) / Off (`false`); each option has a hint |
+
+  With the header and toolbar both off, a yellow note appears at the bottom saying how to close the modal: "click outside … or press Esc", or "press Esc" alone when Backdrop close resolves to off. `closesOnBackdrop` mirrors the modal's backdrop rule for this.
+- **Demo list** (`modalData`, through `renderSampleContent`): "Modal with no Header" and "Info Modal", opened as `modal-map-{index}` with the `zoom-in-9` entrance animation.
+- **Customized demos:** full-screen headerless modals (`modalConfig`, `spacing: 0`), each with its own id: Customized Demo (`modal-1`), Customized Popup (`modal-2`), Appearance Settings (`modal-3`), Theme Settings (`modal-4`). Each closes through a full-size click layer behind its content or its own button.
 
 ## Known issues
 

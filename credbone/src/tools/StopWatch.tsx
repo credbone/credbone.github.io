@@ -17,8 +17,7 @@ function formatTime(ms: number): string {
 }
 
 const bottomsheetConfig = {
-  // "data-height": "400",
-  "data-scroll": "",
+
   "data-direction": "column",
   "data-wrap": "no",
   "data-space": "0",
@@ -163,11 +162,11 @@ data-weight="300"
                 // data-backdrop="20"
                 data-radius="25"
                 data-space="0"
-                data-scroll=""
-                data-scrollbar="none"
+              
                 data-length="220"
-                content={(closePopover, isBottomSheet) => (
-                  <group data-max-height={isBottomSheet ? "400" : "270"}>
+                content={(closePopover, isBottomSheet, scrollref) => (
+                  <group   data-scroll=""
+                data-scrollbar="none" data-radius="25" ref={scrollref} data-max-height={isBottomSheet ? "400" : "270"}>
                     <group
                       data-direction="column"
                       data-space={isBottomSheet ? "20" : "10"}
@@ -211,7 +210,7 @@ data-weight="300"
                     </group>
 
                     <group
-                      data-space={isBottomSheet ? "20" : "10"}
+                      data-space={isBottomSheet ? "30" : "10"}
                       data-background="context-bottom"
                       data-shrink="no"
                       data-position="sticky"
@@ -227,14 +226,14 @@ data-weight="300"
                           data-ink-color="neutral"
                           data-contain=""
                           data-space="15"
-                          data-radius="15"
+                          data-radius={isBottomSheet ? "30" : "15"}
                           data-interactive=""
                           data-align="center"
                           data-justify="center"
                           data-cursor="pointer"
                           data-backdrop="20"
                         >
-                          <text data-weight="600">Done</text>
+                          <text data-weight="600">Close</text>
                         </group>
                       </Ripple>
                       {/* 
