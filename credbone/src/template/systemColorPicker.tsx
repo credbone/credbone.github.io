@@ -85,7 +85,7 @@ const SystemColorPicker: React.FC<ColorPickerProps> = ({
       "data-space": "0",
       "data-direction": "column",
       "data-wrap": "no",
-      "data-height": "600",
+      "data-height": "viewport*3/5",
       "data-scrollbar": "none",
     }}
     // In the sheet the content scrolls in this group, not the frame, so the handle above
@@ -97,9 +97,9 @@ const SystemColorPicker: React.FC<ColorPickerProps> = ({
         data-direction="column"
         data-length={isBottomSheet ? undefined : "300"}
         data-scroll=""
-        data-overscroll-behavior="contain"
+       // data-overscroll-behavior="contain"
         data-wrap="no"
-        data-height="fit"
+      //  data-height="fit"
         data-scrollbar={isBottomSheet ? "none" : undefined}
       >
         <group

@@ -544,7 +544,10 @@ text[data-width="auto"]{width: initial;}
 [data-max-length="fit-20"]{max-width: calc(100% - 20px);}
 [data-max-height="fit-20"]{max-height: calc(100% - 20px);}
 
-
+[data-max-height="fit-25"]{max-height: calc(100% - 25px);}
+[data-max-height="fit-30"]{max-height: calc(100% - 30px);}
+[data-max-height="fit-35"]{max-height: calc(100% - 35px);}
+[data-max-height="fit-40"]{max-height: calc(100% - 40px);}
 
 @media (max-width: 600px)
 {

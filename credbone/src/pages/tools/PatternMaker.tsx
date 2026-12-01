@@ -612,7 +612,7 @@ const PatternMaker: React.FC = () => {
                 data-direction="column"
                 data-length={isBottomSheet ? undefined : "400"}
                 data-scroll=""
-                data-overscroll-behavior="contain"
+             //   data-overscroll-behavior="contain"
                 data-wrap="no"
                 data-height="fit"
                 data-scrollbar={isBottomSheet ? "none" : undefined}
@@ -918,7 +918,7 @@ const PatternMaker: React.FC = () => {
 
               <text
                 data-wrap="wrap"
-                data-line="1.5"
+                data-line="1.3"
                 data-opacity="60"
                 data-length="280"
               >

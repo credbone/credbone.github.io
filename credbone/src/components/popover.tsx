@@ -509,7 +509,7 @@ useEffect(() => {
               //= data-contain=""
 
               data-max-length={isBottomSheet ? undefined : "fit-20"}
-              data-max-height="fit-20"
+              data-max-height={isBottomSheet ? "fit-35" : "fit-20"}
               data-animation-name={isBottomSheet ? "appear-bottom" : "tooltip"}
               data-fill-mode="backwards"
               data-animation-duration="2.25"

@@ -1055,7 +1055,7 @@ export const DotToolControls: React.FC<DotToolControlsProps> = ({
             const isActive = cursorSize === size;
             return (
 
-              <Ripple>
+              <Ripple key={size}>
                               <group
                               data-contain=""
                               data-ink-color="neutral-light"

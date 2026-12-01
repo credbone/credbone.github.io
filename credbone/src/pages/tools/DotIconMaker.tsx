@@ -17,14 +17,14 @@ import Scroll from "../../components/scroll";
 import Popover from "../../components/popover";
 import { SheetCloseButton } from "./PathBuilder/Panel";
 import FloatingPip from "../../components/FloatingPip";
-import { ArrowDown, ArrowDownToLine, Copy, Ellipsis, Plus } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, Copy, Ellipsis, Plus, X } from "lucide-react";
 import {
   IconEye,
   IconEyeOff,
   IconFolder,
-  IconShapes,
+
 } from "../../components/icon/credIcons";
-import Marquee from "../../components/Marquee";
+
 
 // Convert a float-encoded Set<number> to the raw string format ("115.2, 131.2, 71, ...")
 // so the editor can decode sizes correctly via predefinedEncodedDots
@@ -650,13 +650,15 @@ function DotIconMaker() {
           >
             <group data-length="150">
               <group
-                data-direction="column"
+            //    data-direction="column"
                 data-adaptive="desktop"
                 data-gap="5"
-                data-space="15"
+           //     data-space="5"
                 data-space-bottom="0"
+                data-wrap="no"
+                data-align="center"
               >
-                <text
+                {/* <text
                   data-weight="700"
                   data-wrap="preline"
                   data-text-size="medium"
@@ -665,10 +667,42 @@ function DotIconMaker() {
                   data-line="1"
                 >
                   Preview
+                </text> */}
+
+<group data-space="10">
+                  <text data-opacity="40" data-wrap="wrap">
+                  Preview
                 </text>
-                <text data-opacity="30" data-wrap="wrap">
-                  Your edits and icons update here live.
-                </text>
+</group>
+
+<Ripple>
+                 <group
+                  data-interactive=""
+                  data-ink-color="neutral"
+                  data-shrink="no"
+                  data-contain=""
+                  data-over-color="neutral"
+                  data-space="10"
+                  data-radius="20"
+                  data-width="auto"
+                  data-cursor="pointer"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Close preview"
+                  onClick={togglePreview}
+                  onKeyDown={(e: React.KeyboardEvent) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      togglePreview();
+                    }
+                  }}
+                >
+                <group data-interact="" data-opacity="30">
+                  <X size={20} strokeWidth={1.5}/>
+                </group>
+               </group>
+</Ripple>
+
               </group>
 
               <group data-space="15">

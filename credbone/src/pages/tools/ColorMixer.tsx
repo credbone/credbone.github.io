@@ -1311,7 +1311,7 @@ const ColorMixer: React.FC = () => {
 
               <text
               data-wrap="wrap"
-              data-line="1.5"
+              data-line="1.3"
               data-opacity="60"
               data-length="300"
 

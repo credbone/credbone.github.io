@@ -315,7 +315,10 @@ export default function App() {
                       data-gap={isBottomSheet ? "25" : "15"}
                       data-space={isBottomSheet ? "5" : "15"}
                     >
-                      <group data-space={isBottomSheet ? "10" : "15"} data-gap="5">
+                      <group
+                        data-space={isBottomSheet ? "10" : "15"}
+                        data-gap="5"
+                      >
                         <group>
                           <text
                             data-weight="700"
@@ -408,7 +411,10 @@ export default function App() {
                       data-gap={isBottomSheet ? "25" : "15"}
                       data-space={isBottomSheet ? "5" : "15"}
                     >
-                      <group data-gap="5" data-space={isBottomSheet ? "10" : "15"}>
+                      <group
+                        data-gap="5"
+                        data-space={isBottomSheet ? "10" : "15"}
+                      >
                         <group>
                           <text
                             data-weight="700"
@@ -508,23 +514,31 @@ export default function App() {
                     bottomsheet
                     // Sheet only: a tall panel (Canvas Settings) scrolls inside it
                     bottomsheetProps={{
-                      "data-scroll": "",
-                      "data-scrollbar": "none",
+                      "data-space": "0",
                     }}
                     data-space="0"
                     data-radius="30"
-                    content={(close, isBottomSheet) => (
-                      <>
+                    content={(close, isBottomSheet, scrollRef) => (
+                      <group
+                        data-scroll=""
+                        data-radius="30"
+                        data-scrollbar={isBottomSheet ? "none" : undefined}
+                        ref={scrollRef}
+                      >
                         {/* Menu panel: Selected Point */}
                         {menuView === "point" && (
                           <group
                             data-direction="column"
-                            data-length={isBottomSheet ? undefined : "280"}
                             data-wrap="no"
                             data-gap={isBottomSheet ? "25" : "15"}
-                            data-space={isBottomSheet ? "5" : "15"}
+                            data-space={isBottomSheet ? "25" : "15"}
+                                                             
+        data-length={isBottomSheet ? undefined : "280"}
                           >
-                            <group data-gap="5" data-space={isBottomSheet ? "10" : "15"}>
+                            <group
+                              data-gap="5"
+                              data-space={isBottomSheet ? "10" : "15"}
+                            >
                               <group>
                                 <text
                                   data-weight="700"
@@ -541,15 +555,14 @@ export default function App() {
                                 {pointItem.summary}
                               </text>
                             </group>
-                            <group data-direction="column">
-                              {pointPanel}
-                            </group>
+                            <group data-direction="column">{pointPanel}</group>
                             {isBottomSheet && (
                               <>
                                 <separator
                                   data-horizontal=""
                                   data-opacity="5"
                                 ></separator>
+
                                 <SheetCloseButton
                                   onClose={close}
                                   label="Done"
@@ -564,44 +577,58 @@ export default function App() {
                           <group
                             data-direction="column"
                             data-length={isBottomSheet ? undefined : "280"}
-                            data-wrap="no"
-                            data-gap={isBottomSheet ? "25" : "15"}
-                            data-space={isBottomSheet ? "5" : "15"}
                           >
-                            <group data-gap="5" data-space={isBottomSheet ? "10" : "15"}>
-                              <group>
-                                <text
-                                  data-weight="700"
-                                  data-wrap="preline"
-                                  data-text-size="medium"
-                                  data-ellipsis=""
-                                  data-font-type="hero"
-                                  data-line="1"
-                                >
-                                  {settingsItem.title}
-                                </text>
-                              </group>
-                              <text data-wrap="wrap" data-opacity="40">
-                                {settingsItem.summary}
-                              </text>
-                            </group>
                             <group
                               data-direction="column"
+                              data-wrap="no"
                               data-gap={isBottomSheet ? "25" : "15"}
+                              data-space={isBottomSheet ? "25" : "15"}
                             >
-                              {canvasPanel}
-                              <separator
-                                data-horizontal=""
-                                data-opacity="5"
-                              ></separator>
+                              <group
+                                data-gap="5"
+                                data-space={isBottomSheet ? "10" : "15"}
+                              >
+                                <group>
+                                  <text
+                                    data-weight="700"
+                                    data-wrap="preline"
+                                    data-text-size="medium"
+                                    data-ellipsis=""
+                                    data-font-type="hero"
+                                    data-line="1"
+                                  >
+                                    {settingsItem.title}
+                                  </text>
+                                </group>
+                                <text data-wrap="wrap" data-opacity="40">
+                                  {settingsItem.summary}
+                                </text>
+                              </group>
+
+                              <group
+                                data-direction="column"
+                                data-gap={isBottomSheet ? "30" : "15"}
+                              >
+                                {canvasPanel}
+                              </group>
+                            </group>
+                            <separator
+                              data-horizontal=""
+                              data-opacity="5"
+                            ></separator>
+                            <group
+                              data-space={isBottomSheet ? "25" : "15"}
+                              data-background="main-background-bottom"
+                              data-shrink="no"
+                              data-position="sticky"
+                              data-bottom="0"
+                              data-index="3"
+                            >
                               <ResetButton
                                 onReset={resetCanvas}
                                 isBottomSheet={isBottomSheet}
                               />
                             </group>
-                            {/* {isBottomSheet && (
-                              <SheetCloseButton onClose={close} label="Done" />
-                            )} */}
                           </group>
                         )}
 
@@ -609,12 +636,16 @@ export default function App() {
                         {menuView === "info" && (
                           <group
                             data-direction="column"
-                            data-length={isBottomSheet ? undefined : "280"}
                             data-wrap="no"
                             data-gap={isBottomSheet ? "25" : "15"}
-                            data-space={isBottomSheet ? "5" : "15"}
+                            data-space={isBottomSheet ? "25" : "15"}
+                                                             
+        data-length={isBottomSheet ? undefined : "280"}
                           >
-                            <group data-gap="5" data-space={isBottomSheet ? "10" : "15"}>
+                            <group
+                              data-gap="5"
+                              data-space={isBottomSheet ? "10" : "15"}
+                            >
                               <group>
                                 <text
                                   data-weight="700"
@@ -654,7 +685,7 @@ export default function App() {
                             )}
                           </group>
                         )}
-                      </>
+                      </group>
                     )}
                   >
                     <group data-width="auto" data-shrink="no">
@@ -772,11 +803,11 @@ export default function App() {
           data-animation-name="appear-right"
           data-animation-duration="2.25"
         >
-          <group data-space-vertical="30" data-width="auto">
+          <group data-space-vertical="30" data-width="auto" data-index="3">
             <separator data-vertical="" data-height="fit"></separator>
           </group>
 
-{/* <group  data-height="fit" data-width="auto"  data-space-vertical="30">
+          {/* <group  data-height="fit" data-width="auto"  data-space-vertical="30">
 
 
 <group data-space="10" >
@@ -797,55 +828,73 @@ export default function App() {
             data-height="fit"
             data-scroll=""
             data-wrap="no"
-            data-space-horizontal="30"
-            data-space-vertical="60"
-            data-gap="30"
+            data-space-vertical="30"
+            //   data-gap="30"
           >
-            <group data-gap="5">
-              <group>
-                <text
-                  data-weight="700"
-                  data-wrap="preline"
-                  data-text-size="medium"
-                  data-ellipsis=""
-                  data-font-type="hero"
-                  data-line="1"
-                >
-                  {pointItem.title}
+            <group data-direction="column" data-space="30" data-gap="30">
+              <group data-gap="5">
+                <group>
+                  <text
+                    data-weight="700"
+                    data-wrap="preline"
+                    data-text-size="medium"
+                    data-ellipsis=""
+                    data-font-type="hero"
+                    data-line="1"
+                  >
+                    {pointItem.title}
+                  </text>
+                </group>
+                <text data-wrap="wrap" data-opacity="40">
+                  {pointItem.summary}
                 </text>
               </group>
-              <text data-wrap="wrap" data-opacity="40">
-                {pointItem.summary}
-              </text>
-            </group>
 
-            {pointPanel}
+              {pointPanel}
 
-            <separator data-horizontal=""></separator>
+              <separator data-horizontal=""></separator>
 
-            <group data-gap="5">
-              <group>
-                <text
-                  data-weight="700"
-                  data-wrap="preline"
-                  data-text-size="medium"
-                  data-ellipsis=""
-                  data-font-type="hero"
-                  data-line="1"
-                >
-                  {settingsItem.title}
+              <group data-gap="5">
+                <group>
+                  <text
+                    data-weight="700"
+                    data-wrap="preline"
+                    data-text-size="medium"
+                    data-ellipsis=""
+                    data-font-type="hero"
+                    data-line="1"
+                  >
+                    {settingsItem.title}
+                  </text>
+                </group>
+                <text data-wrap="wrap" data-opacity="40">
+                  {settingsItem.summary}
                 </text>
               </group>
-              <text data-wrap="wrap" data-opacity="40">
-                {settingsItem.summary}
-              </text>
+
+              {canvasPanel}
             </group>
 
-            {canvasPanel}
-            <separator data-horizontal=""></separator>
-<group data-position="sticky" data-bottom="-30" data-index="2">
+            <group data-space-horizontal="30">
+              <separator data-horizontal=""></separator>
+            </group>
+            <group
+              data-position="sticky"
+              data-space="30"
+              data-bottom="-30"
+              data-index="3"
+            >
+              <group
+                data-position="absolute"
+                data-bottom="0"
+                data-left="0"
+                data-background="main-background-bottom"
+                data-pointer-event="none"
+                data-height="200"
+              ></group>
+
               <ResetButton onReset={resetCanvas} />
-</group>
+            </group>
           </group>
         </group>
       </group>

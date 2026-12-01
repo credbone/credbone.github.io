@@ -409,7 +409,7 @@ export const SegmentTypeButton: React.FC<SegmentTypePickerProps> = ({
           {/* Picking a type closes the list, so this only keeps the current one */}
           {isBottomSheet && 
 
-<group>
+<group data-space="5">
             <group data-height="20"></group>
           <SheetCloseButton onClose={close} label="Cancel" />
 </group>
@@ -729,7 +729,7 @@ const HINTS: [string, string][] = isTouchFirst
     ];
 
 export const HintsPanel: React.FC = () => (
-  <group data-gap="10">
+  <group data-gap="10" data-contain="">
     {HINTS.map(([key, desc], index) => (
       <group
         data-gap="10"
@@ -738,7 +738,7 @@ export const HintsPanel: React.FC = () => (
         key={key}
         data-animation-name="appear-bottom"
         data-fill-mode="backwards"
-        data-animation-duration={2 + index * 0.5}
+        data-animation-duration={4 - index * 0.5}
       >
         <group
           data-space="10"
