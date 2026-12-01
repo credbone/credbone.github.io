@@ -311,7 +311,7 @@ export const SheetCloseButton: React.FC<{
   onClose: () => void;
   label?: string;
 }> = ({ onClose, label = "Close" }) => (
-  <group data-direction="column" data-shrink="no">
+  <group data-direction="column" >
     {/* <group data-height="20"></group> */}
     <group data-wrap="no" data-align="center" data-gap="10">
       <group
@@ -381,7 +381,7 @@ export const SegmentTypeButton: React.FC<SegmentTypePickerProps> = ({
                   data-selected={selectedType === t ? "true" : undefined}
                   data-animation-name="appear-bottom"
                   data-fill-mode="backwards"
-                  data-animation-duration={2 + index * 0.5}
+                  data-animation-duration={3 - index * 0.5}
                 >
                   <separator
                     data-horizontal=""

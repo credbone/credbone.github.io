@@ -722,7 +722,7 @@ export default function App() {
                                 data-name="autoseparation"
                                 data-animation-name="appear-bottom"
                                 data-fill-mode="backwards"
-                                data-animation-duration={2 + index * 0.5}
+                                data-animation-duration={3 - index * 0.5}
                               >
                                 <separator
                                   data-horizontal=""
@@ -745,14 +745,14 @@ export default function App() {
                               </group>
                             ))}
                             {isBottomSheet && (
-                              <>
+                              <group data-space="5">
                                 <group data-height="20"></group>
 
                                 <SheetCloseButton
                                   onClose={close}
                                   label="Close"
                                 />
-                              </>
+                              </group>
                             )}
                           </group>
                         )}

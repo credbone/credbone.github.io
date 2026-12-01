@@ -744,7 +744,7 @@ export const DotEditorMenu: React.FC<DotEditorMenuProps> = ({
     <group
       data-animation-name="appear-bottom"
       data-fill-mode="backwards"
-      data-animation-duration="2.25"
+      data-animation-duration="3"
       data-wrap="no"
       data-contain=""
       data-space={isBottomSheet ? "20" : "15"}
@@ -805,7 +805,7 @@ export const DotEditorMenu: React.FC<DotEditorMenuProps> = ({
     <group
       data-animation-name="appear-bottom"
       data-fill-mode="backwards"
-      data-animation-duration="2.5"
+      data-animation-duration="2.75"
       data-wrap="no"
       data-contain=""
       data-space={isBottomSheet ? "20" : "15"}
@@ -865,7 +865,7 @@ export const DotEditorMenu: React.FC<DotEditorMenuProps> = ({
     <group
       data-animation-name="appear-bottom"
       data-fill-mode="backwards"
-      data-animation-duration="2.75"
+      data-animation-duration="2.5"
       data-wrap="no"
       data-contain=""
       data-space={isBottomSheet ? "20" : "15"}
@@ -927,7 +927,7 @@ export const DotEditorMenu: React.FC<DotEditorMenuProps> = ({
     <group
       data-animation-name="appear-bottom"
       data-fill-mode="backwards"
-      data-animation-duration="3"
+      data-animation-duration="2.25"
       data-direction="column"
       data-contain=""
       data-radius="15"
@@ -1066,7 +1066,6 @@ export const DotToolControls: React.FC<DotToolControlsProps> = ({
                 data-space="10"
                 data-align="center"
                 data-justify="center"
-                data-gap="6"
                 data-border={isActive ? "" : "none"}
                 data-duration=".225"
                 data-transition-prop="padding"

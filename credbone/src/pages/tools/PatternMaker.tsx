@@ -440,7 +440,9 @@ const PatternMaker: React.FC = () => {
   const hasTiles = selectedTiles.size > 0;
   const renderPickerFooter = (close?: () => void) =>
     hasTiles || close ? (
-      <group data-direction="column" data-gap="15">
+      <group data-wrap="no" data-gap="15" data-contain="" data-shrink="no">
+        {close && <SheetCloseButton onClose={close} label="Done" />}
+
         {hasTiles && (
           <group data-width="auto">
             <Ripple>
@@ -448,21 +450,30 @@ const PatternMaker: React.FC = () => {
                 data-contain=""
                 data-cursor="pointer"
                 data-interactive=""
-                data-space-vertical="15"
-                data-radius="15"
+                data-height="45"
+                data-gap="15"
+                data-align="center"
+                data-radius="30"
                 data-space-horizontal="20"
+
                 data-background="adaptive-gray"
                 onClick={clearTiles}
                 data-width="auto"
                 data-backdrop="20"
                 data-pointer-event="initial"
+                data-wrap="no"
               >
-                <text>Clear all</text>
+                <text>Clear</text>
+
+<separator data-vertical="" data-height="15"></separator>
+
+<group data-length="15" data-justify="center">
+  <text data-weight="700">{selectedTiles.size}</text>
+</group>
               </group>
             </Ripple>
           </group>
         )}
-        {close && <SheetCloseButton onClose={close} label="Done" />}
       </group>
     ) : null;
 

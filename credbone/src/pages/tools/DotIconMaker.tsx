@@ -443,7 +443,7 @@ function DotIconMaker() {
                     data-name="autoseparation"
                     data-animation-name="appear-bottom"
                     data-fill-mode="backwards"
-                    data-animation-duration={2 + index * 0.5}
+                    data-animation-duration={3 - index * 0.5}
                   >
                     <separator
                       data-horizontal=""
@@ -651,7 +651,7 @@ function DotIconMaker() {
             <group data-length="150">
               <group
             //    data-direction="column"
-                data-adaptive="desktop"
+             //   data-adaptive="desktop"
                 data-gap="5"
            //     data-space="5"
                 data-space-bottom="0"
@@ -669,7 +669,7 @@ function DotIconMaker() {
                   Preview
                 </text> */}
 
-<group data-space="10">
+<group data-space-horizontal="15">
                   <text data-opacity="40" data-wrap="wrap">
                   Preview
                 </text>
