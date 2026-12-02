@@ -103,7 +103,7 @@ function Settings() {
           data-fill-mode="backwards"
           data-animation-duration="2"
         >
-          <group data-space="5" data-radius="15" data-border="">
+          <group data-space="5" data-radius="20" data-option-radius="15" data-border="">
             <ThemeToggle />
           </group>
         </group>

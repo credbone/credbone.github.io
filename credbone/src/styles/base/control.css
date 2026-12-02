@@ -273,6 +273,7 @@ text[data-width="auto"]{width: initial;}
 [data-left="40"] { left: 40px; }
 
 [data-left="50"] { left: 50px; }
+[data-left="100%"] { left: 100%; }
 [data-left="60"] { left: 60px; }
 [data-left="full"] { left: 100%; }
 
@@ -843,7 +844,8 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
 
 
 [data-height="60"] { height:60px; }
-[data-height="70"] { height:70px; }
+[data-height="70"] { height:75px; }
+[data-height="75"] { height:70px; }
 [data-height="80"] { height:80px; }
 [data-height="90"] { height:90px; }
 [data-height="95"] { height:95px; }
@@ -1233,6 +1235,7 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
 
 {
   [data-radius="15-desktop"]{border-radius: 15px;}
+    [data-radius="20-desktop"]{border-radius: 20px;}
     [data-radius="25-desktop"]{border-radius: 25px;}
 }
 

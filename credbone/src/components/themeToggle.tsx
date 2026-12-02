@@ -42,7 +42,7 @@ const ThemeToggle: React.FC = () => {
 
 
   return (
-    <group data-height="50" data-name="option-group"  >
+    <group data-height="50" data-name="option-group">
 
     
       {radioOptions.map((option, index) => (

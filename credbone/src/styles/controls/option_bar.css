@@ -14,7 +14,11 @@
 
 /**/
 
+
 [data-name="option-group"]{ --radius:10px; flex-wrap: nowrap;overflow: hidden;}
+
+[data-option-radius="15"] [data-name="option-group"]{--radius:15px;}
+
 [data-name="option-group"] label {display: flex; cursor: pointer; align-items: center;position: relative; }
 [data-name="option-group"] label wrap {display: flex; border-radius: var(--radius); align-items: center;padding: 5px 10px;min-height: 100%; overflow: hidden;width: 100%; justify-content: center;}
 [data-name="option-group"] label wrap:hover { background-image: var(--over-color); }

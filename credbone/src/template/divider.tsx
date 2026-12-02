@@ -1,5 +1,7 @@
-import React, { useState } from "react";
-import CustomSlider from "../components/inputs/slider";
+import React, { useState, useEffect } from "react";
+import { useTheme } from "../components/ThemeProvider";
+import ConfigSlider from "../components/inputs/ConfigSlider";
+import ConfigSwap from "../components/inputs/ConfigSwap";
 
 import sectionImage from "../styles/images/samples/wide_res_72.webp";
 import { ArrowRight } from "lucide-react";
@@ -17,6 +19,22 @@ const Divider: React.FC = () => {
   const toggleInvert = () => {
     setIsInverted((prev) => !prev);
   };
+
+  // The page's resolved theme ("auto" follows the system), so the toggle can name the
+  // preview's actual look: inverting a light page gives a dark preview and vice versa
+  const { themeMode } = useTheme();
+  const [prefersDark, setPrefersDark] = useState(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = (event: MediaQueryListEvent) => setPrefersDark(event.matches);
+    mediaQuery.addEventListener("change", onChange);
+    return () => mediaQuery.removeEventListener("change", onChange);
+  }, []);
+  const isPageDark =
+    themeMode === "dark" || (themeMode === "auto" && prefersDark);
+  const previewLook = isPageDark !== isInverted ? "dark" : "light";
 
   const typeOptions = [
     { value: "", name: "Solid" },
@@ -143,7 +161,7 @@ const Divider: React.FC = () => {
         {/* <separator data-vertical="" data-height=""></separator> */}
 
         <group data-direction="column" data-width="auto" data-gap="5">
-          <text data-weight="700">Divider</text>
+          <text data-weight="700" data-font-type="hero" data-text-size="medium">Divider</text>
           <text
             data-wrap="wrap"
             data-length="200"
@@ -157,172 +175,44 @@ const Divider: React.FC = () => {
 
       {/* <separator data-horizontal=""></separator> */}
 
-      <group data-gap="15" data-type="grid" data-grid-template="300" data-index="1">
-        <group data-elevation="2" data-background="context" data-radius="20" data-index="2">
-          <group data-align="center" data-gap="15" data-space="20">
-            <group
-              data-width="auto"
-              //data-min-length="80"
-            >
-              <group
-                data-space-horizontal="15"
-                data-space-vertical="10"
-                data-background="text"
-                data-width="auto"
-                data-color="main-background"
-                data-radius="30"
-              >
-                <text>Space</text>
-              </group>
-            </group>
-
-            <separator data-vertical=""></separator>
-
-            <group data-fit="1">
-              <CustomSlider
-                handlerWidth={50}
-                step={5}
-                start={0}
-                end={50}
-                value={selectedDimension}
-                onValueChange={(value) => setselectedDimension(value)}
-                handlerProps={{
-                  "data-background": "none",
-                  "data-color": "text",
-                  "data-border": "inset",
-                  "data-radius": "10",
-                  "data-height": "initial",
-                  "data-space-vertical": "10",
-                }}
-                trackLeftProps={{ "data-margin-right": "0", "data-height": "1" }}
-                trackRightProps={{ "data-opacity": "10", "data-height": "1" }}
-              />
-            </group>
-          </group>
-        </group>
-
-        <group data-elevation="2" data-background="context" data-radius="20" data-index="1">
-          <group data-align="center" data-gap="15" data-space="20">
-            <group
-              data-width="auto"
-              //data-min-length="80"
-            >
-              <group
-                data-space-horizontal="15"
-                data-space-vertical="10"
-                data-background="text"
-                data-width="auto"
-                data-color="main-background"
-                data-radius="30"
-              >
-                <text>Opacity</text>
-              </group>
-            </group>
-
-            <separator data-vertical=""></separator>
-
-            <group data-fit="1">
-              <CustomSlider
-                handlerWidth={50}
-                step={10}
-                start={0}
-                end={100}
-                value={selectedOpacity}
-                onValueChange={(value) => setselectedOpacity(value)}
-                handlerProps={{
-                  "data-background": "none",
-                  "data-color": "text",
-                  "data-border": "inset",
-                  "data-radius": "10",
-                  "data-height": "initial",
-                  "data-space-vertical": "10",
-                }}
-                trackLeftProps={{ "data-margin-right": "0", "data-height": "1" }}
-                trackRightProps={{ "data-opacity": "10", "data-height": "1" }}
-              />
-            </group>
-          </group>
-        </group>
-
-        <group data-elevation="2" data-background="context" data-radius="20">
-          <group data-align="center" data-gap="15" data-space="20">
-            <group
-              data-width="auto"
-              //data-min-length="80"
-            >
-              <group
-                data-space-horizontal="15"
-                data-space-vertical="10"
-                data-background="text"
-                data-width="auto"
-                data-color="main-background"
-                data-radius="30"
-              >
-                <text>Type</text>
-              </group>
-            </group>
-
-            <separator data-vertical=""></separator>
-
-            <group data-gap="5" data-width="auto" data-wrap="no">
-              {typeOptions.map(({ value, name }) => (
-                <group
-                  key={value}
-                  onClick={() => handleTypeSelect(value)}
-                  data-align="center"
-                  data-justify="center"
-                  data-background={selectedType === value ? "highlight" : ""}
-                  data-border={selectedType === value ? "none" : "outline"}
-                  data-width="auto"
-                  data-interactive=""
-                  data-over-color="neutral"
-                  data-radius="10"
-                  data-cursor="pointer"
-                  data-space-vertical="10"
-                  data-space-horizontal="15"
-                >
-                  <text>{name}</text>
-                </group>
-              ))}
-            </group>
-          </group>
-        </group>
-      </group>
-
       <group
-        data-background={isInverted ? "text" : "highlight"}
+        data-background={isInverted ? "text" : "adaptive-gray"}
         data-color={isInverted ? "main-background" : ""}
-        data-radius="40"
-        data-space="50"
+        data-radius="50"
+        data-space="30"
         data-align="start"
         data-direction="column"
         data-gap="30"
       >
-        <group data-align="center" data-direction="column">
+
+<group data-space="adaptive-30-50"  data-gap="30">
+
+<group data-height="40"></group>
+          <group data-align="center" data-direction="column">
           <group
             data-width="auto"
             data-align="center"
             data-direction="column"
+            data-position="absolute"
+            data-bottom="0"
             data-opacity={selectedOpacity === 0 ? "100" : "0"}
           >
             <Tooltip
               data-space="20"
-              data-radius="15"
+              data-radius="20"
+              disabled={selectedOpacity !== 0}
               content={
-                selectedOpacity === 0 ? (
-                  <text data-wrap="wrap" data-line="1.5" data-length="300">
-                    The divider is now completely transparent, yet it still
-                    functions as a separator and responds to the parent's gap.
-                  </text>
-                ) : (
-                  ""
-                )
+                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                  The divider is now completely transparent, yet it still
+                  functions as a separator and responds to the parent's gap.
+                </text>
               }
             >
               <group
                 data-space-vertical="15"
                 data-space-horizontal="20"
-                data-background={isInverted ? "main-background" : "text"}
+            //    data-backdrop={isInverted ? "20-context" : "20-text"}
+                data-background={isInverted ? "context" : "text"}
                 data-color={isInverted ? "text" : "main-background"}
                 data-radius="15"
               >
@@ -334,8 +224,9 @@ const Divider: React.FC = () => {
             <separator
               data-vertical=""
               data-height="40"
-              data-opacity="60"
+             
             ></separator>
+            <group data-border="2" data-index="2" data-height="5" data-length="5" data-radius="5"></group>
           </group>
 
           <group data-space-horizontal={selectedDimension}>
@@ -347,9 +238,10 @@ const Divider: React.FC = () => {
         </group>
 
         <group
+        data-font-feature="tnum"
           data-align="center"
           data-justify="center"
-          data-color={isInverted ? "main-background" : "deep-orange-light"}
+        //  data-color={isInverted ? "main-background" : "ember-light"}
           data-gap="10"
         >
           <group data-wrap="no" data-align="center">
@@ -402,7 +294,7 @@ const Divider: React.FC = () => {
               data-direction="column"
               data-align="center"
             >
-              <text>100%</text>
+              <text>Auto</text>
             </group>
             <group
               data-align="center"
@@ -414,41 +306,102 @@ const Divider: React.FC = () => {
           </group>
         </group>
 
-        <group data-direction="column">
-          <text
-            data-wrap="wrap"
-            data-max-length="500"
-            data-opacity="60"
-            data-line="1.5"
-          >
-            Horizontal dividers allow customization of spacing, opacity, and
-            color. Spacing adapts to the container by default, opacity ranges
-            from 0 to 1, and color defaults to the container's text color.
+</group>
+
+      </group>
+
+      <group
+        data-type="grid"
+        data-grid-template="300"
+        data-gap="30"
+        data-row-gap="15"
+        data-align="start"
+      >
+        <group data-direction="column" data-gap="30" data-align="start">
+          <ConfigSwap
+            label="Type"
+            options={typeOptions}
+            value={selectedType}
+            onSelect={handleTypeSelect}
+          />
+
+          <text data-wrap="wrap" data-line="1.5" data-opacity="60">
+            Set the divider's spacing, opacity and style. By default it spans
+            its container and takes the surrounding text color.
           </text>
+
+          <group data-width="auto" data-gap="30">
+            <separator data-horizontal="dotted" data-opacity="20"></separator>
+
+            <Ripple>
+              <group
+                data-contain=""
+                data-cursor="pointer"
+                data-interactive=""
+                data-space-vertical="15"
+                data-radius="15"
+                data-space-horizontal="20"
+                data-background={isInverted ? "text" : "adaptive-gray"}
+                data-color={isInverted ? "main-background" : undefined}
+                data-width="auto"
+                data-align="center"
+                data-wrap="no"
+                data-gap="15"
+                role="button"
+                tabIndex={0}
+                aria-pressed={isInverted}
+                onClick={toggleInvert}
+                onKeyDown={(event: React.KeyboardEvent) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggleInvert();
+                  }
+                }}
+              >
+                <text>Preview</text>
+                <separator data-vertical="" data-height="15"></separator>
+                <group
+                  data-align="center"
+                  data-justify="center"
+                  data-width="auto"
+                  data-wrap="no"
+                >
+                  {["light", "dark"].map((look) => (
+                    <text
+                      key={look}
+                      data-ellipsis=""
+                      data-transition-prop="font-size"
+                      data-duration="2"
+                      data-text-size={previewLook === look ? "" : "0"}
+                      aria-hidden={previewLook !== look}
+                    >
+                      {look === "light" ? "Light" : "Dark"}
+                    </text>
+                  ))}
+                </group>
+              </group>
+            </Ripple>
+          </group>
         </group>
 
-        <group data-width="auto" data-gap="30">
-          <separator data-horizontal=""></separator>
-<Ripple>
-            <group
-            data-ink-color="neutral"
-            data-contain=""
-           data-space-vertical="15"
-            data-space-horizontal="20"
-            data-align="center"
-            data-justify="center"
-            data-background="adaptive-gray"
-            // data-border="outline"
-            data-width="auto"
-            data-interactive=""
-            data-over-color="neutral"
-            data-radius="15"
-            data-cursor="pointer"
-            onClick={toggleInvert}
-          >
-            <text>Invert</text>
-          </group>
-</Ripple>
+        <group data-direction="column" data-gap="15">
+          <ConfigSlider
+            label="Space"
+            step={5}
+            start={0}
+            end={50}
+            value={selectedDimension}
+            onValueChange={setselectedDimension}
+          />
+          <ConfigSlider
+            label="Opacity"
+            step={10}
+            start={0}
+            end={100}
+            value={selectedOpacity}
+            onValueChange={setselectedOpacity}
+            format={(value) => `${value}%`}
+          />
         </group>
       </group>
 
@@ -639,7 +592,7 @@ const Divider: React.FC = () => {
         {/* <separator data-vertical="" data-height=""></separator> */}
 
         <group data-direction="column" data-width="auto" data-gap="5">
-          <text data-weight="700">Vertical Divider</text>
+          <text data-weight="700" data-font-type="hero" data-text-size="medium">Vertical Divider</text>
           <text
             data-wrap="wrap"
             data-length="200"

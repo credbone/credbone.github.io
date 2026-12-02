@@ -232,7 +232,7 @@ return () => {
         data-placement="left"
         data-shrink="no"
         data-name="side_nav"
-        data-radius={isNavOpen ? "25-desktop" : "15-desktop"}
+        data-radius={isNavOpen ? "25-desktop" : "20-desktop"}
         data-float="30-desktop"
         data-margin-right="0"
         data-background="main-background"
@@ -333,8 +333,8 @@ return () => {
             
               data-width="auto"
               data-space="5"
-              data-radius="15"
-              content={isSubNavOpen && isNavOpen ? <group ref={toggleRef}> <ThemeToggle /></group> : ""}
+              data-radius="20"
+              content={isSubNavOpen && isNavOpen ? <group ref={toggleRef} data-option-radius="15"> <ThemeToggle /></group> : ""}
             >
 
 <group            data-position="bottom"       data-adaptive="mobile">
@@ -368,9 +368,10 @@ return () => {
 
 
             <Popover
-            data-radius="15"
+            data-radius="20"
               data-width="auto"
               data-space="5"
+              data-option-radius="15"
               content={isNavOpen ? "" : <ThemeToggle />}
             >
               <group
