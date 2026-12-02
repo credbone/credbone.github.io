@@ -461,7 +461,7 @@ const DotDisplayEdit = forwardRef<DotDisplayEditHandle, DotDisplayEditProps>(({
             data-top="-100%"
             data-height="fit"
           ></group>
-          <group data-space="10" data-gap="5" data-background="context">
+          <group data-space="15" data-gap="10" data-wrap="no" data-background="context">
             <Ripple>
               <group
                 data-ink-color="neutral"
@@ -470,9 +470,10 @@ const DotDisplayEdit = forwardRef<DotDisplayEditHandle, DotDisplayEditProps>(({
                 data-justify="center"
                 data-interactive=""
                 data-space="15"
-                data-radius="15"
+                data-radius="30"
                 data-cursor="pointer"
                 data-over-color="neutral"
+                data-background="adaptive-gray"
                 data-animation-name="appear-bottom"
                 data-fill-mode="backwards"
                 data-animation-duration="2.25"
@@ -491,9 +492,10 @@ const DotDisplayEdit = forwardRef<DotDisplayEditHandle, DotDisplayEditProps>(({
                 data-justify="center"
                 data-interactive=""
                 data-space="15"
-                data-radius="15"
+                data-radius="30"
                 data-cursor="pointer"
-                data-background="adaptive-gray"
+                data-background="text"
+                data-color="main-background"
                 data-animation-name="appear-bottom"
                 data-fill-mode="backwards"
                 data-animation-duration="2.75"
@@ -520,7 +522,7 @@ const DotDisplayEdit = forwardRef<DotDisplayEditHandle, DotDisplayEditProps>(({
       hasToolbar: false,
 
       customAttributes: {
-        "data-radius": "25",
+      //  "data-radius": "25",
         "data-animation-name": "appear-bottom",
         "data-animation-duration": "1.75",
         "data-fill-mode": "backwards",

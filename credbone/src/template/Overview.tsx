@@ -77,8 +77,9 @@ const Overview: React.FC = () => {
 
                 <group
                   data-space="40"
-                  data-width="auto"
+              //    data-width="auto"
                   data-radius="35"
+                  data-length="autofit-600"
                  // data-background="context"
                   data-backdrop="20-adaptive"
                   data-gap="15"
