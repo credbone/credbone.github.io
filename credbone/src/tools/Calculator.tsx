@@ -69,40 +69,46 @@ const Calculator: React.FC = () => {
   ];
 
   return (
-    
-    <group data-direction="column"   
-        data-space="10"
->
-      <group data-direction="column" data-space-horizontal="15"  data-height="120" data-text-align="right"  data-justify="center">
+    <group data-direction="column" data-space="10">
+      <group
+        data-direction="column"
+        data-space-horizontal="15"
+        data-height="120"
+        data-text-align="right"
+        data-justify="center"
+      >
         <input
-        name="calc-input"
+          name="calc-input"
           type="text"
           data-length="fit"
           value={input}
           readOnly
           data-text-align="right"
-        //  placeholder="0"
+          //  placeholder="0"
           data-name="input-reset"
           data-text-size={result !== null ? "large" : "xxx-large"}
           data-opacity={result !== null ? "50" : ""}
-         data-weight="300"
+          data-weight="300"
           data-duration=".225"
         />
-<text data-ellipsis="" data-weight="300" data-duration=".225" data-text-size={result !== null ? "xxx-large" : "0"}>
-{typeof result === 'number' ? result.toLocaleString() : '0'}
-</text>
+        <text
+          data-ellipsis=""
+          data-weight="300"
+          data-duration=".225"
+          data-text-size={result !== null ? "xxx-large" : "0"}
+        >
+          {typeof result === "number" ? result.toLocaleString() : "0"}
+        </text>
       </group>
+      <group data-height="10"></group>
+      <separator data-horizontal="dotted" data-opacity="20" />
+      <group data-height="10"></group>
 
-        <separator data-horizontal="dotted" data-opacity="20" />
-<group data-height="10"></group>
-     
       <group
         data-type="grid"
-       // data-gap="2"
+        // data-gap="2"
         data-grid-template-columns="4"
-
-data-contain=""
-
+        data-contain=""
       >
         {buttons.map((button) => (
           <group
@@ -111,32 +117,25 @@ data-contain=""
             data-ratio={button.type ? "" : "1:1"}
             data-row-end={button.type === "tall" ? "2" : ""}
             data-column-end={button.type === "wide" ? "2" : ""}
-            data-background={button.background ? button.background :""}
+            data-background={button.background ? button.background : ""}
             data-color={button.color}
-
-
-            
-
-data-radius="15"
-data-contain=""
-
+            data-radius="15"
+            data-contain=""
           >
             <Ripple>
               <group
-               
                 data-direction="column"
-               // data-weight="600"
-
-             
+                // data-weight="600"
 
                 data-justify="center"
                 data-text-size="large"
                 data-align="center"
                 data-interactive=""
                 data-cursor="pointer"
-
               >
-{button.icon ?? <text data-position="center">{button.label}</text>}
+                {button.icon ?? (
+                  <text data-position="center">{button.label}</text>
+                )}
               </group>
             </Ripple>
           </group>

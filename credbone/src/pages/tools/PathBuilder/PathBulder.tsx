@@ -281,7 +281,7 @@ export default function App() {
               <group
                 data-adaptive="desktop-600"
                 data-width="auto"
-                data-shrink="no"
+                data-contain=""
               >
                 <SegmentTypePicker {...segmentProps} />
               </group>
