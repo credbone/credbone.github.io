@@ -1,7 +1,6 @@
 import React from "react";
 
 import Input, { Password } from "../components/inputs/input";
-import Button from "../components/button";
 import { IconHome, IconMore, IconSearch } from "../components/icon/credIcons";
 import Ripple from "../components/Ripple";
 import Tooltip from "../components/tooltip";
@@ -20,10 +19,6 @@ const InputsAndForms: React.FC = () => {
         descriptionProps={{ "data-length": "500" }}
       />
 
-
-
-      
-
       <group data-gap="30">
         <group
           data-space="adaptive-30-50"
@@ -36,12 +31,7 @@ const InputsAndForms: React.FC = () => {
           data-wrap="no"
           data-direction="column"
         >
-          <text
-            data-wrap="wrap"
-            data-max-length="300"
-            data-weight="600"
-            data-line="1.5"
-          >
+          <text data-wrap="wrap" data-max-length="300" data-line="1.5">
             The demo is configured to display a label with a prefix icon, a
             sample action, and supportive text.
           </text>
@@ -78,9 +68,7 @@ const InputsAndForms: React.FC = () => {
                         data-cursor="pointer"
                         data-interactive=""
                       >
-                        <text data-weight="600" data-line="1">
-                          Action
-                        </text>
+                        <text data-line="1">Action</text>
                       </group>
                     </Ripple>
                   </group>
@@ -161,130 +149,169 @@ const InputsAndForms: React.FC = () => {
         </group>
       </group>
 
-      <group data-column-gap="15" data-type="column" data-align="start">
-        <group>
+      <separator data-horizontal="dotted" data-opacity="20"></separator>
+
+      <group data-direction="column" data-gap="10" data-space="30">
+        <text data-font-type="hero" data-text-size="large" data-ellipsis="">
+          Demo Forms
+        </text>
+        <text
+          data-wrap="wrap"
+          data-line="1.3"
+          data-opacity="60"
+          data-max-length="300"
+        >
+          Two everyday forms built from the same inputs, labels and buttons.
+        </text>
+      </group>
+
+      <group data-column-gap="15" data-type="grid" data-grid-template="300" data-gap="30" data-align="start">
+        <group
+          data-radius="40"
+          data-contain=""
+          data-background="context"
+          data-elevation="2"
+          data-shrink="no"
+          data-border=""
+          data-index="2"
+        >
           <group
-            //            data-background="main"
-            data-contain=""
-            data-min-length="240"
-            // data-theme="dark"
-            data-space="30"
+            //   data-radius="15"
+            // data-space="30"
+            data-direction="column"
+            data-align="start"
+            data-gap="10"
+            //  data-color="main-text"
+            data-background="main-background"
+            data-space="40"
           >
-            <group
-              //   data-radius="15"
-              // data-space="30"
-              data-direction="column"
-              data-align="start"
-              data-gap="10"
-              //  data-color="main-text"
-            >
-              {/* <icon data-icon-size="x-large" data-icon-weight="700" data-cast-shadow="1">key</icon> */}
-              <text data-font-type="hero" data-text-size="large">
-                Password
-                <br />
-                Change
-              </text>
-              <text data-wrap="wrap" data-line="1.5" data-opacity="60">
-                Your password is Case Sensitive. It should contain a minimum of
-                8 characters and at least one each of Uppercase, Lowercase, and
-                Special characters
-              </text>
-            </group>
+            {/* <icon data-icon-size="x-large" data-icon-weight="700" data-cast-shadow="1">key</icon> */}
+            <text data-font-type="hero" data-text-size="large">
+              Password <br></br> Change
+            </text>
+            <text data-wrap="wrap" data-line="1.5" data-opacity="60">
+              At least 8 characters, with an uppercase letter, a lowercase
+              letter and a special character.
+            </text>
           </group>
-          <group
-            data-radius="30"
-            data-contain=""
-            data-background="context"
-            data-elevation="2"
-            data-shrink="no"
-            data-border=""
-            data-index="2"
-            data-space="30"
-            data-gap="30"
-          >
-            <form data-type="group" data-gap="30">
-              <group data-hidden="">
-                <Input
-                  type="text"
-                  size="large"
-                  // icon="key"
-                  placeholder="Usename"
-                  hidden={true}
-                  dataLength="autofit"
-                  name="username"
-                  autoComplete="additional-name"
-                />
-              </group>
 
-              <group data-direction="column" data-gap="30">
-                <Password
-                  size="large"
-                  icon={<Key size={20} />}
-                  placeholder="Current Password"
-                  dataLength="autofit"
-                  name="password_1"
-                  //  autocomplete="current-password"
-                  autoComplete="off"
-                  id="demopass"
-                />
+          <separator data-horizontal="" data-opacity="5"></separator>
 
-                <separator data-horizontal=""></separator>
+          <form data-type="group" data-space="30" data-gap="30">
+            <group data-hidden="">
+              <Input
+                type="text"
+                size="large"
+                // icon="key"
+                placeholder="Usename"
+                hidden={true}
+                dataLength="autofit"
+                name="username"
+                autoComplete="additional-name"
+              />
+            </group>
 
-                <group data-gap="10" data-direction="column">
-                  <Input
-                    type="password"
-                    size="large"
-                    // icon="key"
-                    placeholder="Create Password"
-                    dataLength="autofit"
-                    name="password_1"
-                    autoComplete="new-password"
-                  />
-                  <Input
-                    type="password"
-                    size="large"
-                    //    icon="key"
-                    placeholder="Repeat Password"
-                    dataLength="autofit"
-                    name="password_1"
-                    autoComplete="new-password"
-                  />
-                </group>
-              </group>
+            <group data-direction="column" data-gap="30">
+              <Password
+                size="large"
+                icon={<Key size={20} />}
+                placeholder="Current Password"
+                dataLength="autofit"
+                name="password_1"
+                //  autocomplete="current-password"
+                autoComplete="off"
+                id="demopass"
+              />
 
-              <separator data-horizontal="" data-interval="10"></separator>
+              <separator data-horizontal=""></separator>
 
               <group data-gap="10" data-direction="column">
-                <Button large primary fit>
-                  <text>Update Password</text>
-                </Button>
-                <Button large>
-                  <text>Cancel</text>
-                </Button>
+                <Input
+                  type="password"
+                  size="large"
+                  // icon="key"
+                  placeholder="Create Password"
+                  dataLength="autofit"
+                  name="password_1"
+                  autoComplete="new-password"
+                />
+                <Input
+                  type="password"
+                  size="large"
+                  //    icon="key"
+                  placeholder="Repeat Password"
+                  dataLength="autofit"
+                  name="password_1"
+                  autoComplete="new-password"
+                />
               </group>
-            </form>
-          </group>
+            </group>
+
+            <separator data-horizontal=""></separator>
+
+            <group data-gap="10" data-wrap="no">
+              <Ripple>
+                <group
+                  data-contain=""
+                 // data-fit="1"
+                  data-space-horizontal="20"
+                  data-radius="15"
+                  data-align="center"
+                  data-justify="center"
+                  data-background="adaptive-gray"
+                  data-height="45"
+                  data-interactive=""
+                  data-cursor="pointer"
+                  role="button"
+                  tabIndex={0}
+                >
+                  <text>Cancel</text>
+                </group>
+              </Ripple>
+              <Ripple>
+                <group
+                  data-contain=""
+               //   data-fit="1"
+                  data-ink-color="main-deep"
+                  data-space-horizontal="20"
+                  data-radius="15"
+                  data-align="center"
+                  data-justify="center"
+                  data-background="main"
+                  data-over-color="neutral-10"
+                  data-color="main-text"
+                  data-height="45"
+                  data-interactive=""
+                  data-cursor="pointer"
+                  role="button"
+                  tabIndex={0}
+                >
+                  <text>Update</text>
+                </group>
+              </Ripple>
+            </group>
+          </form>
         </group>
 
-        <group data-radius="15" data-contain="" data-shrink="no">
-          <group data-space="30">
-            <group data-direction="column" data-align="start" data-gap="10">
-              <text
-                data-font-type="hero"
-                //    data-color="main"
-                data-text-size="large"
-                data-wrap="wrap"
-              >
-                Customer Feedback
-              </text>
-              <text data-wrap="wrap" data-line="1.5" data-opacity="60">
-                Share your thoughts to help us improve. Be as specific as
-                possible to ensure we address your concerns effectively.
-              </text>
-            </group>
-          </group>
+        <group
+          data-contain=""
+          data-radius="40"
+       //   data-background="context"
+          data-border=""
+        >
+
 
           <group data-space="30" data-gap="30" flex-direction="column">
+
+              <text
+                data-wrap="wrap"
+                data-line="1.5"
+              //  data-opacity="60"
+              //  data-length="200"
+              >
+               Share your thoughts to help us improve. Be as specific as possible to ensure we address your concerns effectively.
+              </text>
+
             <Input
               size="large"
               type="text"
@@ -315,9 +342,25 @@ const InputsAndForms: React.FC = () => {
               name="message"
             ></Input>
 
-            <group data-type="group">
-              <Button wide large primary text="Submit Feedback"></Button>
-            </group>
+            <Ripple>
+              <group
+                data-contain=""
+                data-ink-color="main-deep"
+                data-space-horizontal="20"
+                data-radius="15"
+                data-align="center"
+                data-justify="center"
+                data-background="main"
+                data-color="main-text"
+                data-height="45"
+                data-interactive=""
+                data-cursor="pointer"
+                role="button"
+                tabIndex={0}
+              >
+                <text>Submit Feedback</text>
+              </group>
+            </Ripple>
           </group>
         </group>
       </group>

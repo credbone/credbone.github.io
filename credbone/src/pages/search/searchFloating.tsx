@@ -97,7 +97,7 @@ function SearchFloating({
                       data-animation-duration="2"
                     >
                       <icon data-height="auto">
-                        <X size={20} />
+                        <X size={20} strokeWidth={1.5}/>
                       </icon>
                     </group>
                   </Tooltip>

@@ -94,7 +94,7 @@ const ShowPopover = (
     placement="auto"
     data-length="200"
     data-space="15"
-    data-radius="30"
+    data-radius="35"
     content={(closePopover) => (
       <SemiSimplePopover closePopover={closePopover} isBottomSheet={false} />
     )}

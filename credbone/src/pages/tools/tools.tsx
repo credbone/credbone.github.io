@@ -111,7 +111,7 @@ function Tools() {
             <Link
               key={index}
               data-type="group"
-              data-contain=""
+           //   data-contain=""
               data-drag="none"
               to={link.url}
               data-interactive=""
@@ -133,7 +133,7 @@ function Tools() {
                   data-background="adaptive-gray"
                   data-radius="40"
                   data-contain=""
-                  data-react="background"
+                  data-react="elevation-2"
                   data-direction="column"
                 >
                   {link.new === "true" && (

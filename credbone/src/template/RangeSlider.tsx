@@ -84,7 +84,7 @@ const RangeSlider: React.FC = () => {
         <group
           //  data-length="400"
           data-background="adaptive-gray"
-          data-radius="30"
+          data-radius="40"
           data-space="30"
           data-gap="30"
         >
@@ -133,7 +133,7 @@ const RangeSlider: React.FC = () => {
         <group
           data-space="30"
           data-background="context"
-          data-radius="30"
+          data-radius="40"
           data-gap="30"
           data-theme="dark"
           data-direction="column"
@@ -164,7 +164,7 @@ const RangeSlider: React.FC = () => {
           //  data-length="400"
           //  data-background="adaptive-gray"
           data-border=""
-          data-radius="30"
+          data-radius="40"
           //data-justify="end"
           data-direction="column"
           // data-space="30"

@@ -491,7 +491,7 @@ const CardTemplate: React.FC<TemplateProps> = ({
           }
           data-space="5"
           //data-gap="5"
-          data-radius="30"
+          data-radius="35"
           data-direction="column"
           // data-border="outline"
           //  data-name="card"
@@ -516,7 +516,7 @@ const CardTemplate: React.FC<TemplateProps> = ({
             data-direction="column"
             data-wrap="no"
             //  data-gap="5"
-            data-radius="25"
+            data-radius="30"
           >
             <picture
               style={{
@@ -809,7 +809,9 @@ const GridTemplate: React.FC<TemplateProps> = ({
                   data-over-color="neutral-10"
                   data-interactive=""
                 >
-                  <IconMoreHoriz />
+                  <group data-interact="">
+                    <IconMoreHoriz />
+                  </group>
                 </group>
               </Popover>
             </group>
@@ -852,11 +854,11 @@ const CarouselTemplate: React.FC<TemplateProps> = ({
         data-background={centered ? "context" : "main-background"}
         data-elevation={centered ? "2" : ""}
      //   data-space="5"
-        data-radius="25"
+        data-radius="35"
         onDoubleClick={() => onOpenModalRequest(item.key)}
         {...longPress(item.key)}
       >
-        <group data-ratio="2:3" data-contain="" data-radius="25" data-react="scale">
+        <group data-ratio="2:3" data-contain="" data-radius="35" data-react="scale">
           <picture
             style={{ backgroundColor: item.dominantDark }}
         //    data-brightness="adaptive"

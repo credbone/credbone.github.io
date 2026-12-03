@@ -114,7 +114,7 @@ const SwatchGrid: React.FC<SwatchGridProps> = ({ group, onCopy, getHex }) => (
             data-background={prefix + color.code}
             data-color={prefix + color.textcolor}
             data-wrap="no"
-            data-radius="20"
+            data-radius="25"
             data-interactive=""
             data-align="start"
             data-cursor="pointer"
@@ -224,7 +224,7 @@ const MixSwatch: React.FC<MixSwatchProps> = ({ item, onCopy }) => {
         data-background={item.token}
         data-color={item.textColor}
         data-wrap="no"
-        data-radius="20"
+        data-radius="25"
         data-interactive=""
         data-align="start"
         data-cursor="pointer"
@@ -697,7 +697,7 @@ bottomsheet
                   data-background={"neutral" + color.code}
                   data-color={"neutral" + color.textcolor}
                   data-wrap="no"
-                  data-radius="20"
+                  data-radius="25"
                   data-gap="15"
                   data-ink-color="neutral"
                   data-interactive=""

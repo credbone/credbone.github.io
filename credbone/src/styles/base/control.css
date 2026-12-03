@@ -1323,14 +1323,24 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
 
 @media(hover: hover) and (pointer: fine) {
 
-  [data-interactive]:hover,
+[data-interactive]:hover,
 [data-interact="popover"][data-popover-expand="true"],
 [data-interactive]:hover [data-react="background"] 
+
+
+
+
 
 { background-image: var(--over-color);}
 
 
+[data-interactive]:hover [data-react="elevation-2"] {box-shadow: var(--elevation_2);}
+
+
 }
+
+
+[data-interactive]:active [data-react="elevation-2"] {box-shadow: var(--elevation_0);}
 
 /* [data-interactive] {-webkit-tap-highlight-color:var(--main-color-alpha-15)} */
 

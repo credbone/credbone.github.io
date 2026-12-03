@@ -118,7 +118,7 @@ const Overview: React.FC = () => {
               data-gap="1"
               data-type="grid"
               data-grid-template="200"
-              data-weight="600"
+           //   data-weight="600"
             >
               {group.items.map((item, index) => (
                 <Link

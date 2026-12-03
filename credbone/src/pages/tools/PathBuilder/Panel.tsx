@@ -217,7 +217,7 @@ export const SegmentTypePicker: React.FC<SegmentTypePickerProps> = ({
         data-direction="column"
         data-height="45"
         data-contain=""
-        data-length="220"
+        data-length="200"
         data-align="start"
       >
         <group
@@ -440,7 +440,7 @@ export const SegmentTypeButton: React.FC<SegmentTypePickerProps> = ({
                 data-align="center"
                // data-background="text" data-color="main-background"
               >
-                <group data-length="30" data-height="30" data-align="center"  data-radius="30"  data-justify="center">
+                <group data-length="20" data-height="30" data-align="center"  data-radius="30"  data-justify="center">
                   <text>{current}</text>
                 </group>
               </group>

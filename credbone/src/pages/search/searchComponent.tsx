@@ -105,11 +105,12 @@ function SearchComponent({ showRandomTagsByDefault = true }: SearchComponentProp
               data-multi-element=""
               data-length="autofit"
               data-space-horizontal="10"
+              data-space-right="5"
             >
               <div className="form_fields">
                 <div className="field_cont" data-height="50" data-gap="10">
                   <group data-length="30" data-align="center" data-justify="center">
-                    <IconSearch size={20} />
+                    <IconSearch size={20} stroke={1.5} />
                   </group>
 
                   <separator data-vertical="" data-height="20"></separator>
@@ -132,12 +133,12 @@ function SearchComponent({ showRandomTagsByDefault = true }: SearchComponentProp
                       <group
                       data-over-color="neutral"
                         data-contain=""
-                        data-space="5"
+                        data-space="10"
                         data-shrink="no"
                         data-interactive=""
                         data-width="auto"
                         data-cursor="pointer"
-                        data-radius="5"
+                        data-radius="10"
                         data-align="center"
                         data-direction="column"
                         onClick={handleClear}
@@ -145,7 +146,7 @@ function SearchComponent({ showRandomTagsByDefault = true }: SearchComponentProp
                         data-fill-mode="backwards"
                         data-animation-duration="2"
                       >
-                        <icon data-height="auto"><X size={20} /></icon>
+                        <icon data-height="auto"><X size={20} strokeWidth={1.5} /></icon>
                       </group>
                     </Tooltip>
                   )}

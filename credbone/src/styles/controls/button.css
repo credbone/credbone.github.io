@@ -85,8 +85,8 @@
   .button.extra icon,
   .button.micro icon { margin: auto; }
   
-  .button.mini { width: 40px; /* height: 40px;*/ padding-left: 0; padding-right: 0; flex-shrink: 0; }
-  .button.mini.rounded { height: 40px; }
+  .button.mini { width: 46px; /* height: 40px;*/ padding-left: 0; padding-right: 0; flex-shrink: 0; }
+  .button.mini.rounded { height: 46px; }
   
   .button.micro { width: var(--button-size);  padding-left: 0; padding-right: 0; flex-shrink: 0; }
   
@@ -140,10 +140,10 @@
 
 
   .button.large {
-        --button-radius: 10px;
+        --button-radius: 15px;
           --button-gap: 10px;
           --button-padding: 10px;
-          --button-size: 40px;
+          --button-size: 46px;
 
    }
 
