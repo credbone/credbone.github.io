@@ -407,7 +407,31 @@ function DotIconMaker() {
         data-width="auto"
         data-align-center="x"
         data-index="2"
+        data-gap="10"
+        data-wrap="no"
       >
+
+<group           data-background="adaptive-gray"
+          data-backdrop="20"
+          data-name="toolbar"
+          data-space="5"
+          data-position="center"
+          data-width="max-content"
+          data-radius="20"
+          data-wrap="no"
+          data-align="center"
+          data-gap="5">
+          <group data-width="auto" data-shrink="no">
+            {renderToolbarButton(
+              "Clear the canvas and start over",
+              <Plus size={20} strokeWidth={1.5} />,
+              false,
+              () => editorRef.current?.newIcon(),
+              "New Icon",
+            )}
+          </group>
+</group>
+
         <group
           data-background="adaptive-gray"
           data-backdrop="20"
@@ -421,15 +445,7 @@ function DotIconMaker() {
           data-gap="5"
           //data-border="outline-soft"
         >
-          <group data-width="auto" data-shrink="no">
-            {renderToolbarButton(
-              "Clear the canvas and start over",
-              <Plus size={20} strokeWidth={1.5} />,
-              false,
-              () => editorRef.current?.newIcon(),
-              "New Icon",
-            )}
-          </group>
+
 
           {renderToolbarItem(
             "export",

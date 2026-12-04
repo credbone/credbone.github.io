@@ -662,7 +662,7 @@ const ListTemplate: React.FC<TemplateProps> = ({
           }
           data-space="5"
           data-gap="5"
-          data-radius="15"
+          data-radius="20"
           // data-direction="column"
           // data-border=""
           data-wrap="no"
@@ -682,7 +682,7 @@ const ListTemplate: React.FC<TemplateProps> = ({
           <group
             data-ratio="1:1"
             data-length="60"
-            data-radius="10"
+            data-radius="15"
             data-contain=""
             data-index="1"
           >
@@ -801,11 +801,12 @@ const GridTemplate: React.FC<TemplateProps> = ({
                 }
                 data-space="5"
                 data-radius="15"
+                data-contain=""
                 //  trigger="contextmenu"
               >
                 <group
                   data-space="10"
-                  data-radius="10"
+                  data-radius="30"
                   data-over-color="neutral-10"
                   data-interactive=""
                 >

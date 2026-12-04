@@ -7,15 +7,12 @@ import TemplatePageHeader from "./TemplatePageHeader";
 const Overview: React.FC = () => {
   return (
     <group data-space="30" data-gap="30" data-wrap="no" data-direction="column">
-
-
-
       <TemplatePageHeader
         title="Overview"
         description="Explore how interactive elements come together to shape the user experience. This section organizes them into categories, making it easier to navigate and understand their roles."
         version="3.5.2"
         type="System"
-        descriptionProps={{"data-length":"500"}}
+        descriptionProps={{ "data-length": "500" }}
       />
 
       <group data-gap="30">
@@ -41,7 +38,6 @@ const Overview: React.FC = () => {
               data-align="start"
               data-radius="50"
               data-contain=""
-             
             >
               <picture
                 data-brightness="adaptive"
@@ -77,32 +73,32 @@ const Overview: React.FC = () => {
 
                 <group
                   data-space="40"
-              //    data-width="auto"
+                  //    data-width="auto"
                   data-radius="35"
                   data-length="autofit-600"
-                 // data-background="context"
+                  // data-background="context"
                   data-backdrop="20-adaptive"
-                  data-gap="15"
-                  data-direction="column"
-                  data-align="start"
+                  data-gap="30"
+                  //  data-direction="column"
+                  //   data-align="start"
                   data-contain=""
                 >
                   <text
-                    
-                   data-font-type="hero"
+                    data-font-type="hero"
                     data-wrap="preline"
-                                     
-                     data-text-size="large"
-                    
-                      data-line="1"
+                    data-text-size="medium"
+                    data-line="1"
                   >
                     {group.title}
                   </text>
-                
+                  <separator
+                    data-vertical="adaptive"
+                    data-height=""
+                  ></separator>
                   <text
                     data-wrap="wrap"
-                    data-max-length="240"
-                    data-line="1.3"
+                    data-max-length="200"
+                    data-line="1.5"
                     //  data-weight="600"
                   >
                     {group.description}
@@ -112,13 +108,13 @@ const Overview: React.FC = () => {
             </group>
 
             <group
-             data-radius="40"
+              data-radius="40"
               data-contain=""
               data-border="inset"
               data-gap="1"
               data-type="grid"
               data-grid-template="200"
-           //   data-weight="600"
+              //   data-weight="600"
             >
               {group.items.map((item, index) => (
                 <Link
@@ -143,10 +139,7 @@ const Overview: React.FC = () => {
                     data-height="fit"
                     data-wrap="no"
                   >
-                    <text
-                      data-contain=""
-                               data-font-feature="tnum"
-                    >
+                    <text data-contain="" data-opacity="30" data-font-feature="tnum">
                       {index + 1 < 10 ? `0${index + 1}` : index + 1}
                     </text>
 
@@ -154,7 +147,7 @@ const Overview: React.FC = () => {
                       data-text-size="medium"
                       data-font-type="hero"
                       data-wrap="preline"
-                    //  data-ellipsis=""
+                      //  data-ellipsis=""
                       data-line="1"
                     >
                       {item.title}
@@ -167,7 +160,6 @@ const Overview: React.FC = () => {
                       data-max-length="300"
                       data-opacity="60"
                       data-position="bottom"
-                      
                     >
                       {item.description}
                     </text>

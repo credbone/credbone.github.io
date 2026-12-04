@@ -307,20 +307,20 @@ const resetValues = () => {
                     data-space="10"
                     data-width="auto"
                    // data-radius="15"
-                    data-direction="column"
-                    data-gap="15"
-                    data-align="start"
+               //     data-direction="column"
+                    data-gap="30"
+                //    data-align="start"
                     data-contain=""
                   >
                     <text
                       data-weight="700"
-                      data-text-size="large"
+                      data-text-size="medium"
                       data-ellipsis=""
                       data-font-type="hero"
                     >
                       Lucide Icons Demo
                     </text>
-
+  <separator data-vertical="adaptive" data-height=""></separator>
                     <text
                       data-opacity="50"
                       data-max-length="240"
@@ -420,17 +420,18 @@ const resetValues = () => {
                   <group
                     data-background="main-background"
                     data-space="40"
+                     data-length="autofit-600"
                     data-width="auto"
                     data-radius="35"
-                    data-direction="column"
-                    data-gap="15"
-                    data-align="start"
+                 //   data-direction="column"
+                    data-gap="30"
+                //    data-align="start"
                     data-contain=""
                     data-backdrop="20-adaptive"
                   >
                     <text
                      data-font-type="hero"
-                     data-text-size="large"
+                     data-text-size="medium"
                       data-wrap="preline"
                       data-line="1"
 
@@ -439,6 +440,7 @@ const resetValues = () => {
                       {"\n"}
                       Icons
                     </text>
+                    <separator data-vertical="adaptive" data-height=""></separator>
                     <text
                     //  data-opacity="50"
                       data-line="20"

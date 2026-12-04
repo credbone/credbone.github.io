@@ -67,6 +67,8 @@ const InputsAndForms: React.FC = () => {
                         data-height="fit"
                         data-cursor="pointer"
                         data-interactive=""
+                        data-over-color="neutral"
+                        data-ink-color="neutral-light"
                       >
                         <text data-line="1">Action</text>
                       </group>
@@ -132,6 +134,8 @@ const InputsAndForms: React.FC = () => {
                             //  data-ink-color="main-deep"
                             // data-background="main"
                             // data-color="main-text"
+                                                    data-over-color="neutral"
+                        data-ink-color="neutral-light"
                           >
                             <group>
                               <IconMore size={20} />
@@ -298,6 +302,7 @@ const InputsAndForms: React.FC = () => {
           data-radius="40"
        //   data-background="context"
           data-border=""
+
         >
 
 

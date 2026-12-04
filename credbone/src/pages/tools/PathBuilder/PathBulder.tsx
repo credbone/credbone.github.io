@@ -264,9 +264,13 @@ export default function App() {
             data-space-horizontal="30"
             data-width="auto"
             data-align-center="x"
+            data-wrap="no"
+            data-gap="10"
           >
-            <group
-              data-background="adaptive-gray"
+
+
+
+<group                data-background="adaptive-gray"
               data-backdrop="20"
               data-name="toolbar"
               data-space="5"
@@ -275,8 +279,10 @@ export default function App() {
               data-radius="20"
               data-wrap="no"
               data-align="center"
-              data-gap="5"
-            >
+              data-gap="5">
+
+
+
               {/* Full picker from 600px, one button opening the type list below */}
               <group
                 data-adaptive="desktop-600"
@@ -292,7 +298,26 @@ export default function App() {
               >
                 <SegmentTypeButton {...segmentProps} />
               </group>
-              <separator data-vertical="" data-height="20"></separator>
+
+
+
+</group>
+
+
+            <group
+              data-background="adaptive-gray"
+              data-backdrop="20"
+              data-name="toolbar"
+              data-space="5"
+              data-position="center"
+              data-width="max-content"
+              data-radius="20"
+              data-wrap="no"
+              data-align="center"
+              data-gap="5"
+            >
+
+              {/* <separator data-vertical="" data-height="20"></separator> */}
               <RemovePointButton onRemove={removeSelected} />
 
               {/* Toolbar popover: Export Path (always in the toolbar) */}
