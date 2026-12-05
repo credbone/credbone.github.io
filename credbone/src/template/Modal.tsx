@@ -675,9 +675,10 @@ const Modal: React.FC = () => {
 
                             <text
                               data-text-align="center"
-                              data-weight="600"
+                           //   data-weight="600"
                               data-wrap="wrap"
                               data-max-length="400"
+                              data-line="1.3"
                             >
                               This demo showcases a highly customizable modal
                               window, configured through dynamic props and
@@ -690,12 +691,13 @@ const Modal: React.FC = () => {
                           <group
                             data-border=""
                             data-space="5"
-                            data-radius="15"
+                            data-radius="20"
                             data-backdrop="10"
                             data-max-length="300"
                             data-animation-name="appear-bottom"
                             data-animation-duration="3.75"
                             data-fill-mode="backwards"
+                            data-option-radius="15"
                           >
                             <ThemeToggle />
                           </group>
@@ -765,9 +767,10 @@ const Modal: React.FC = () => {
 
                             <text
                               data-text-align="center"
-                              data-weight="600"
+                            //  data-weight="600"
                               data-wrap="wrap"
                               data-max-length="400"
+                              data-line="1.3"
                             >
                               This demo showcases a highly customizable modal
                               window, configured through dynamic props and

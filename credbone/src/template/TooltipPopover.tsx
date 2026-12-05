@@ -79,7 +79,7 @@ const SemiSimplePopover = ({
           data-gap="20"
           onClick={closePopover}
           data-direction="column"
-          data-background={isBottomSheet ? "adaptive-gray" : undefined}
+          data-background="adaptive-gray"
         >
           <text data-weight="700">Got It</text>
         </group>
@@ -128,7 +128,7 @@ const showinsidepopover = (
     placement="auto"
     data-length="200"
     data-space="15"
-    data-radius="30"
+    data-radius="35"
     content={(closePopover, isBottomSheet) => (
       <SemiSimplePopover
         closePopover={closePopover}
@@ -291,7 +291,7 @@ const TooltipPopover: React.FC = () => {
               <Popover
                 bottomsheet
                 bottomsheetProps={{ "data-space": "0", "data-radius": "35" }}
-                placement="right"
+                placement="top"
                 data-radius="35"
                 data-space="0"
                 data-elevation="2"
@@ -304,7 +304,7 @@ const TooltipPopover: React.FC = () => {
                         data-contain=""
                         data-brightness="adaptive"
                         data-background="grey-light"
-                        data-height="200"
+                        data-height="160"
                         data-mask="bottom"
                       >
                         <img src={sampleImage} alt="" />

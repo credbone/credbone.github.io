@@ -46,7 +46,7 @@ function Tools() {
                     data-text-size="medium-small"
                     data-max-length="800"
                   >
-                    Crafted <br></br>for growth.
+                    Play, tweak, <br></br>create.
                   </text>
                   <separator
                     data-vertical="adaptive"

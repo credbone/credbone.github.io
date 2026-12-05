@@ -681,6 +681,17 @@ a[data-link]:active {transform:translateY(1px)}
 
 }
 
+/* By input instead of width: "pointer" hides on touch-first devices (no hover
+   or a coarse pointer), "touch" shows only there */
+[data-adaptive="touch"] {display: none;}
+
+@media (hover: none), (pointer: coarse) {
+
+  [data-adaptive="pointer"] {display: none;}
+  [data-adaptive="touch"] {display: flex;}
+
+}
+
 
 
 
@@ -850,8 +861,8 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
 
 
 [data-height="60"] { height:60px; }
-[data-height="70"] { height:75px; }
-[data-height="75"] { height:70px; }
+[data-height="70"] { height:70px; }
+[data-height="75"] { height:75px; }
 [data-height="80"] { height:80px; }
 [data-height="90"] { height:90px; }
 [data-height="95"] { height:95px; }
