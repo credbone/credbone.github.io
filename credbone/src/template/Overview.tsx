@@ -18,7 +18,7 @@ const Overview: React.FC = () => {
       <group data-gap="30">
         {groupedLinksArray.map((group, index) => (
           <group key={index} data-direction="column" data-gap="30">
-            {index !== 0 && (
+            {/* {index !== 0 && (
               <group
                 data-wrap="no"
                 data-align="center"
@@ -31,7 +31,7 @@ const Overview: React.FC = () => {
                 </group>
                 <separator data-horizontal=""></separator>
               </group>
-            )}
+            )} */}
 
             <group
               data-direction="column"

@@ -62,7 +62,7 @@ const Divider: React.FC = () => {
       <group data-gap="30">
         <group
           data-border=""
-          data-radius="30"
+          data-radius="40"
           data-space="50"
           data-align="center"
           data-direction="column"
@@ -104,7 +104,7 @@ const Divider: React.FC = () => {
           data-border=""
           data-background="text"
           data-color="main-background"
-          data-radius="30"
+          data-radius="40"
           data-space="50"
           data-align="center"
           data-direction="column"
@@ -529,7 +529,7 @@ const Divider: React.FC = () => {
         <group data-gap="30">
           <group
             data-border=""
-            data-radius="30"
+            data-radius="40"
             data-space="50"
             data-align="center"
             data-fit="1"
@@ -576,7 +576,7 @@ const Divider: React.FC = () => {
 
       <group data-gap="20" data-space="50">
         <group
-          data-radius="30"
+          data-radius="40"
           data-justify="center"
           data-align="center"
           data-direction="column"
@@ -608,7 +608,7 @@ const Divider: React.FC = () => {
 
 <group
         data-background="adaptive-gray"
-        data-radius="30"
+        data-radius="40"
         data-space="50"
         //  data-align="center"
         data-gap="30"
@@ -641,7 +641,7 @@ const Divider: React.FC = () => {
 
       <group
         data-background="adaptive-gray"
-        data-radius="30"
+        data-radius="40"
         data-space="50"
         //  data-align="center"
         data-gap="30"

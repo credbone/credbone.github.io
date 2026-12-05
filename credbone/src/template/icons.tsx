@@ -300,7 +300,7 @@ const resetValues = () => {
 
           <group data-gap="50">
             <group data-name="icon-group" data-gap="50">
-              <group data-border="" data-radius="40">
+              <group data-border="" data-radius="35" data-width="auto">
                 <group data-space="30">
                   <group
                     data-background="main-background"
@@ -318,7 +318,7 @@ const resetValues = () => {
                       data-ellipsis=""
                       data-font-type="hero"
                     >
-                      Lucide Icons Demo
+                      Lucide <br></br> Icons Demo
                     </text>
   <separator data-vertical="adaptive" data-height=""></separator>
                     <text

@@ -1243,6 +1243,7 @@ picture[data-object-position="right-bottom"]  img{object-position: bottom right;
   [data-radius="15-desktop"]{border-radius: 15px;}
     [data-radius="20-desktop"]{border-radius: 20px;}
     [data-radius="25-desktop"]{border-radius: 25px;}
+    [data-radius="30-desktop"]{border-radius: 30px;}
 }
 
 

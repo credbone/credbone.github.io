@@ -34,7 +34,7 @@ ul[section]::-webkit-scrollbar,
 .desktop ::-webkit-scrollbar-button:horizontal:increment:start { display: none; }
 
 .desktop ::-webkit-scrollbar-track {  }
-.desktop ::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); background-color: rgba(136, 136, 136, 0.1) }
+.desktop ::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size);  }
 .desktop ::-webkit-scrollbar-thumb {  height: var(--scrollbar-size); width: var(--scrollbar-size); background-color: rgba(136, 136, 136, 0.3); background-clip: content-box; }
 
 
@@ -43,7 +43,7 @@ ul[section]::-webkit-scrollbar,
 
 .desktop body::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
 .desktop body::-webkit-scrollbar-thumb { border: none;background-color: rgba(136, 136, 136, 0.3)}
-.desktop ::-webkit-scrollbar-button { width: var(--scrollbar-size); height: var(--scrollbar-size); display: none; }
+.desktop ::-webkit-scrollbar-button { width: calc(var(--scrollbar-size) * 3); height: calc(var(--scrollbar-size) * 3);  }
 .desktop ::-webkit-scrollbar-corner,
 .desktop ::-webkit-resizer { background-color: transparent; }
 

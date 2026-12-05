@@ -1155,16 +1155,42 @@ const PatternMaker: React.FC = () => {
           data-height="fit"
           data-scroll=""
           data-wrap="no"
-          data-space-horizontal="30"
-          data-space-vertical="60"
-          data-gap="30"
+          
+          data-space-vertical="30"
+        //  data-gap="30"
         >
-          {pickerHeader}
+
+<group data-direction="column" data-space="30" data-gap="30">
+            {pickerHeader}
           {pickerMatrix}
+
+</group>
           {hasTiles && (
             <>
-              <separator data-horizontal=""></separator>
+<group data-space-horizontal="30"><separator data-horizontal=""></separator></group>
+              
+
+
+
+            <group
+              data-position="sticky"
+              data-space="30"
+              data-bottom="-30"
+              data-index="3"
+            >
+              <group
+                data-position="absolute"
+                data-bottom="0"
+                data-left="0"
+                data-background="main-background-bottom"
+                data-pointer-event="none"
+                data-height="200"
+              ></group>
+
               {renderPickerFooter()}
+            </group>
+
+
             </>
           )}
         </group>

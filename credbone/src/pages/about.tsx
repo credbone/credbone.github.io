@@ -127,7 +127,7 @@ function About() {
                 data-length="400"
                 //   data-opacity="60"
                 data-line="1.5"
-                data-text-size="medium-small"
+             //   data-text-size="medium-small"
                 data-weight="600"
               >
                 A hybrid, atomic, and declarative design system that brings

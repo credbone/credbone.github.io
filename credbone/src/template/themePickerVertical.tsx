@@ -12,6 +12,8 @@ interface ThemePickerVerticalProps {
   fillers?: number;
   /** Overrides for gravity, bounce, stretch and the rest of the simulation. */
   physics?: Partial<CirclePhysicsOptions>;
+  /** The capsule's data-ratio: vertical on desktop by default, "2:1" for a horizontal capsule. */
+  ratio?: string;
 }
 
 const usePrefersReducedMotion = () => {
@@ -28,7 +30,7 @@ const usePrefersReducedMotion = () => {
   return reduced;
 };
 
-const ThemePickerVertical: React.FC<ThemePickerVerticalProps> = ({ count = 12, fillers = 12, physics }) => {
+const ThemePickerVertical: React.FC<ThemePickerVerticalProps> = ({ count = 12, fillers = 12, physics, ratio = "1:2/2:1-600" }) => {
   const themeContext = useContext(ThemeContext);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -82,7 +84,7 @@ const ThemePickerVertical: React.FC<ThemePickerVerticalProps> = ({ count = 12, f
   }
 
   return (
-    <group ref={containerRef} data-ratio="1:2/2:1-600" data-radius="pill" data-contain="">
+    <group ref={containerRef} data-ratio={ratio}data-radius="pill" data-contain="">
       <canvas
         ref={canvasRef}
         aria-hidden="true"

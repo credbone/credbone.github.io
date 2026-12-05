@@ -1311,12 +1311,16 @@ const ColorMixer: React.FC = () => {
                     ))}
                   </group>
                 ) : (
+                  // Same width as the Steps strip, so switching views keeps the card's size
                   <group
                     data-radius="20"
                     data-contain=""
                     data-height="100"
-                    data-length="400"
+                    data-width="auto"
+                    data-transition-prop="width"
+                    data-duration=".125"
                     style={{
+                      width: gradient.length * 44 + 1,
                       background: getCssGradient(),
                     }}
                   />
