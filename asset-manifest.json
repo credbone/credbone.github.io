@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.644b3340.css",
-    "main.js": "/static/js/main.03642c95.js",
+    "main.css": "/static/css/main.d6fc80ea.css",
+    "main.js": "/static/js/main.9252715a.js",
     "static/js/206.eca87e7a.chunk.js": "/static/js/206.eca87e7a.chunk.js",
     "static/media/res_01.mp4": "/static/media/res_01.92563858998726e57605.mp4",
     "static/media/res_04.mp4": "/static/media/res_04.859e3d9b6fa15c7bfe84.mp4",
@@ -65,10 +65,12 @@
     "static/media/res_6.webp": "/static/media/res_6.882804ae05a0a653f410.webp",
     "static/media/res_15.webp": "/static/media/res_15.0c7fea2e5cc692473d6c.webp",
     "static/media/res_12.webp": "/static/media/res_12.b065ffb993f9830811d9.webp",
+    "static/media/res-card-03.webp": "/static/media/res-card-03.1f86c4d497136581a4b1.webp",
     "static/media/res_14.webp": "/static/media/res_14.5eba5fb6300088fa968d.webp",
     "static/media/res_13.webp": "/static/media/res_13.93ab5a3dd1489b868513.webp",
     "static/media/res_11.webp": "/static/media/res_11.2224d66f10dc8f52e897.webp",
     "static/media/res_7.webp": "/static/media/res_7.7319eb9fcfec525de18e.webp",
+    "static/media/res-card-02.webp": "/static/media/res-card-02.b671c2bf6e400ac0a0b0.webp",
     "static/media/res_21.webp": "/static/media/res_21.1944489f30942013201d.webp",
     "static/media/res_28.webp": "/static/media/res_28.8eadd45bd74c5e3c5c7c.webp",
     "static/media/res_1.webp": "/static/media/res_1.2bde63a72ff98289129f.webp",
@@ -82,7 +84,7 @@
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.644b3340.css",
-    "static/js/main.03642c95.js"
+    "static/css/main.d6fc80ea.css",
+    "static/js/main.9252715a.js"
   ]
 }
