@@ -265,7 +265,7 @@ const SlideOneFace: React.FC<SlideFaceProps> = ({ layers }) => (
         </group>
       </group>
     </TiltedCardLayer>
-    <group data-height="50"></group>
+    <group data-height="50" data-position="bottom"></group>
     <TiltedCardLayer depth={layerDepth(layers, 60)}>
       <group
         data-space="15"
@@ -289,8 +289,8 @@ const SlideOneFace: React.FC<SlideFaceProps> = ({ layers }) => (
         data-fill-mode="backwards"
         data-animation-duration="1.25"
       >
-<group data-space-horizontal="5">
-          <text>Pitch Your Tent</text>
+<group data-space-horizontal="5" data-contain="">
+          <text data-ellipsis="">Pitch Your Tent</text>
 </group>
         <group
           data-width="auto"
@@ -411,7 +411,7 @@ const SlideTwoFace: React.FC<SlideFaceProps> = ({ layers }) => (
         </group>
       </group>
     </TiltedCardLayer>
-    <group data-height="50"></group>
+    <group data-height="50" data-position="bottom"></group>
     <TiltedCardLayer depth={layerDepth(layers, 60)}>
       <group
         data-space="15"
@@ -435,8 +435,8 @@ const SlideTwoFace: React.FC<SlideFaceProps> = ({ layers }) => (
         data-fill-mode="backwards"
         data-animation-duration="1.25"
       >
-<group data-space-horizontal="5">
-          <text>Reserve a Kayak</text>
+<group data-space-horizontal="5" data-contain="">
+          <text data-ellipsis="">Reserve a Kayak</text>
 </group>
         <group
           data-width="auto"
@@ -557,7 +557,7 @@ const SlideThreeFace: React.FC<SlideFaceProps> = ({ layers }) => (
         </group>
       </group>
     </TiltedCardLayer>
-    <group data-height="50"></group>
+    <group data-height="50" data-position="bottom"></group>
     <TiltedCardLayer depth={layerDepth(layers, 60)}>
       <group
         data-space="15"
@@ -581,8 +581,8 @@ const SlideThreeFace: React.FC<SlideFaceProps> = ({ layers }) => (
         data-fill-mode="backwards"
         data-animation-duration="1.25"
       >
-<group data-space-horizontal="5">
-          <text>Book the Ride</text>
+<group data-space-horizontal="5" data-contain="">
+          <text data-ellipsis="">Book the Ride</text>
 </group>
         <group
           data-width="auto"
