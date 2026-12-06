@@ -281,7 +281,6 @@ const PatternMaker: React.FC = () => {
   // Exported tile: the smallest seamless square for the current scale and rotation
   const exportSize = Math.round(repeatSize(scale, rotation) * 1000) / 1000;
   const exportOffsets = tileOffsets(exportSize, scale, rotation);
-
   const { addSnackbar } = useSnackbar();
 
   const serializeSVG = () => {
@@ -435,13 +434,36 @@ const PatternMaker: React.FC = () => {
     </group>
   );
 
-  // Clear all only while there's something to clear; Done only in a sheet.
-  // Nothing to show gives null, so callers can drop the footer's frame too
+  // Clear all only while there's something to clear; Done only in the popover/sheet
+  // (given a close). Nothing to show gives null, so callers can drop the footer's frame too.
+  // In the desktop popover the buttons take the 15 radius, as other popover buttons do
   const hasTiles = selectedTiles.size > 0;
-  const renderPickerFooter = (close?: () => void) =>
-    hasTiles || close ? (
-      <group data-wrap="no" data-gap="15" data-contain="" data-shrink="no">
-        {close && <SheetCloseButton onClose={close} label="Done" />}
+  const renderPickerFooter = (close?: () => void, isBottomSheet?: boolean) => {
+    const radius = close && !isBottomSheet ? "15" : "30";
+    return hasTiles || close ? (
+      <group data-wrap="no" data-gap="10" data-contain="" data-shrink="no">
+        {close && (
+          <Ripple>
+            <group
+              data-contain=""
+              data-cursor="pointer"
+              data-interactive=""
+              data-over-color="neutral"
+              data-height="45"
+              data-radius={radius}
+              data-space-horizontal="20"
+              data-background="text"
+              data-color="main-background"
+              onClick={close}
+              data-align="center"
+              data-justify="center"
+              data-weight="600"
+              data-pointer-event="initial"
+            >
+              <text>Done</text>
+            </group>
+          </Ripple>
+        )}
 
         {hasTiles && (
           <group data-width="auto">
@@ -453,7 +475,7 @@ const PatternMaker: React.FC = () => {
                 data-height="45"
                 data-gap="15"
                 data-align="center"
-                data-radius="30"
+                data-radius={radius}
                 data-space-horizontal="20"
 
                 data-background="adaptive-gray"
@@ -476,6 +498,7 @@ const PatternMaker: React.FC = () => {
         )}
       </group>
     ) : null;
+  };
 
   // ─── Layers row ───
 
@@ -504,7 +527,7 @@ const PatternMaker: React.FC = () => {
               aria-label="Add tiles"
             >
               <group
-                data-length="48"
+                data-length="50"
                 data-ratio="1:1"
                 data-align="center"
                 data-justify="center"
@@ -532,12 +555,7 @@ const PatternMaker: React.FC = () => {
         {/* Only with tiles: an empty strip would still take the row's gap before the add button */}
         {layerList.length > 0 && (
         <group data-width="auto" data-contain="">
-          <Scroll
-            buttonProps={{
-              "data-hide": "true",
-            }}
-            wheelEnabled
-          >
+          <Scroll arrows="none" wheelEnabled>
             <group data-width="auto" data-gap="15" data-wrap="no">
               {layerList.map((tile) => (
                 <Tooltip key={tile.id} content="Remove" delay={500}>
@@ -640,23 +658,18 @@ const PatternMaker: React.FC = () => {
                   {pickerMatrix}
                 </group>
 
-                {/* Pinned to the bottom while the tiles scroll under it; with no footer,
-                  a plain gap keeps the bottom padding */}
-                {renderPickerFooter(isBottomSheet ? close : undefined) ? (
-                  <group
-                    data-pointer-event="none"
-                    data-space={isBottomSheet ? "30" : "20"}
-                    data-background="main-background-bottom"
-                    data-shrink="no"
-                    data-position="sticky"
-                    data-bottom="0"
-                    data-index="3"
-                  >
-                    {renderPickerFooter(isBottomSheet ? close : undefined)}
-                  </group>
-                ) : (
-                  <group data-height="20" data-shrink="no"></group>
-                )}
+                {/* Pinned to the bottom while the tiles scroll under it */}
+                <group
+                  data-pointer-event="none"
+                  data-space={isBottomSheet ? "30" : "20"}
+                  data-background="main-background-bottom"
+                  data-shrink="no"
+                  data-position="sticky"
+                  data-bottom="0"
+                  data-index="3"
+                >
+                  {renderPickerFooter(close, isBottomSheet)}
+                </group>
               </group>
             )}
           >
@@ -954,8 +967,11 @@ const PatternMaker: React.FC = () => {
                         onClick={closePopover}
                         data-contain=""
                       >
-                        <group data-direction="column">
-                          <group data-align="center" data-justify="center">
+
+
+                          {/* Preview commented out. The svg stays in the page, hidden,
+                            because export copies it through svgRef */}
+                          {/* <group data-align="center" data-justify="center">
                             <group
                               data-space={isBottomSheet ? "20" : "15"}
                               data-radius="15"
@@ -963,7 +979,13 @@ const PatternMaker: React.FC = () => {
                               data-animation-name="appear-bottom"
                               data-fill-mode="backwards"
                               data-animation-duration="2"
-                            >
+                            > */}
+                          <group
+                            data-position="absolute"
+                            data-opacity="0"
+                            data-pointer-event="none"
+                            aria-hidden="true"
+                          >
                               {/* Copies of the combined tile, rotated and scaled, clipped to one
                                   seamless square. Plain groups instead of <pattern>, which Figma
                                   doesn't import reliably */}
@@ -1001,8 +1023,12 @@ const PatternMaker: React.FC = () => {
                                   </g>
                                 </g>
                               </svg>
-                            </group>
                           </group>
+                          {/* </group> */}
+
+
+                        <group data-direction="column">
+
 
                           {menuItems.map((item, index) => (
                             <group

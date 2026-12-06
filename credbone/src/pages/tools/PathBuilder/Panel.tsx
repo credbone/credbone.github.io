@@ -316,6 +316,7 @@ export const SheetCloseButton: React.FC<{
     <group data-wrap="no" data-align="center" data-gap="10">
       <group
         data-cursor="pointer"
+        data-over-color="neutral"
         data-interactive=""
         data-space-vertical="15"
         data-radius="30"

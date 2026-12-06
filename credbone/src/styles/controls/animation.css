@@ -279,6 +279,18 @@
 { animation:  to-visible forwards .425s;}
 
 
+/* Shown or hidden in place, staying in the layout. Fades and scales by default.
+   data-appear-type="slide-10" fades and moves 10px toward the side data-animation-from names, with no scale. */
+[data-appear="true"],
+[data-appear="false"] {--appear-distance: 0px; transition: opacity .125s, scale .125s, translate .125s, visibility .125s;}
+
+[data-appear="false"] {opacity: 0; scale: .5; visibility: hidden; pointer-events: none;}
+
+[data-appear-type="slide-10"] {--appear-distance: 10px;}
+
+[data-appear="false"][data-appear-type] {scale: none; translate: calc(var(--animation-dir-x, 0) * var(--appear-distance)) calc(var(--animation-dir-y, 0) * var(--appear-distance));}
+
+
 [data-timeline-name="main-scroll"] {scroll-timeline-name: --main-scroll;}
 [data-animation-range="0-50"] {animation-range: 0 30%;}
 [data-animation-timeline="main-scroll"] {animation-timeline: --main-scroll;}
@@ -313,14 +325,16 @@
 @keyframes slide-in {from{opacity: 0;transform: translate(var(--animation-from-x), var(--animation-from-y));}}
 [data-animation-name="slide-in"] {animation-name: slide-in;}
 
-[data-animation-from="top"] {--animation-from-x: 0px; --animation-from-y: -10px; transform-origin: top;}
-[data-animation-from="bottom"] {--animation-from-x: 0px; --animation-from-y: 10px; transform-origin: bottom;}
-[data-animation-from="left"] {--animation-from-x: -10px; --animation-from-y: 0px; transform-origin: left;}
-[data-animation-from="right"] {--animation-from-x: 10px; --animation-from-y: 0px; transform-origin: right;}
+/* --animation-dir-x / -y: the side as a unit vector, for effects that set their own distance (data-appear-type) */
+[data-animation-from="top"] {--animation-from-x: 0px; --animation-from-y: -10px; --animation-dir-x: 0; --animation-dir-y: -1; transform-origin: top;}
+[data-animation-from="bottom"] {--animation-from-x: 0px; --animation-from-y: 10px; --animation-dir-x: 0; --animation-dir-y: 1; transform-origin: bottom;}
+[data-animation-from="left"] {--animation-from-x: -10px; --animation-from-y: 0px; --animation-dir-x: -1; --animation-dir-y: 0; transform-origin: left;}
+[data-animation-from="right"] {--animation-from-x: 10px; --animation-from-y: 0px; --animation-dir-x: 1; --animation-dir-y: 0; transform-origin: right;}
 
 /* Reduced-motion users get a plain fade */
 @media (prefers-reduced-motion: reduce) {
   [data-animation-name="slide-in"],
   [data-animation-name="zoom-in-9"][data-animation-from] {animation-name: tooltip;}
+  [data-appear-type] {--appear-distance: 0px;}
 }
 

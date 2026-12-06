@@ -828,12 +828,7 @@ const AvatarMaker: React.FC = () => {
                       data-contain=""
                       data-radius-top="30"
                     >
-                      <Scroll
-                        wheelEnabled
-                        buttonProps={{
-                          "data-hide": "true",
-                        }}
-                      >
+                      <Scroll wheelEnabled arrows="none">
                         <group ref={setStripRef} data-wrap="no" data-gap="1">
                           {avatarGrid("grid-b", { "data-length": "160" })}
                         </group>

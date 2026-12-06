@@ -394,9 +394,8 @@ const RegularNavItems: React.FC = () => {
             data-elevation="2"
             data-wrap="no"
             data-weight="600"
-            data-snap-button="15"
           >
-            <Scroll wheelEnabled={true}>
+            <Scroll wheelEnabled={true} arrowInset="15">
               <group data-wrap="no" data-space="10" ref={scrollInnerRef}>
                 {navData.map((item3) => (
                   <group

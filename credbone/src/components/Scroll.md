@@ -13,7 +13,7 @@ It has ends. For content that loops, use [Marquee](Marquee.md). The two share th
 1. **Root** (`.snapcont`): clips and holds the arrows. Carries `left` / `right` while there's content beyond that edge, which drives the fade.
 2. **Wrapper** (`.snapscroll`): carries `dragging`.
 3. **Scroll element:** the first child passed in. This is what scrolls. Pass one element.
-4. **Arrow buttons:** hidden at the ends and on mobile.
+4. **Arrows:** one wrapper `group` per side, absolutely placed along that edge and spanning the cross axis. The wrapper's padding on its own side (`data-space-left` / `-right` / `-top` / `-bottom`) sets the button's distance from the edge. The wrapper lets presses through (`data-pointer-event="none"`), and the button takes them back. The button is a 30px round `group` with `data-backdrop="10"`, inside `Ripple`, the same markup as the CardSlider arrows. At an end, the wrapper gets `data-appear="false"`. With `data-appear-type="slide-10"` and `data-animation-from` set to its own side, it fades and moves 10px out toward that edge. With reduced motion it only fades. With `arrows="auto"`, `data-adaptive="pointer"` hides it on touch-first devices.
 
 The CSS is in `styles/controls/scrollbar.css`.
 
@@ -21,7 +21,7 @@ The CSS is in `styles/controls/scrollbar.css`.
 
 ```tsx
 <group data-scroll-mask="false">
-  <Scroll wheelEnabled buttonProps={{ "data-hide": "true" }}>
+  <Scroll wheelEnabled arrows="none">
     <group data-wrap="no" data-gap="15">…items…</group>
   </Scroll>
 </group>
@@ -34,10 +34,12 @@ The CSS is in `styles/controls/scrollbar.css`.
 | `children` | | One element, which becomes the scroll element. |
 | `vertical` | `false` | Scroll up and down. |
 | `wheelEnabled` | `false` | Let a vertical wheel scroll it sideways. Horizontal only. |
-| `buttonProps` | | Extra props for both arrows. |
+| `arrows` | `"auto"` | `"auto"` hides the arrows on touch-first devices, which swipe instead. `"always"` shows them everywhere, `"none"` never renders them. |
+| `arrowInset` | `"10"` | The arrows' distance from the edges: `"5" \| "10" \| "15" \| "20" \| "30"`. |
+| `buttonProps` | | Extra attributes for both arrow buttons (not their wrappers), to change the color, radius and so on. |
 | `className` | | Goes on the wrapper. Used by the tab strip. |
 
-Set on an ancestor: `data-scroll-mask="false"` (no fade), `data-snap-button="compact" | "15" | "30"` (arrow position).
+Set on an ancestor: `data-scroll-mask="false"` (no fade).
 
 ## How it moves
 

@@ -114,9 +114,8 @@ useEffect(() => {
             data-background="main-background"
             data-contain=""
             data-shrink="no"
-            data-snap-button="15"
           >
-            <Scroll wheelEnabled={true}>
+            <Scroll wheelEnabled={true} arrowInset="15">
               <SubNavigation />
             </Scroll>
           </group>

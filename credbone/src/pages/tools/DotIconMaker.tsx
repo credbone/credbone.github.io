@@ -527,12 +527,7 @@ function DotIconMaker() {
                   {/* pre-designed tiles in a sideways strip, with the sliding
                       selection indicator */}
                   <group data-scroll-mask="false">
-                    <Scroll
-                      wheelEnabled
-                      buttonProps={{
-                        "data-hide": "true",
-                      }}
-                    >
+                    <Scroll wheelEnabled arrows="none">
                       <group
                         ref={setPopoverGrid}
                         data-wrap="no"

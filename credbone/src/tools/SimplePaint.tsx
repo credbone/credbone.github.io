@@ -1272,10 +1272,10 @@ const SimplePaint: React.FC<SimplePaintProps> = ({ onExit }) => {
                       <group
                         data-direction="column"
                         data-length="400"
-                        data-snap-button="15"
                       >
                         <Scroll
                           wheelEnabled
+                          arrowInset="15"
                           buttonProps={{
                             "data-radius": "30",
                             "data-contain": "",

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import classNames from "classnames";
-import Button from "./button";
+import Ripple from "./Ripple";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 
 // Drag and glide, same feel as the marquee
@@ -43,45 +43,119 @@ const getBounds = (el: HTMLElement, vertical?: boolean): [number, number] => {
 };
 
 
-  // ButtonTemplate component
-const ButtonTemplate: React.FC<{
+export type ScrollArrows = "auto" | "always" | "none";
+export type ScrollArrowInset = "5" | "10" | "15" | "20" | "30";
+
+type ArrowProps = {
   vertical: boolean;
   direction: "prev" | "next";
   show: boolean;
-  buttonProps?: React.HTMLAttributes<HTMLButtonElement> & Record<string, unknown>;
+  arrows: ScrollArrows;
+  inset: ScrollArrowInset;
+  buttonProps?: Record<string, unknown>;
   onClick: () => void;
-}> = ({ vertical, direction, show, onClick, buttonProps }) => {
-  const icon = vertical
-    ? direction === "prev"
-      ? <ChevronUp strokeWidth={1.5} size={20}/>
-      : <ChevronDown strokeWidth={1.5} size={20}/>
-    : direction === "prev"
-    ? <ChevronLeft strokeWidth={1.5} size={20}/>
-    : <ChevronRight strokeWidth={1.5} size={20}/>;
+};
+
+const ARROW_ICONS = {
+  horizontal: { prev: ChevronLeft, next: ChevronRight },
+  vertical: { prev: ChevronUp, next: ChevronDown },
+};
+
+const ARROW_LABELS = {
+  horizontal: { prev: "Scroll left", next: "Scroll right" },
+  vertical: { prev: "Scroll up", next: "Scroll down" },
+};
+
+// One wrapper per side: it spans the strip's cross axis and its padding sets
+// the button's distance from the edge. It lets presses through to the items.
+const Arrow: React.FC<ArrowProps> = ({
+  vertical,
+  direction,
+  show,
+  arrows,
+  inset,
+  buttonProps,
+  onClick,
+}) => {
+  const axis = vertical ? "vertical" : "horizontal";
+  const Icon = ARROW_ICONS[axis][direction];
+  const side = vertical
+    ? direction === "prev" ? "top" : "bottom"
+    : direction === "prev" ? "left" : "right";
 
   return (
-    <Button
-    data-over-color="neutral"
-    data-ink-color="neutral"
-      data-contain="visible"
-      micro
-data-backdrop="10"
-      className={classNames("slide-button", direction, { show })}
-      icon={icon}
-       {...buttonProps}
-      onClick={onClick}
-    />
+    <group
+      data-position="absolute"
+      // Above items that set their own z-index, such as selection indicators
+      data-index="6"
+      {...{ [`data-${side}`]: "0", [`data-space-${side}`]: inset }}
+      data-width={vertical ? undefined : "auto"}
+      data-height={vertical ? "auto" : "fit"}
+      data-align="center"
+      data-justify="center"
+      data-pointer-event="none"
+      // Touch-first devices scroll by swiping
+      data-adaptive={arrows === "auto" ? "pointer" : undefined}
+      // Slides out toward its own edge
+      data-appear={show ? "true" : "false"}
+      data-appear-type="slide-10"
+      data-animation-from={side}
+    >
+      <Ripple>
+        <group
+          data-over-color="neutral"
+          data-ink-color="neutral"
+          data-backdrop="10"
+          data-interactive=""
+          data-cursor="pointer"
+          data-pointer-event="initial"
+          data-length="30"
+          data-height="30"
+          data-radius="full"
+          data-align="center"
+          data-justify="center"
+          data-contain=""
+          role="button"
+          tabIndex={0}
+          aria-label={ARROW_LABELS[axis][direction]}
+          {...buttonProps}
+          onClick={onClick}
+          onKeyDown={(e: React.KeyboardEvent) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onClick();
+            }
+          }}
+        >
+          <icon>
+            <Icon strokeWidth={1.5} size={20} />
+          </icon>
+        </group>
+      </Ripple>
+    </group>
   );
 };
 
-
 const Scroll: React.FC<{
-  children: React.ReactNode; // Updated from React.ReactChild to React.ReactNode
+  children: React.ReactNode;
   className?: string;
   vertical?: boolean;
   wheelEnabled?: boolean;
-  buttonProps?: React.HTMLAttributes<HTMLButtonElement> & Record<string, unknown>;
-}> = ({ children, className, vertical, wheelEnabled = false, buttonProps  }) => {
+  /** "auto" hides the arrows on touch-first devices, which swipe instead. */
+  arrows?: ScrollArrows;
+  /** The arrows' distance from the strip's edges, in px. */
+  arrowInset?: ScrollArrowInset;
+  /** Extra attributes for both arrow buttons: color, radius and so on. */
+  buttonProps?: Record<string, unknown>;
+}> = ({
+  children,
+  className,
+  vertical,
+  wheelEnabled = false,
+  arrows = "auto",
+  arrowInset = "10",
+  buttonProps,
+}) => {
   const [{ showLB, showRB }, setShowButtons] = useState<{
     showB: boolean;
     showLB: boolean;
@@ -367,6 +441,7 @@ const Scroll: React.FC<{
         left: showLB,
         right: showRB,
       })}
+      data-position="relative"
     >
       <div
         ref={ref}
@@ -376,20 +451,19 @@ const Scroll: React.FC<{
       >
         {children}
       </div>
-      <ButtonTemplate
-        vertical={vertical ?? false}
-        direction="prev"
-        show={showLB}
-buttonProps={buttonProps}
-        onClick={() => scrollHandler(false)}
-      />
-      <ButtonTemplate
-        vertical={vertical ?? false}
-        direction="next"
-        show={showRB}
-buttonProps={buttonProps}
-        onClick={() => scrollHandler(true)}
-      />
+      {arrows !== "none" &&
+        (["prev", "next"] as const).map((direction) => (
+          <Arrow
+            key={direction}
+            vertical={vertical ?? false}
+            direction={direction}
+            show={direction === "prev" ? showLB : showRB}
+            arrows={arrows}
+            inset={arrowInset}
+            buttonProps={buttonProps}
+            onClick={() => scrollHandler(direction === "next")}
+          />
+        ))}
     </div>
   );
 };

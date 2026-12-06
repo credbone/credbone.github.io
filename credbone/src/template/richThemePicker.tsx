@@ -83,9 +83,10 @@ const RichThemePicker: React.FC<RichThemePickerProps> = ({
 
   const renderPrimaryPicker = (props: React.HTMLAttributes<HTMLDivElement>) => {
     return (
-      <group data-scroll-mask="false" data-snap-button="15" data-width="auto">
+      <group data-scroll-mask="false" data-width="auto">
         <Scroll
           wheelEnabled={true}
+          arrowInset="15"
           // buttonProps={{ "data-background": "text", "data-backdrop": "0","data-color":"main-background" }}
         >
           <group
@@ -176,8 +177,8 @@ const RichThemePicker: React.FC<RichThemePickerProps> = ({
 
   const renderSecondaryPicker = () => {
     return (
-      <group data-scroll-mask="false" data-snap-button="15" data-width="auto">
-        <Scroll wheelEnabled={true}>
+      <group data-scroll-mask="false" data-width="auto">
+        <Scroll wheelEnabled={true} arrowInset="15">
           <group
             data-position="left"
             data-wrap="no"
