@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
+import { isIOS } from "react-device-detect";
+import { useIosRangeDrag } from "./useIosRangeDrag";
 
 interface SliderProps {
   start: number;
@@ -80,6 +82,27 @@ const handleDragEnd = () => {
   };
 }, []);
 
+  // iOS only: the hook owns all touch on the slider (the input's pointer
+  // events are off there), so swipes and taps work anywhere on it
+  const rootRef = useRef<HTMLElement>(null);
+  useIosRangeDrag(rootRef, inputRef, {
+    start,
+    end,
+    step,
+    value,
+    thumbWidth: handlerWidth,
+    disabled,
+    onValueChange,
+    onDragStart: () => {
+      setIsDragging(true);
+      onDragStart?.();
+    },
+    onDragEnd: () => {
+      setIsDragging(false);
+      onDragEnd?.();
+    },
+  });
+
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = Number(event.target.value);
     onValueChange(newValue);
@@ -113,6 +136,8 @@ const handleDragEnd = () => {
 
   return (
     <group
+      ref={rootRef}
+      data-touch-action={isIOS ? "pan-y" : undefined}
       data-name="range-slider"
       data-wrap="no"
       data-contain=""
@@ -128,6 +153,7 @@ const handleDragEnd = () => {
         onChange={handleChange}
         disabled={disabled}
         aria-valuetext={label}
+        data-pointer-event={isIOS ? "none" : undefined}
         data-height="fit"
         step={step}
         style={inputStyle}

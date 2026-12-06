@@ -5,6 +5,7 @@ How the range slider works in `components/inputs/slider.tsx` (`CustomSlider`) an
 ## Files
 
 - **`inputs/slider.tsx`:** `CustomSlider`, the slider itself.
+- **`inputs/useIosRangeDrag.ts`:** iOS-only touch handling, used by `CustomSlider` (see How it works, 6).
 - **`inputs/TickComponent.tsx`:** a row of tick marks. It's a separate scale you place next to a slider; nothing connects the two.
 - **`styles/controls/inputs.css`** (the `range-slider` block): hides the native input and positions the tracks.
 - **`template/RangeSlider.tsx`:** the demo page.
@@ -58,6 +59,11 @@ It's fully controlled: it keeps no value of its own and renders whatever `value`
 3. **Positioning.** Both the handle and the track wrapper use `left: calc(p% - handlerWidth * p)`, where `p` is the value as a fraction of the range. That's the same formula the browser uses for its own thumb, so the handle stays under the invisible thumb from edge to edge.
 4. **Motion.** While not dragging, the handle and tracks carry `data-duration="2.25"` (0.225s) with `data-transition-prop="position"`, so a click on the track glides. While dragging the duration is removed, so the handle follows the pointer exactly. `isDragging` is set from `mousedown`/`touchstart` and `mouseup`/`touchend` listeners on the input.
 5. **Pressed feedback.** `:active` on the slider nudges the handle text down 1px.
+6. **iOS touch (`useIosRangeDrag`).** iOS Safari only drags a native range from its thumb, so a swipe that starts anywhere else scrolls the page instead, and a touch on the thumb blocks page scrolling even when the handle is invisible (ConfigSlider). `touch-action: pan-y` alone doesn't fix either. So on iOS only (`isIOS` from `react-device-detect`, which also covers iPads that report as a Mac) the input gets `data-pointer-event="none"`, the slider's root gets `data-touch-action="pan-y"`, and the hook owns all touch, listening on the root. The input stays for keyboard and VoiceOver. Every other platform gets no listeners and stays fully native, including rotated or transformed sliders.
+   - **Direction lock:** the first 8px of travel decide. Mostly vertical: the touch is left to the browser and the page scrolls (natively, through `pan-y`). Mostly sideways: the hook takes the drag; `touchmove` is registered with `passive: false` so diagonal drift can't scroll the page mid-drag.
+   - **Absolute position, like Android Chrome:** once the swipe locks, the value jumps to the touch point and then follows the finger, with the thumb center under it: `start + (x − box left − thumb/2) / (box width − thumb) × (end − start)`. On touch the handle is decoration: a swipe that starts on it behaves the same as one on the track (no kept offset). The value is snapped to `step` (native default `1`) and clamped. The box is the input's `getBoundingClientRect` at touch start (with `fillProps` the input is wider than the root, and the same formula stays correct) and the thumb width is scaled to match, so a scaled slider still maps correctly.
+   - **Tap:** a touch that moves less than 8px sets the value at the tap point on release, with the same formula. Start, change and end happen together, so the handle glides there.
+   - **Drag state:** the input gets no touches on iOS, so its own `touchstart`/`touchend` listeners never fire there. The hook calls the slider's drag start and end instead (on lock and release, or around a tap), which set `isDragging` and call `onDragStart` / `onDragEnd` with the latest props. `touchcancel` ends the drag too, so on iOS known issues 2 and 3 don't apply.
 
 ## TickComponent
 
@@ -100,6 +106,8 @@ To line ticks up with a slider, inset the tick row by half the handle width so t
 6. **Accessibility:** no visible focus state (the input is invisible and the handle doesn't react to focus), no way to pass `aria-label`, and no `aria-valuetext`, so screen readers don't hear `unit`.
 7. **Division by zero.** `start === end` gives `NaN` as the position.
 8. **Legacy styling.** The CSS targets `[data-name="range-slider…"]` selectors, which the house rules don't allow for new code. The block also declares `position` twice, and has commented-out rules and an empty `@media` block. The `edgeGap` comment mentions a `Math.abs` the code doesn't use.
+
+9. **iOS touch is horizontal only.** `useIosRangeDrag` reads only the finger's horizontal position, and the native input gets no touches on iOS. So on iOS a rotated slider can't be dragged along its length (a swipe along a 90° slider scrolls the page), and taps and drags on any rotated slider land on the wrong value. Keyboard still works. Confirmed working on iOS 2026-12-06 (swipe, tap, vertical scroll over ConfigSlider).
 
 A likely fix for 1, 2 and 3 together: switch to pointer events with pointer capture (or listen for release on `window`), keep the callbacks in refs, and size the thumb from `handlerWidth` through a CSS variable set on the slider.
 
