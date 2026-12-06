@@ -106,6 +106,29 @@ const RegularNavItems: React.FC = () => {
     updateScrollIndicator();
   }, [selectedItem3Key, updateScrollIndicator]);
 
+  // Center the selected item in the scroll strip
+  const isFirstScrollRender = useRef(true);
+  useEffect(() => {
+    const container = scrollInnerRef.current;
+    const selected = container?.querySelector<HTMLElement>(
+      '[data-selected="true"]',
+    );
+    if (!container || !selected) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const selectedRect = selected.getBoundingClientRect();
+    const offset =
+      selectedRect.left -
+      containerRect.left -
+      (containerRect.width - selectedRect.width) / 2;
+
+    container.scrollBy({
+      left: offset,
+      behavior: isFirstScrollRender.current ? "auto" : "smooth",
+    });
+    isFirstScrollRender.current = false;
+  }, [selectedItem3Key]);
+
   // Fire on resize
   useEffect(() => {
     const ro = new ResizeObserver(() => {

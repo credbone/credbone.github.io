@@ -411,7 +411,7 @@ const Dashboard: React.FC = () => {
         onSortEnd={handleSortEnd}
         data-type="grid"
         data-grid-template="140/120"
-        data-gap="10"
+        data-gap="15"
         //  data-max-length="800"
       >
         {/* 

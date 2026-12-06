@@ -19,7 +19,7 @@ const SimplePopover = (
     data-length="200"
     data-space="20"
   >
-    <text data-weight="700" data-font-type="hero" data-text-size="large">
+    <text data-weight="700" data-font-type="hero" data-text-size="medium">
       Popover
     </text>
     <text data-wrap="wrap" data-line="1.3">
@@ -47,7 +47,7 @@ const SemiSimplePopover = ({
         data-weight="700"
         data-ellipsis=""
         data-font-type="hero"
-        data-text-size="large"
+        data-text-size="medium"
         data-wrap="preline"
         data-line="1"
       >
@@ -322,7 +322,7 @@ const TooltipPopover: React.FC = () => {
                         //   data-color="main"
                         data-ellipsis=""
                         data-font-type="hero"
-                        data-text-size="large"
+                        data-text-size="medium"
                         data-wrap="preline"
                         data-line="1"
                       >

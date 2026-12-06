@@ -79,6 +79,7 @@ const Divider: React.FC = () => {
             data-height="40"
             data-length="40"
             data-weight="700"
+            data-font-feature="tnum"
           >
             <text>1</text>
           </group>
@@ -121,6 +122,7 @@ const Divider: React.FC = () => {
             data-height="40"
             data-length="40"
             data-weight="700"
+             data-font-feature="tnum"
           >
             <text>1</text>
           </group>
@@ -143,7 +145,9 @@ const Divider: React.FC = () => {
         </group>
       </group>
 
-      <group data-gap="20" data-space="50">
+ 
+
+      <group data-gap="30" data-space="50">
         <group
           data-radius="30"
           data-justify="center"
@@ -154,11 +158,12 @@ const Divider: React.FC = () => {
           data-height="40"
           data-length="40"
           data-weight="700"
+           data-font-feature="tnum"
         >
           <text>1</text>
         </group>
 
-        {/* <separator data-vertical="" data-height=""></separator> */}
+        <separator data-vertical="" data-height=""></separator>
 
         <group data-direction="column" data-width="auto" data-gap="5">
           <text data-weight="700" data-font-type="hero" data-text-size="medium">Divider</text>
@@ -574,7 +579,7 @@ const Divider: React.FC = () => {
         </group>
       </group>
 
-      <group data-gap="20" data-space="50">
+      <group data-gap="30" data-space="50">
         <group
           data-radius="40"
           data-justify="center"
@@ -589,7 +594,7 @@ const Divider: React.FC = () => {
           <text>2</text>
         </group>
 
-        {/* <separator data-vertical="" data-height=""></separator> */}
+        <separator data-vertical="" data-height=""></separator>
 
         <group data-direction="column" data-width="auto" data-gap="5">
           <text data-weight="700" data-font-type="hero" data-text-size="medium">Vertical Divider</text>
