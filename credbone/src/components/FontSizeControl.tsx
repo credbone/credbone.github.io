@@ -21,7 +21,7 @@ function FontSizeControl() {
             data-wrap="no"
             data-align="center"
             data-gap="10"
-            data-height="30"
+            data-height="36"
             data-position="absolute"
             data-left="0"
           >
@@ -35,7 +35,7 @@ function FontSizeControl() {
           </group>
 
           <CustomSlider
-            handlerWidth={50}
+            handlerWidth={60}
             start={13}
             end={15}
             step={1}

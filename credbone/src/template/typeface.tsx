@@ -210,7 +210,7 @@ trackRightProps={{"data-opacity":"10"}}
       
 
 
-        <group data-radius="30"  data-border="" data-contain="">
+        <group data-radius="35"  data-border="" data-contain="">
           {initialFontData.map((font, index) => (
             <group
               key={index}
@@ -248,7 +248,7 @@ trackRightProps={{"data-opacity":"10"}}
       </group>
 
       <group
-       
+       data-gap="10"
         //data-contain=""
       >
         {/* <StuckReporter>

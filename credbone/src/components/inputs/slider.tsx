@@ -34,7 +34,7 @@ const CustomSlider: React.FC<SliderProps> = ({
   step,
   value,
   onValueChange,
-  handlerWidth = 60,
+  handlerWidth = 70,
   edgeGap = 0,
   unit,
   label,
@@ -235,7 +235,7 @@ const handleDragEnd = () => {
         data-name="range-slider-handle"
         data-background="text"
         data-color="main-background"
-        data-height="30"
+        data-height="36"
         data-length={handlerWidth}
         data-align="center"
         data-justify="center"

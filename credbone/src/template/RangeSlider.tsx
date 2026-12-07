@@ -52,12 +52,12 @@ const RangeSlider: React.FC = () => {
             data-background="main-background"
             data-contain=""
             data-align="start"
-            data-space="40"
+            data-space="20"
             data-gap="20"
             data-backdrop="20-adaptive"
           >
-            <group data-length="300" data-gap="30">
-              <group>
+            <group data-length="360" >
+              <group data-space="15">
                 <text data-wrap="wrap"  data-line="1.5">
                   By default, the slider is configured to fit the available
                   space, use a neutral palette, and display the current value on
@@ -68,8 +68,11 @@ const RangeSlider: React.FC = () => {
               <group>
                 <group>
                   <CustomSlider
+                  edgeGap={30}
                     start={0}
                     end={100}
+                    trackLeftProps={{"data-height":"1"}}
+                    trackRightProps={{"data-height":"1", "data-opacity":"20"}}
                     value={sliderValue}
                     onValueChange={(value) => setSliderValue(value)}
                   />
@@ -85,9 +88,11 @@ const RangeSlider: React.FC = () => {
           //  data-length="400"
           data-background="adaptive-gray"
           data-radius="40"
-          data-space="30"
-          data-gap="30"
+          data-space="20"
+          data-gap="5"
         >
+<group    data-space="15"  data-gap="30">
+
           <group data-direction="column" data-gap="30">
             <group data-text-size="64" data-weight="300">
               <text data-line="1">{sliderValue_2}</text>
@@ -115,9 +120,17 @@ const RangeSlider: React.FC = () => {
               <text>18</text>
               <text>26</text>
             </group>
+
+          </group>
+
+</group>
+
+
+
             <CustomSlider
               start={10}
               end={26}
+              edgeGap={30}
               value={sliderValue_2}
               onValueChange={(value) => setSliderValue_2(value)}
               handlerProps={{
@@ -127,20 +140,23 @@ const RangeSlider: React.FC = () => {
               trackLeftProps={{ "data-background": "main" }}
               trackRightProps={{ "data-opacity": "10" }}
             />
-          </group>
+
+
         </group>
 
         <group
-          data-space="30"
+          data-space="20"
           data-background="context"
           data-radius="40"
-          data-gap="30"
+          data-gap="15"
           data-theme="dark"
           data-direction="column"
           //   data-length="400"
           data-justify="end"
         >
-          <text
+
+<group data-space="15">
+            <text
             data-wrap="wrap"
             data-max-length="200"
             
@@ -148,11 +164,13 @@ const RangeSlider: React.FC = () => {
           >
             Adapts to various environments and backgrounds
           </text>
+</group>
 
           <group data-gap="15">
             <CustomSlider
               start={0}
               end={120}
+              edgeGap={30}
               value={sliderValue_3}
               onValueChange={(value) => setSliderValue_3(value)}
               trackRightProps={{ "data-opacity": "30" }}
@@ -187,7 +205,7 @@ const RangeSlider: React.FC = () => {
               data-gap="15"
               data-radius="30"
               data-position="bottom"
-              data-space="30"
+              data-space="20"
             >
               {/* <group data-direction="column"  >
 
@@ -206,6 +224,7 @@ Custom handle using different properties
 
               <CustomSlider
                 start={0}
+                edgeGap={30}
                 end={360}
                 step={5}
                 value={GaugeValue}

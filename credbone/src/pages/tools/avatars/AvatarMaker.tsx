@@ -686,12 +686,13 @@ const AvatarMaker: React.FC = () => {
                   <CustomSlider
                     showvalue={false}
                     handlerWidth={50}
+                    
                     // edgeGap={30}
                     start={220}
                     end={310}
                     value={tempRadius}
                     onValueChange={handleRadiusChange}
-                    handlerProps={{ "data-animation-name": "slider-smooth" }}
+                    handlerProps={{ "data-animation-name": "slider-smooth","data-height":"30" }}
                     trackLeftProps={{
                       "data-margin-right": "0",
                       "data-height": "1",

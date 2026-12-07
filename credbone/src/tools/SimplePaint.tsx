@@ -1072,14 +1072,14 @@ const SimplePaint: React.FC<SimplePaintProps> = ({ onExit }) => {
             open={isBrushOpen}
             onOpenChange={setIsBrushOpen}
             data-space="0"
-            data-radius="30"
+            data-radius="50"
             content={sizeSlider}
           >
             <group data-width="auto">
               <Ripple>
                 <group
                   data-cursor="pointer"
-                  data-radius="30"
+                  data-radius="50"
                   data-ink-color="neutral"
                   data-over-color="neutral"
                   data-background="adaptive-gray"
@@ -1197,7 +1197,7 @@ const SimplePaint: React.FC<SimplePaintProps> = ({ onExit }) => {
             open={isSizeOpen}
             onOpenChange={setIsSizeOpen}
             data-space="0"
-            data-radius="30"
+            data-radius="50"
             content={sizeSlider}
           >
             <group data-width="auto">
