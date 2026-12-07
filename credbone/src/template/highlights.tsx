@@ -83,7 +83,8 @@ const Highlights: React.FC = () => {
         data-radius="50"
         data-contain=""
         data-justify="center"
-        data-directino="column"
+        data-direction="column"
+        data-align="center"
       >
         <picture
           data-mask="bottom"
@@ -133,7 +134,7 @@ const Highlights: React.FC = () => {
               data-font-type="hero"
               data-line="1"
               data-text-size="medium"
-              data-max-length="800"
+              
             >
               Browse on <br></br>Mobile
             </text>
@@ -205,6 +206,7 @@ const Highlights: React.FC = () => {
         </group>
         <group data-height="110" data-pointer-event="none"></group>
         <Glass
+      //  data-max-length="160"
          data-position="bottom"
           data-pointer-event="none"
           lightAngle={-40}
@@ -240,7 +242,7 @@ const Highlights: React.FC = () => {
                 data-font-type="hero"
                 data-line="1"
                 data-text-size="medium"
-                data-max-length="800"
+                
               >
                 Meet the <br></br>Avatars
               </text>
@@ -317,7 +319,7 @@ const Highlights: React.FC = () => {
           data-background="grey-light"
           data-top="0"
           data-left="0"
-          data-object-position="right"
+        //  data-object-position="right"
           data-transition-prop="transform"
         >
           <img src={sampleImage_2}  alt="" />
@@ -346,7 +348,7 @@ const Highlights: React.FC = () => {
               data-font-type="hero"
               data-line="1"
               data-text-size="medium"
-              data-max-length="800"
+              
             >
               Demos & <br></br>Samples
             </text>
@@ -611,7 +613,7 @@ const Highlights: React.FC = () => {
                 data-font-type="hero"
                 data-line="1"
                 data-text-size="medium"
-                data-max-length="800"
+                
               >
                 Pattern
                 <br /> Maker

@@ -21,7 +21,7 @@ function FontSizeControl() {
             data-wrap="no"
             data-align="center"
             data-gap="10"
-            data-height="36"
+            data-height="30"
             data-position="absolute"
             data-left="0"
           >
@@ -35,7 +35,7 @@ function FontSizeControl() {
           </group>
 
           <CustomSlider
-            handlerWidth={60}
+            handlerWidth={50}
             start={13}
             end={15}
             step={1}
@@ -44,6 +44,7 @@ function FontSizeControl() {
             onValueChange={(value) => setFontSize(value)}
             trackLeftProps={{ "data-opacity": "0" }}
             trackRightProps={{ "data-opacity": "0" }}
+            handlerProps={{"data-height":"30"}}
           />
         </group>
       </group>
