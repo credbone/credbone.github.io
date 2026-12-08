@@ -111,7 +111,7 @@ const ShowPopover = (
       data-background="text"
       data-color="main-background"
     >
-      <text data-weight="700">Show Popover</text>
+      <text data-weight="600">Show Popover</text>
     </group>
   </Popover>
 );

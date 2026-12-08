@@ -26,7 +26,7 @@ const Landing: React.FC = () => {
         {(isSticky) => (
           <group
             data-direction="column"
-            data-space-horizontal={isSticky ? "" : "30"}
+            data-space-horizontal={isSticky ? "15" : "30"}
             data-transition-prop="padding"
             data-duration=".125"
             data-sticky="top"

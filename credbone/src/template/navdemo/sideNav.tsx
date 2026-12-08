@@ -36,7 +36,7 @@ const SideNav = () => {
         ref={navRef}
         data-placement="right"
         //  data-float={isNavOpen ? "15" : "20"}
-        data-radius={isNavOpen ? "25" : "15"}
+        data-radius={isNavOpen ? "30" : "20"}
         
         //   data-length={isNavOpen ? "500" : "80"}
         data-shrink="no"
@@ -154,7 +154,7 @@ const SideNav = () => {
                 data-adaptive="open-state"
                 data-contain=""data-align="center"
               >
-                <text data-ellipsis="" data-text-size="large" data-font-type="hero">
+                <text data-ellipsis="" data-text-size="medium" data-font-type="hero">
                 Charlote Thompson
                 </text>
 

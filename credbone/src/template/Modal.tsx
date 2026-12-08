@@ -356,7 +356,7 @@ const Modal: React.FC = () => {
                 data-color="main-background"
                 onClick={openConfigModal}
               >
-                <text data-ellipsis="">Open Configs</text>
+                <text data-ellipsis="" data-weight="600">Open Configs</text>
               </group>
             </group>
           </group>

@@ -60,7 +60,7 @@ const TemplatePageHeader: React.FC<HeaderProps> = ({
           data-weight="700"
           data-text-size="x-large"
           data-wrap="wrap"
-          data-ellipsis=""
+      //    data-ellipsis=""
           data-font-type="hero"
         >
           {title}

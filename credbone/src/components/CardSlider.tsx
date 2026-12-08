@@ -220,7 +220,7 @@ const CardSlider: React.FC<CardSliderProps> = ({
     <group data-direction="column" data-align="center" data-gap="15">
       <group
         ref={viewport}
-        data-contain=""
+       // data-contain=""
         // Horizontal moves stay with the swipe; vertical ones scroll the page
         data-touch-action="pan-y"
         onTouchStart={onTouchStart}

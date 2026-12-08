@@ -144,7 +144,7 @@ const Layout: React.FC = () => {
                       >
                         <text>Guides</text>
                         <separator data-vertical="" data-height="20"></separator>
-                        <text>
+                        <text data-weight="600">
                           {isshowoverlay ? "Shown" : "Hidden"}
                         </text>
                       </group>
