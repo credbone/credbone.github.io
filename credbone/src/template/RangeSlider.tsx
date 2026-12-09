@@ -199,6 +199,11 @@ const RangeSlider: React.FC = () => {
               max={360}
               size={0}
               strokecolor="adaptive-gray"
+              labelDuration={450}
+              ringDuration={350}
+              arcDuration={450}
+              arcDelay={0}
+              easing="cubic-bezier(.2,.8,.2,1)"
             />
 
             <group
