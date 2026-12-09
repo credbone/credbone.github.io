@@ -1,12 +1,151 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Ripple from "../components/Ripple";
 
-import {
-  SvgTimerDigits,
-  SvgTimerHand,
-  SvgTimerIndex,
-} from "../components/icon/svgRes";
+import { SvgTimerHand } from "../components/icon/svgRes";
 import Popover from "../components/popover";
+
+// Dial, in viewBox units (0 0 320 320, center 160,160).
+// Lines use round caps, so each one is shortened by half its width to keep the drawn ends on the radii.
+const CENTER = 160;
+const MAJOR_STEP = 30; // degrees
+const MINOR_STEP = 5; // degrees
+const MAJOR = { inner: 143, outer: 160, width: 2 };
+const MINOR = { inner: 150, outer: 160, width: 1 };
+const DIGIT_STEP = 60; // degrees, one label per 10 seconds
+const DIGIT_TICK = { inner: 116, outer: 133, width: 2 };
+const DIGIT_RADIUS = 97; // distance from center to the digit's center
+const DIGIT_SIZE = 24; // viewBox units: digits scale with the dial, not with --text
+const DIGIT_DY = "0.35em"; // half of Gilroy's cap height (0.7em): centers digits on the point
+
+type TickSpec = { inner: number; outer: number; width: number };
+
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
+// 0deg is 12 o'clock, clockwise
+const point = (deg: number, radius: number) => {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return {
+    x: round(CENTER + radius * Math.cos(rad)),
+    y: round(CENTER + radius * Math.sin(rad)),
+  };
+};
+
+const tickLine = (deg: number, { inner, outer, width }: TickSpec) => {
+  const a = point(deg, inner + width / 2);
+  const b = point(deg, outer - width / 2);
+  return { x1: a.x, y1: a.y, x2: b.x, y2: b.y };
+};
+
+const MAJOR_TICKS = Array.from({ length: 360 / MAJOR_STEP }, (_, i) =>
+  tickLine(i * MAJOR_STEP, MAJOR)
+);
+
+const MINOR_TICKS = Array.from({ length: 360 / MINOR_STEP }, (_, i) => i * MINOR_STEP)
+  .filter((deg) => deg % MAJOR_STEP !== 0)
+  .map((deg) => tickLine(deg, MINOR));
+
+const DIGIT_ANGLES = Array.from({ length: 360 / DIGIT_STEP }, (_, i) => i * DIGIT_STEP);
+
+const DIGIT_TICKS = DIGIT_ANGLES.map((deg) => tickLine(deg, DIGIT_TICK));
+
+// Upright digits: 6 at the top, then 1 to 5 clockwise
+const DIGITS = DIGIT_ANGLES.map((deg, i) => ({
+  ...point(deg, DIGIT_RADIUS),
+  label: i === 0 ? 360 / DIGIT_STEP : i,
+}));
+
+// Hand: one full turn per minute in whole-degree steps
+const HAND_STEP_MS = 60000 / 360;
+
+// Static dial face: outer tick ring, then the ember digit ring. Memoized so the
+// per-frame time updates don't re-render ~80 static elements.
+const Dial = React.memo(() => (
+  <svg
+    data-position="absolute"
+    xmlns="http://www.w3.org/2000/svg"
+    width="100%"
+    height="100%"
+    viewBox="0 0 320 320"
+    fill="none"
+    strokeLinecap="round"
+  >
+    <g stroke="currentColor">
+      <g data-opacity="60" strokeWidth={MAJOR.width}>
+        {MAJOR_TICKS.map((t, i) => (
+          <line key={i} {...t} />
+        ))}
+      </g>
+      <g data-opacity="30" strokeWidth={MINOR.width}>
+        {MINOR_TICKS.map((t, i) => (
+          <line key={i} {...t} />
+        ))}
+      </g>
+    </g>
+
+    <g data-stroke="ember" strokeWidth={DIGIT_TICK.width}>
+      {DIGIT_TICKS.map((t, i) => (
+        <line key={i} {...t} />
+      ))}
+    </g>
+    <g
+      data-fill="ember"
+      fontSize={DIGIT_SIZE}
+      textAnchor="middle"
+      data-font-feature="tnum"
+    >
+      {DIGITS.map((d) => (
+        <text key={d.label} x={d.x} y={d.y} dy={DIGIT_DY}>
+          {d.label}
+        </text>
+      ))}
+    </g>
+  </svg>
+));
+
+// Minute progress: an ember band under the outer tick ring, from 12 o'clock to the hand.
+// Sits below the Dial so the ticks draw over it. Takes the hand's own stepped angle,
+// so its end always lines up with the hand, and re-renders only when that changes.
+const ARC_RADIUS = (MAJOR.inner + MAJOR.outer) / 2;
+const ARC_WIDTH = MAJOR.outer - MAJOR.inner;
+
+const MinuteArc = React.memo(({ angle }: { angle: number }) => (
+  <svg
+    data-position="absolute"
+    xmlns="http://www.w3.org/2000/svg"
+    width="100%"
+    height="100%"
+    viewBox="0 0 320 320"
+    fill="none"
+  >
+    <circle
+      cx={CENTER}
+      cy={CENTER}
+      r={ARC_RADIUS}
+      data-stroke="ember"
+      data-opacity="20"
+      strokeWidth={ARC_WIDTH}
+      pathLength={360}
+      strokeDasharray={`${angle % 360} 360`}
+      transform={`rotate(-90 ${CENTER} ${CENTER})`}
+    />
+  </svg>
+));
+
+// Split-seconds hand: a faint copy of the hand that stays where the latest lap was
+// taken while the main hand runs on, like a chronograph's rattrapante. Moves on at the
+// next lap; gone on reset. Re-renders only when the latest lap changes.
+// Disabled for now; re-enable together with its use in the dial below.
+// const SplitHand = React.memo(({ time }: { time: number }) => (
+//   <group
+//     data-position="absolute"
+//     data-height="fit"
+//     data-opacity="30"
+//     // Same stepped angle as the hand, so it starts exactly under it
+//     style={{ transform: `rotate(${Math.floor(time / HAND_STEP_MS)}deg)` }}
+//   >
+//     <SvgTimerHand />
+//   </group>
+// ));
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000);
@@ -32,17 +171,21 @@ const StopWatch: React.FC = () => {
   const startedAtRef = useRef<number | null>(null);
   const baseElapsedRef = useRef(0);
 
-  const [animationKey, setAnimationKey] = useState(0);
+  // Bumped on reset to remount the hand, which replays its "reset" bounce keyframe
+  const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => {
+    let id = 0;
+    const tick = () => {
       setElapsed(
         baseElapsedRef.current +
           (Date.now() - (startedAtRef.current ?? Date.now())),
       );
-    }, 16);
-    return () => clearInterval(id);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
   }, [running]);
 
   const handleStart = useCallback(() => {
@@ -59,15 +202,16 @@ const StopWatch: React.FC = () => {
   }, [running]);
 
   const handleReset = useCallback(() => {
-    // Freeze the hand first, then remount the animation wrapper on the next
-    // microtask so the paused state is painted before the key flip — no flicker.
     setRunning(false);
     baseElapsedRef.current = 0;
     startedAtRef.current = null;
     setElapsed(0);
     setLaps([]);
-    setTimeout(() => setAnimationKey((k) => k + 1), 0);
+    setResetKey((k) => k + 1);
   }, []);
+
+  // Cumulative, never wraps at 360: the hand always moves forward while running
+  const handAngle = Math.floor(elapsed / HAND_STEP_MS);
 
   const handleLap = useCallback(() => {
     const snapshot =
@@ -96,29 +240,21 @@ const StopWatch: React.FC = () => {
       >
         <group data-direction="column" data-space="15">
           <group data-ratio="1:1">
-            <SvgTimerIndex />
+            <MinuteArc angle={handAngle} />
+            <Dial />
+            {/* {laps.length > 0 && <SplitHand time={laps[0].time} />} */}
 
-            {/* ── Number labels ── */}
-            <SvgTimerDigits />
-
-            {/* ── Hand — original data-attribute CSS animation, play-state toggled ── */}
+            {/* ── Hand: rotation follows elapsed. The "reset" keyframe (180° to 0° with a
+                 bounce) overrides it while it plays, on mount and after each reset ── */}
             <group
+              key={resetKey}
               data-position="absolute"
               data-height="fit"
               data-animation-name="reset"
               data-animation-duration="3"
-              key={animationKey}
+              style={{ transform: `rotate(${handAngle}deg)` }}
             >
-              <group
-                data-height="fit"
-                data-animation-name="rotate"
-                data-animation-duration="60"
-                data-animation-timing="steps-360"
-                data-animation-interation="infinite"
-                data-animation-play-state={running ? "running" : "paused"}
-              >
-                <SvgTimerHand />
-              </group>
+              <SvgTimerHand />
             </group>
           </group>
         </group>

@@ -380,6 +380,7 @@
 
 [data-fill="main-background"] { fill: var(--background) }
 [data-fill="highlight"]{ fill: var(--highlight) }
+[data-fill="ember"] { fill: var(--ember) }
 
 
 [data-background="none"]{background-color:none}
