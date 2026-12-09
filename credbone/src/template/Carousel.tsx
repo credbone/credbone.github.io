@@ -343,7 +343,7 @@ const CarouselPage: React.FC = () => {
         <TemplatePageHeader
           title="3D Carousel"
           description="A looping 3D carousel that lays cards out in a row or around a cylinder. Drag, swipe or use the arrow keys, and tune the layout below."
-          version="1.1.0"
+          version="1.1.1"
           type="Component"
           descriptionProps={{ "data-length": "500" }}
         />

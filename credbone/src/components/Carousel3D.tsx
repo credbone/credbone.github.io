@@ -74,6 +74,10 @@ const MOBILE_BREAKPOINT = 600;
 const TICK_SPACING = 15; // px between ticks
 const RAIL_HALF = 120; // px, half of the rail width (data-length="240")
 const RAIL_TICKS = Math.ceil(RAIL_HALF / TICK_SPACING) + 1; // per side
+// Fixed tick slots, -RAIL_TICKS..RAIL_TICKS; the row moves, the ticks don't
+const RAIL_SLOTS = Array.from({ length: RAIL_TICKS * 2 + 1 }, (_, i) => i - RAIL_TICKS);
+// Floored: 19 × 15 is odd, and a .5 offset would put every 1px tick between pixels
+const RAIL_ROW_HALF = Math.floor((RAIL_SLOTS.length * TICK_SPACING) / 2); // px
 
 // Caption
 const CAPTION_SHIFT = 120; // px a caption travels per item step
@@ -551,20 +555,11 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
     };
   };
 
-  // Ticks around the current position; each integer step is one item, repeating forever
+  // Ticks are identical, so the row only moves by the fraction of a step and
+  // jumps back unnoticed each whole step; slot k is always item railBase + k
   const railBase = Math.round(position);
-  const railTicks = [];
-  for (let k = -RAIL_TICKS; k <= RAIL_TICKS; k++) {
-    const step = railBase + k;
-    const x = (step - position) * TICK_SPACING;
-    // Fades out toward the edges
-    const opacity = clamp(
-      (RAIL_HALF - Math.abs(x)) / (TICK_SPACING * 2),
-      0,
-      1
-    );
-    railTicks.push({ step, x, opacity, index: mod(step, count) });
-  }
+  // Whole px, so the 1px ticks stay crisp mid-motion too
+  const railShift = -RAIL_ROW_HALF - Math.round((position - railBase) * TICK_SPACING);
 
   // The two captions either side of the caption position; full at center, gone half a step out
   const captionBase = Math.floor(captionPos);
@@ -696,6 +691,7 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
           data-length="240"
           data-height="30"
           data-contain=""
+          data-mask="sides"
           data-shrink="no"
           data-touch-action="pan-y"
           data-user-select="none"
@@ -708,34 +704,38 @@ const Carousel3D: React.FC<Carousel3DProps> = ({
           onPointerCancel={endDrag}
           onClickCapture={handleClickCapture}
         >
-          {railTicks.map((tick) => (
-            <group
-              key={tick.step}
-              data-position="absolute"
-              data-left="50%"
-              data-top="0"
-              data-length="15"
-              data-height="30"
-              data-align="center"
-              data-justify="center"
-              data-cursor="pointer"
-              aria-label={items[tick.index].title || `Item ${tick.index + 1}`}
-              style={{
-                transform: `translateX(${tick.x - TICK_SPACING / 2}px)`,
-                opacity: tick.opacity,
-                visibility: tick.opacity > 0 ? "visible" : "hidden",
-              }}
-              onClick={() => animateTo(tick.step)}
-            >
-              <group
-                data-length="1"
-                data-height="10"
-              //  data-radius="full"
-                data-background="text"
-                data-opacity="30"
-              ></group>
-            </group>
-          ))}
+          <group
+            data-position="absolute"
+            data-left="50%"
+            data-top="0"
+            data-width="max-content"
+            data-wrap="no"
+            style={{ transform: `translateX(${railShift}px)` }}
+          >
+            {RAIL_SLOTS.map((k) => {
+              const index = mod(railBase + k, count);
+              return (
+                <group
+                  key={k}
+                  data-length="15"
+                  data-height="30"
+                  data-shrink="no"
+                  data-align="center"
+                  data-justify="center"
+                  data-cursor="pointer"
+                  aria-label={items[index].title || `Item ${index + 1}`}
+                  onClick={() => animateTo(railBase + k)}
+                >
+                  <group
+                    data-length="1"
+                    data-height="10"
+                    data-background="text"
+                    data-opacity="30"
+                  ></group>
+                </group>
+              );
+            })}
+          </group>
         </group>
         )}
 

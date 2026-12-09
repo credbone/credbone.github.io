@@ -88,6 +88,7 @@ Example: 7 cards of 260px with gap 30 → R ≈ 300px on a full ring, ≈ 655px 
 - **Fade and wrap:** within `sideCount` a card loses `fade` per step. Past it, it fades to 0 over half a step and gets `visibility: hidden`, so it's invisible before it wraps.
 - **Stacking:** `zIndex = 100 - distance * 10`.
 - **Caption:** follows `position` with a lag (30% of the gap per frame), so it moves with the cards but trails slightly. It shifts 120px per step and is fully gone half a step out.
+- **Rail:** 19 fixed tick slots (keyed by slot, never remounted) in one row. Only the row moves: it shifts by the fraction of a step and jumps back each whole step, which is invisible because the ticks are identical. Slot `k` stands for item `round(position) + k`. The edge fade is a static `data-mask="sides"` on the rail (50px each side, symmetric so no RTL rule), so the ticks carry no per-frame opacity.
 - **Reduced motion:** with `prefers-reduced-motion` (read on mount, then followed), there's no intro, snaps jump, the caption doesn't lag, and cards only translate on X (no depth or tilt).
 
 ## Input
@@ -111,7 +112,7 @@ Example: 7 cards of 260px with gap 30 → R ≈ 300px on a full ring, ≈ 655px 
 
 ## Known issues
 
-1. **Empty `items` crashes.** With `count = 0`, `mod` divides by zero and `items[tick.index].title` throws in the rail.
+1. **Empty `items` crashes.** With `count = 0`, `mod` divides by zero and `items[index].title` throws in the rail.
 2. ~~**`initialIndex` is mount-only.**~~ Use the controlled `index` prop to follow outside selection changes (Base Colors does). Cards still relies on `initialIndex`.
 3. **`onChange` fires on no-op snaps.** Clicking the current tick, or a tap that finishes an interrupted snap, calls it with the index that's already centered. Cards guards against it; other callers have to as well. (The intro is silent, so it doesn't add to this.)
 4. **`cardWidth` and `perspective` are only as good as the CSS.** They go straight into `data-length` / `data-perspective`, and `control.css` only defines `data-perspective` 300, 500, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000 and 5000. Any other value silently does nothing.
@@ -122,4 +123,4 @@ Example: 7 cards of 260px with gap 30 → R ≈ 300px on a full ring, ≈ 655px 
 9. **Accessibility:** the stage has `aria-roledescription="carousel"` but no `aria-label`. Ticks have labels but no role and aren't focusable. Side cards are `aria-hidden` yet clickable. Arrow keys also move the carousel while a button inside the active card has focus.
 10. **Small rings look odd.** A cylinder with 3 or fewer items is a triangle or a pair of cards; with few items and `arc: 360`, only the front card and its neighbours face forward, the rest are turned away and hidden.
 11. **Cylinder assumes equal card widths.** The radius comes from the first card's width only.
-12. **Leftover code:** commented-out `data-contain` on the stage and caption, a commented `data-radius` on the ticks, and stray blank lines in the stage props.
+12. **Leftover code:** commented-out `data-contain` on the stage and caption, and stray blank lines in the stage props.

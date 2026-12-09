@@ -353,6 +353,7 @@
 [data-stroke="main-light"] { stroke: var(--main-color-light) }
 [data-stroke="main-alpha-50"] { stroke: var(--main-color-alpha-50) }
 [data-stroke="secondary"] { stroke: var(--secondary-color) }
+[data-stroke="ember"] { stroke: var(--ember) }
 
 [data-stroke="adaptive-gray"]
 {
