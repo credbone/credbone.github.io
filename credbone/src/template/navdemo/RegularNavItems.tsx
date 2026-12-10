@@ -4,8 +4,6 @@ import Ripple from "../../components/Ripple";
 
 import Scroll from "../../components/scroll";
 
-import Tabstrip from "../../components/tabstrip";
-import Tab from "../../components/tabstrip/tab";
 import {
   Bird,
   Feather,
@@ -45,6 +43,9 @@ const RegularNavItems: React.FC = () => {
   const [selectedItemKey, setSelectedItemKey] = useState<number | null>(1);
   const [selectedItem2Key, setSelectedItem2Key] = useState<number | null>(3);
   const [selectedItem3Key, setSelectedItem3Key] = useState<number | null>(2);
+  const [activeTab, setActiveTab] = useState(tabsData[0].index);
+  const activeTabData =
+    tabsData.find((tab) => tab.index === activeTab) ?? tabsData[0];
 
   const [indicatorStyle, setIndicatorStyle] = useState({
     left: 0,
@@ -463,9 +464,15 @@ const RegularNavItems: React.FC = () => {
                   data-name="horizontal-indicator"
                   data-position="absolute"
                   data-height="2"
-                  data-background="main"
+                 
                   data-bottom="0"
-                ></group>
+                  data-space-horizontal="15"
+                >
+                  <group
+                   data-height="2"
+                    data-background="main"
+                  ></group>
+                </group>
               </group>
             </Scroll>
           </group>
@@ -491,46 +498,100 @@ const RegularNavItems: React.FC = () => {
           </text>
         </group>
 
-        <group>
-          <Tabstrip
-            bottom
-            selectedIndex={0}
-            tabStripProps={{ "data-contain": "visible" }}
-            tabStripContentProps={{
-              "data-space": "30",
-              "data-background": "context",
-              "data-border": "",
-              "data-radius-top": "20",
-            }}
+        <group data-direction="column">
+          <group
+            data-space="40"
+            data-background="context"
+            data-border=""
+            data-radius-top="30"
+            data-contain=""
           >
-            {tabsData.map((tab) => (
-              <Tab key={tab.index} title={tab.title}>
-                <group data-wrap="no" data-gap="30" data-align="center">
-                  <group data-width="auto">
-                    <text data-text-size="48" data-weight="700">
-                      {tab.index}
-                    </text>
-                  </group>
+            <group
+              key={activeTabData.index}
+              data-wrap="no"
+              data-gap="40"
+              data-align="center"
+
+            >
+              <group data-width="auto" 
+              
+                            data-animation-name="appear-bottom"
+              data-fill-mode="backwards"
+              data-animation-duration="2"
+              
+              >
+                <text data-text-size="36" data-weight="300">
+                  {activeTabData.index}
+                </text>
+              </group>
+              <separator data-vertical=""
+              
+                            data-animation-name="appear-bottom"
+              data-fill-mode="backwards"
+              data-animation-duration="2"
+
+              ></separator>
+              <group data-direction="column" data-width="auto" data-contain=""
+              
+                            data-animation-name="appear-bottom"
+              data-fill-mode="backwards"
+              data-animation-duration="3"
+              
+              >
+                <text
+                  data-font-type="hero"
+                  data-text-size="medium"
+                  data-ellipsis=""
+                >
+                  {activeTabData.title}
+                </text>
+                
+                <text data-ellipsis="" data-light="">
+                  Bottom Aligned Navigation
+                </text>
+              </group>
+            </group>
+          </group>
+
+          <group data-background="main" data-height="2"></group>
+
+          <group
+            role="tablist"
+            data-space-horizontal="20"
+            data-wrap="no"
+            data-scroll=""
+            data-scrollbar="none"
+          >
+            {tabsData.map((tab, i) => {
+              const isActive = tab.index === activeTab;
+              return (
+                <Ripple key={tab.index}>
                   <group
-                    data-direction="column"
+                    role="tab"
+                    aria-selected={isActive}
+                    data-interactive=""
+                    data-cursor="pointer"
                     data-width="auto"
+                    data-shrink="0"
                     data-contain=""
+                    data-space-vertical="15"
+                    data-space-horizontal="30"
+                    data-clip="tab-bottom"
+                    data-margin-left={i > 0 ? "-tab" : undefined}
+                    data-background={isActive ? "main" : undefined}
+                    data-color={isActive ? "main-text" : undefined}
+                    data-index={isActive ? "2" : undefined}
+                    data-ink-color={isActive ? "transparent" : ""}
+                    onClick={() => setActiveTab(tab.index)}
                   >
-                    <text
-                      data-font-type="hero"
-                      data-text-size="large"
-                      data-ellipsis=""
-                    >
+                    <text data-weight="600" data-ellipsis="">
                       {tab.title}
                     </text>
-                    <text data-ellipsis="" data-line="1.5" data-light="">
-                      Bottom Aligned Navigation
-                    </text>
                   </group>
-                </group>
-              </Tab>
-            ))}
-          </Tabstrip>
+                </Ripple>
+              );
+            })}
+          </group>
         </group>
       </group>
     </>

@@ -1,7 +1,6 @@
 import './view.css';
 import './icon.css';
 import './button.css';
-import './tab_strip.css';
 import './scrollbar.css';
 import './material.css';
 import './separator.css';

@@ -1,11 +1,21 @@
 import React from "react";
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import RegularNavItems from "./RegularNavItems";
 import SideNav from "./sideNav";
 import StuckReporter from "../../components/StuckReporter";
 import TemplatePageHeader from "../TemplatePageHeader";
 
 const Landing: React.FC = () => {
+  const { pathname } = useLocation();
+  const tabAttrs = (path: string) => {
+    const isActive = pathname.endsWith(`/${path}`);
+    return {
+      "data-background": isActive ? "main" : undefined,
+      "data-color": isActive ? "main-text" : undefined,
+      "data-index": isActive ? "2" : undefined,
+    };
+  };
+
   return (
     <>
       <group data-height="30"></group>
@@ -43,7 +53,8 @@ const Landing: React.FC = () => {
                 data-type="group"
                 data-drag="none"
                 data-width="auto"
-                data-name="tab"
+                data-clip="tab-top"
+                {...tabAttrs("BarsAndTiles")}
                 data-interactive=""
                 data-space-vertical="15"
                 data-space-horizontal="30"
@@ -59,10 +70,11 @@ const Landing: React.FC = () => {
                 data-type="group"
                 data-drag="none"
                 data-width="auto"
-                data-name="tab"
+                data-clip="tab-top"
+                {...tabAttrs("SideBar")}
                 data-interactive=""
                 data-space-vertical="15"
-                data-margin-left="-20"
+                data-margin-left="-tab"
                 data-space-horizontal="30"
                 to="./SideBar"
                 data-align="center"

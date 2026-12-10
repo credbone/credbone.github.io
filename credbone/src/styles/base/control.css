@@ -1671,7 +1671,10 @@ view[data-scroll],
 
 [data-clip="tab-top"]{clip-path: shape(from 0 100%, arc by var(--tbr) calc(-1 * var(--tbr)) of var(--tbr), vline to var(--tbr), arc by var(--tbr) calc(-1 * var(--tbr)) of var(--tbr) cw, hline to calc(100% - 2 * var(--tbr)), arc by var(--tbr) var(--tbr) of var(--tbr) cw, vline to calc(100% - var(--tbr)), arc by var(--tbr) var(--tbr) of var(--tbr));--tbr: 10px;}
 
-[data-clip="tab-top"][data-clip-size="12"]{--tbr: 12px;}
+[data-clip="tab-bottom"]{clip-path: shape(from 0 0, arc by var(--tbr) var(--tbr) of var(--tbr) cw, vline to calc(100% - var(--tbr)), arc by var(--tbr) var(--tbr) of var(--tbr), hline to calc(100% - 2 * var(--tbr)), arc by var(--tbr) calc(-1 * var(--tbr)) of var(--tbr), vline to var(--tbr), arc by var(--tbr) calc(-1 * var(--tbr)) of var(--tbr) cw);--tbr: 10px;}
+
+[data-clip="tab-top"][data-clip-size="12"],
+[data-clip="tab-bottom"][data-clip-size="12"]{--tbr: 12px;}
 
 [data-clip="toolbar-pill"]{clip-path: shape(from 85px 0, hline to calc(100% - 25px), arc to calc(100% - 25px) 100% of 25px cw, hline to 85px, arc to 64.8733px 39.8298px of 25px cw, curve to 55px 34px with 62.4864px 36.5953px / 59.0199px 34px, curve to 45.1267px 39.8298px with 50.9801px 34px / 47.5136px 36.5953px, arc to 45.1267px 10.1702px of 25px large cw, curve to 55px 16px with 47.5136px 13.4047px / 50.9801px 16px, curve to 64.8733px 10.1702px with 59.0199px 16px / 62.4864px 13.4047px, arc to 85px 0 of 25px cw, close);}
 

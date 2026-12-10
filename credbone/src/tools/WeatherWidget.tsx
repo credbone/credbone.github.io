@@ -248,7 +248,7 @@ const WeatherWidget: React.FC = () => {
           <group
             data-direction="column"
             data-align="start"
-            data-width="auto"
+           // data-width="auto"
             data-gap="30"
             data-space="30"
           >
@@ -311,27 +311,34 @@ const WeatherWidget: React.FC = () => {
               </text>
             </group>
 
-          {showForecast && (
-            <group >
+            <group
+              data-direction="column"
+              data-margin-top="-30"
+              data-space-top={showForecast ? "30" : "0"}
+              data-transition-prop="padding"
+              data-duration="3"
+              aria-hidden={!showForecast}
+            >
               {forecast.map((day, index) => (
                 <group
                   key={index}
                   data-direction="column"
-                  data-animation-name="appear-top-small"
-                  data-fill-mode="backwards"
-                  data-animation-duration={3 + index * 0.5}
-
-                   //data-space-horizontal="15"
+                  data-height={showForecast ? "50" : "0"}
+                  data-opacity={showForecast ? undefined : "0"}
+                  data-contain=""
+                  data-transition-prop="height"
+                  data-duration={3 + index * 0.5}
+                 
                 >
                   {index > 0 && <separator data-horizontal="dotted"></separator>}
                   <group
-                  data-radius="15"
-                   
-                    data-space-vertical="10"
+                    data-height="autofit"
+                    data-opacity={showForecast ? undefined : "0"}
+                    data-transition-prop="opacity"
+                    data-duration={3 + index * 0.5}
                     data-align="center"
                     data-gap="5"
                     data-wrap="no"
-                   
                   >
                     <text data-opacity="30">
                       {day.day}
@@ -355,7 +362,6 @@ const WeatherWidget: React.FC = () => {
                 </group>
               ))}
             </group>
-          )}
 
           </group>
 
@@ -379,6 +385,9 @@ const WeatherWidget: React.FC = () => {
                   data-wrap="no"
                   data-align="center"
                   data-gap="15"
+                  data-animation-name="appear-bottom"
+                  data-fill-mode="backwards"
+                  data-animation-duration="3"
                   onClick={() => {
                     toggleForecast();
                     closePopover();
@@ -392,9 +401,21 @@ const WeatherWidget: React.FC = () => {
                   <text data-weight="700">{showForecast ? "On" : "No"}</text>
                 </group>
 
-                <separator data-horizontal="dotted"></separator>
+                <separator
+                  data-horizontal="dotted"
+                  data-animation-name="appear-bottom"
+                  data-fill-mode="backwards"
+                  data-animation-duration="2.5"
+                ></separator>
 
-                <group data-wrap="no" data-gap="5" data-align="center">
+                <group
+                  data-wrap="no"
+                  data-gap="5"
+                  data-align="center"
+                  data-animation-name="appear-bottom"
+                  data-fill-mode="backwards"
+                  data-animation-duration="2.5"
+                >
                   <group>
                     <text
                       data-light=""
@@ -442,9 +463,20 @@ const WeatherWidget: React.FC = () => {
                     ))}
                   </group>
                 </group>
-                <separator data-horizontal="dotted"></separator>
+                <separator
+                  data-horizontal="dotted"
+                  data-animation-name="appear-bottom"
+                  data-fill-mode="backwards"
+                  data-animation-duration="2"
+                ></separator>
 
-                <group>{selectCity(closePopover)}</group>
+                <group
+                  data-animation-name="appear-bottom"
+                  data-fill-mode="backwards"
+                  data-animation-duration="2"
+                >
+                  {selectCity(closePopover)}
+                </group>
               </group>
             )}
           >

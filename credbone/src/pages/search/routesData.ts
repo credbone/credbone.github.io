@@ -96,7 +96,7 @@ export const routesData: RouteData[] = [
     "path": "../Components/Miscellaneous",
     "title": "Miscellaneous",
     "description": "Various unique UI components and handy design tools.",
-    "tags": ["miscellaneous","component", "marquee", "counter", "ripple", "glass"]
+    "tags": ["miscellaneous","component", "marquee", "counter", "morph", "ripple", "glass"]
   },
   {
     // Not a route: #glass scrolls Miscellaneous to its Glass section
@@ -125,6 +125,13 @@ export const routesData: RouteData[] = [
     "title": "Count",
     "description": "Smoothly transitions a number from a starting value to an ending value.",
     "tags": ["counter", "count", "digit", "number", "component"],
+    "tagsVisible": false
+  },
+  {
+    "path": "/Components/Miscellaneous#morph-text",
+    "title": "Morph Text",
+    "description": "Melts one text into the next with a gooey blur and threshold effect.",
+    "tags": ["morph", "text", "gooey", "blur", "transition", "animation", "component"],
     "tagsVisible": false
   },
   {

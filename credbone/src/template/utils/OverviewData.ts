@@ -65,6 +65,7 @@ export const groupedLinksArray = [
       { title: "Marquee", description: "Scrolls its children in an endless loop, with drag and flick, in LTR and RTL.", to: "/Components/Miscellaneous#marquee", },
       { title: "Liquid\nGlass", description: "Glass surface that bends, splits and frosts whatever sits behind it.", to: "/Components/Miscellaneous#glass", },
       { title: "Count", description: "Animates a number from one value to another, with formatting and easing.", to: "/Components/Miscellaneous#count", },
+      { title: "Morph\nText", description: "Melts one text into the next with a gooey blur effect.", to: "/Components/Miscellaneous#morph-text", },
       { title: "Ripple", description: "Visual feedback effect for touch interactions.", to: "/Components/Miscellaneous#ripple", },
       { title: "Dashboard", description: "Demo features a simple dashboard interface designed for monitoring hardware.", to: "/Components/Dashboard", },
       { title: "Demos\n& Samples", description: "Various quick-designed apps, built for demo purposes.", to: "/Components/QuickDemos", },

@@ -1,22 +1,31 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState } from "react";
 
 import MarqueePropsDemo from "./MarqueePropsDemo";
 import CountPropsDemo from "./CountPropsDemo";
+import MorphTextPropsDemo from "./MorphTextPropsDemo";
 
 import sampleImage from "../styles/images/samples/wide_res_68.webp";
 import sampleImage_2 from "../styles/images/samples/wide_res_66.webp";
 import sampleImage_3 from "../styles/images/samples/wide_res_67.webp";
 import sampleImage_4 from "../styles/images/samples/wide_res_70.webp";
+import sampleImage_5 from "../styles/images/samples/wide_res_75.webp";
 import Ripple from "../components/Ripple";
 import TemplatePageHeader from "./TemplatePageHeader";
 import GlassPropsDemo from "./GlassPropsDemo";
 import CustomSlider from "../components/inputs/slider";
 import TickComponent from "../components/inputs/TickComponent";
+import ConfigSwap from "../components/inputs/ConfigSwap";
+import { SelectOption } from "../components/inputs/ConfigSelect";
 
 // Ripple demo speed, in seconds of ink grow time (used in "slow" mode)
 const RIPPLE_SPEED_SLOW = 2;
 const RIPPLE_SPEED_MIN = 0.3;
 const RIPPLE_SPEED_MAX = 3;
+
+const RIPPLE_MODES: SelectOption[] = [
+  { value: "slow", name: "Slow" },
+  { value: "default", name: "Default" },
+];
 
 
 const Miscellaneous: React.FC = () => {
@@ -26,6 +35,7 @@ const Miscellaneous: React.FC = () => {
   const rippleDuration =
     rippleMode === "slow" ? Math.round(rippleSpeed * 1000) : undefined;
 
+  /* Segmented toggle indicator, for the commented toggle in the Ripple section. Kept for reference:
   // Segmented toggle indicator (same logic as the Blob Generator mode toggle)
   const rippleModeToggleRef = useRef<HTMLDivElement>(null);
   const rippleModeIndicatorRef = useRef<HTMLDivElement>(null);
@@ -75,6 +85,7 @@ const Miscellaneous: React.FC = () => {
     if (rippleModeToggleRef.current) ro.observe(rippleModeToggleRef.current);
     return () => ro.disconnect();
   }, [updateRippleModeIndicator]);
+  */
 
   return (
     <group data-space="30" data-gap="30" data-align="start">
@@ -83,7 +94,7 @@ const Miscellaneous: React.FC = () => {
       <TemplatePageHeader
         title="Miscellaneous"
         description="Encompasses a variety of small, diverse UI components that don't fit
-          into other categories, including elements like marquees, counters and liquid glass."
+          into other categories, including elements like marquees, counters, morphing text and liquid glass."
         // version="1.0.2"
           type="Component"
         descriptionProps={{ "data-length": "500" }}
@@ -239,6 +250,48 @@ const Miscellaneous: React.FC = () => {
 
         <CountPropsDemo />
 
+        <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
+
+        <group id="morph-text" data-radius="50" data-contain="">
+          <group data-direction="column" data-justify="end">
+            <picture
+              data-contain=""
+              data-brightness="adaptive"
+              data-position="absolute"
+              data-background="grey-light"
+            >
+              <img src={sampleImage_5} alt="" />
+            </picture>
+
+            <group data-space="15">
+              <group
+                data-width="auto"
+                data-background="context"
+                data-direction="column"
+                data-space="40"
+                data-gap="10"
+                data-radius="35"
+                data-backdrop="20-adaptive"
+              >
+                <text
+                  data-font-type="hero"
+                  data-text-size="large"
+                  data-wrap="wrap"
+                  data-ellipsis=""
+                >
+                  Morph Text
+                </text>
+
+                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                  Melts one text into the next with a gooey blur and threshold
+                  effect, whenever the text changes.
+                </text>
+              </group>
+            </group>
+          </group>
+        </group>
+
+        <MorphTextPropsDemo />
 
 
         <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
@@ -285,7 +338,7 @@ const Miscellaneous: React.FC = () => {
           </group>
         </group>
 
-        <group data-gap="15">
+        <group data-gap="15" data-space-vertical="30">
           <Ripple duration={rippleDuration}>
             <group
               data-width="auto"
@@ -355,16 +408,28 @@ const Miscellaneous: React.FC = () => {
         </group>
 
         {/* Demo only: slows the ripple down so the animation is visible */}
-        <group data-direction="column" data-gap="30">
-<group >
-          <text data-wrap="wrap" data-line="1.5" data-opacity="60" data-length="300">
-          The ripple normally lasts 0.3s. Slow it down to watch it grow from the
-          touch point and fade out.
-        </text>
-</group>
-        <group data-gap="15" data-align="center">
+        <group
+          data-type="grid"
+          data-grid-template="300"
+          data-gap="30"
+          data-row-gap="15"
+          data-align="start"
+        >
+          <group data-direction="column" data-gap="30" data-align="start">
+            <ConfigSwap
+              label="Mode"
+              options={RIPPLE_MODES}
+              value={rippleMode}
+              onSelect={(v) => setRippleMode(v as "slow" | "default")}
+            />
+            <text data-wrap="wrap" data-line="1.5" data-opacity="60">
+              The ripple normally lasts 0.3s. Slow it down to watch it grow
+              from the touch point and fade out.
+            </text>
+          </group>
+
+          <group data-direction="column" data-gap="15">
           <group
-            data-max-length="300"
             data-opacity={rippleMode === "slow" ? undefined : "40"}
             data-disabled={rippleMode === "slow" ? undefined : "true"}
             data-space="3"
@@ -445,8 +510,10 @@ const Miscellaneous: React.FC = () => {
               <text>{rippleSpeed}s</text>
             </group>
           </group>
+          </group>
 
-          {/* Segmented toggle, same as the (commented) Blob Generator mode toggle */}
+          {/* Replaced by ConfigSwap above. Kept for reference:
+          Segmented toggle, same as the (commented) Blob Generator mode toggle
           <group data-width="auto">
             <group
               ref={rippleModeToggleRef}
@@ -457,7 +524,7 @@ const Miscellaneous: React.FC = () => {
               data-width="auto"
               data-background="adaptive-gray"
             >
-              {/* Rendered before the options so their labels paint above the fill */}
+              Rendered before the options so their labels paint above the fill
               <group
                 ref={rippleModeIndicatorRef}
                 data-position="absolute"
@@ -503,7 +570,7 @@ const Miscellaneous: React.FC = () => {
               ))}
             </group>
           </group>
-        </group>
+          */}
         </group>
       </group>
     </group>

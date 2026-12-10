@@ -26,7 +26,6 @@
 
 .mobile list[horizontal]::-webkit-scrollbar,
 ul[section]::-webkit-scrollbar,
-.nav_strip ul::-webkit-scrollbar,
 .desktop ::-webkit-scrollbar-button:vertical:decrement:end,
 .desktop ::-webkit-scrollbar-button:vertical:increment:start,
 .desktop ::-webkit-scrollbar-button:horizontal:decrement:end,

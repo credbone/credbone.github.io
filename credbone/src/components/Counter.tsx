@@ -18,7 +18,8 @@ interface CountProps {
   decimalProps?: Record<`data-${string}`, string>;
 }
 
-const easings: Record<CountEasing, (t: number) => number> = {
+// Shared with MorphText, so both components ease the same way
+export const easings: Record<CountEasing, (t: number) => number> = {
   linear: (t) => t,
   out: (t) => t * (2 - t),
   'in-out': (t) => (t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t),
