@@ -321,7 +321,7 @@ const Modal: React.FC = () => {
 
           <group data-space="15" data-direction="column" data-align="start">
             <group
-              data-width="auto"
+              data-length="autofit-600"
               data-background="context"
               data-direction="column"
               data-space="15"

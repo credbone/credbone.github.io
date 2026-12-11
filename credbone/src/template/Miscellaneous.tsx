@@ -1,19 +1,14 @@
 import React, { useState } from "react";
 
-import MarqueePropsDemo from "./MarqueePropsDemo";
-import CountPropsDemo from "./CountPropsDemo";
 import MorphTextPropsDemo from "./MorphTextPropsDemo";
 
-import sampleImage from "../styles/images/samples/wide_res_68.webp";
-import sampleImage_2 from "../styles/images/samples/wide_res_66.webp";
 import sampleImage_3 from "../styles/images/samples/wide_res_67.webp";
 import sampleImage_4 from "../styles/images/samples/wide_res_70.webp";
-import sampleImage_5 from "../styles/images/samples/wide_res_75.webp";
+import sampleImage_5 from "../styles/images/samples/wide_res_68.webp";
 import Ripple from "../components/Ripple";
 import TemplatePageHeader from "./TemplatePageHeader";
 import GlassPropsDemo from "./GlassPropsDemo";
-import CustomSlider from "../components/inputs/slider";
-import TickComponent from "../components/inputs/TickComponent";
+import ConfigSlider from "../components/inputs/ConfigSlider";
 import ConfigSwap from "../components/inputs/ConfigSwap";
 import { SelectOption } from "../components/inputs/ConfigSelect";
 
@@ -93,11 +88,10 @@ const Miscellaneous: React.FC = () => {
 
       <TemplatePageHeader
         title="Miscellaneous"
-        description="Encompasses a variety of small, diverse UI components that don't fit
-          into other categories, including elements like marquees, counters, morphing text and liquid glass."
+        description="Small visual effects that add depth, motion and feedback to any interface."
         // version="1.0.2"
           type="Component"
-        descriptionProps={{ "data-length": "500" }}
+        descriptionProps={{ "data-length": "300" }}
       />
 
       <group
@@ -106,64 +100,6 @@ const Miscellaneous: React.FC = () => {
         data-direction="column"
         data-gap="30"
       >
-        <group
-          id="marquee"
-          //      data-max-length="500"
-          data-height="auto"
-          data-max-height="fit"
-          data-radius="50"
-          data-contain=""
-        >
-          <group data-direction="column" data-justify="end">
-            <picture
-              data-contain=""
-              data-brightness="adaptive"
-              data-position="absolute"
-              data-background="grey-light"
-                          data-object-position="right"
-            >
-              <img src={sampleImage} alt="" />
-            </picture>
-
-            <group data-space="15">
-              <group
-                data-width="auto"
-                data-background="context"
-                data-direction="column"
-                data-space="40"
-                data-gap="10"
-                data-radius="35"
-                data-backdrop="20-adaptive"
-              >
-                <text
-                  data-font-type="hero"
-                  data-text-size="large"
-                  data-wrap="wrap"
-                  data-ellipsis=""
-                >
-                  Marquee
-                </text>
-
-                <text
-                  data-wrap="wrap"
-                  data-length="300"
-                  data-line="1.5"
-                  data-ellipsis=""
-                >
-                  Scrolls its children in an endless loop, with adjustable
-                  speed, drag and flick, in both <b>LTR</b> and <b>RTL</b>{" "}
-                  directions.
-                </text>
-              </group>
-            </group>
-          </group>
-        </group>
-
-        <MarqueePropsDemo />
-
-
-        <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
-
         <group id="glass" data-radius="50" data-contain="">
           <group data-direction="column" data-justify="end">
             <picture
@@ -177,23 +113,22 @@ const Miscellaneous: React.FC = () => {
 
             <group data-space="15">
               <group
-                data-width="auto"
+                data-length="autofit-600"
                 data-background="context"
-                data-direction="column"
                 data-space="40"
-                data-gap="10"
+                data-gap="30"
                 data-radius="35"
                 data-backdrop="20-adaptive"
               >
                 <text
                   data-font-type="hero"
-                  data-text-size="large"
-                  data-wrap="wrap"
-                  data-ellipsis=""
+                  data-text-size="medium"
+                  data-wrap="preline"
+                  data-line="1"
                 >
-                  Glass
+                  Liquid{"\n"}Glass
                 </text>
-
+                <separator data-vertical="adaptive" data-height=""></separator>
                 <text data-wrap="wrap" data-line="1.5" data-length="300">
                   Liquid glass surface that bends, splits and frosts whatever
                   sits behind it, lit by a movable <b>light</b> source.
@@ -205,50 +140,6 @@ const Miscellaneous: React.FC = () => {
 
         <GlassPropsDemo />
 
-
-        <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
-
-        <group id="count" data-radius="50" data-contain="">
-          <group data-direction="column" data-justify="end">
-            <picture
-              data-contain=""
-              data-brightness="adaptive"
-              data-position="absolute"
-              data-background="grey-light"
-                       data-object-position="right"
-            >
-              <img src={sampleImage_2} alt="" />
-            </picture>
-
-            <group data-space="15">
-              <group
-                data-width="auto"
-                data-background="context"
-                data-direction="column"
-                data-space="40"
-                data-gap="10"
-                data-radius="35"
-                data-backdrop="20-adaptive"
-              >
-                <text
-                  data-font-type="hero"
-                  data-text-size="large"
-                  data-wrap="wrap"
-                  data-ellipsis=""
-                >
-                  Count
-                </text>
-
-                <text data-wrap="wrap" data-line="1.5" data-length="300">
-                  Animates a number from one value to another, with optional
-                  formatting and easing.
-                </text>
-              </group>
-            </group>
-          </group>
-        </group>
-
-        <CountPropsDemo />
 
         <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
 
@@ -265,24 +156,23 @@ const Miscellaneous: React.FC = () => {
 
             <group data-space="15">
               <group
-                data-width="auto"
+                data-length="autofit-600"
                 data-background="context"
-                data-direction="column"
                 data-space="40"
-                data-gap="10"
+                data-gap="30"
                 data-radius="35"
                 data-backdrop="20-adaptive"
               >
                 <text
                   data-font-type="hero"
-                  data-text-size="large"
-                  data-wrap="wrap"
-                  data-ellipsis=""
+                  data-text-size="medium"
+                  data-wrap="preline"
+                  data-line="1"
                 >
-                  Morph Text
+                  Morph{"\n"}Text
                 </text>
-
-                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                <separator data-vertical="adaptive" data-height=""></separator>
+                <text data-wrap="wrap" data-line="1.5" data-length="280">
                   Melts one text into the next with a gooey blur and threshold
                   effect, whenever the text changes.
                 </text>
@@ -310,35 +200,34 @@ const Miscellaneous: React.FC = () => {
 
             <group data-space="15">
               <group
-                data-width="auto"
+                data-length="autofit-600"
                 data-background="context"
-                data-direction="column"
                 data-space="40"
-                data-gap="10"
+                data-gap="30"
                 data-radius="35"
                 data-backdrop="20-adaptive"
+              >
+                <text
+                  data-font-type="hero"
+                  data-text-size="medium"
+                  data-wrap="preline"
+                  data-line="1"
                 >
-                  <text
-                    data-font-type="hero"
-                    data-text-size="large"
-                    data-wrap="wrap"
-                    data-ellipsis=""
-                  >
-                    Ripple
-                  </text>
-
-                  <text data-wrap="wrap" data-line="1.5" data-length="300">
-                    Ripple is a visual feedback effect for touch interactions,
-                    giving users a clear indication that an element has been
-                    touched.
-                  </text>
-                </group>
+                  Ripple
+                </text>
+                <separator data-vertical="adaptive" data-height=""></separator>
+                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                  Ripple is a visual feedback effect for touch interactions,
+                  giving users a clear indication that an element has been
+                  touched.
+                </text>
+              </group>
               </group>
             </group>
           </group>
         </group>
 
-        <group data-gap="15" data-space-vertical="30">
+        <group data-gap="15" data-space-vertical="30" data-type="grid" data-grid-template="200">
           <Ripple duration={rippleDuration}>
             <group
               data-width="auto"
@@ -352,17 +241,19 @@ const Miscellaneous: React.FC = () => {
               data-length="forcefit"
               data-gap="20"
               data-align="start"
+                            data-interactive=""
+              data-over-color="none"
             >
               <group data-width="auto" data-direction="column">
-                <text data-weight="600">Interact</text>
+                <text data-weight="700">Interact</text>
                 <text data-opacity="40">Neutral Color</text>
               </group>
 
-              <separator data-horizontal="" data-height=""></separator>
+              <separator data-horizontal="" data-interact="" data-height=""></separator>
 
               <text
                 data-wrap="wrap"
-                data-line="1.5"
+                data-line="1.3"
                 data-opacity="40"
                 data-length="200"
               >
@@ -382,9 +273,12 @@ const Miscellaneous: React.FC = () => {
               data-radius="30"
               data-contain=""
               data-space="30"
+              data-interactive=""
+              data-over-color="none"
             >
-              <text data-weight="600">Interact</text>
+              <text data-weight="700">Interact</text>
               <text data-opacity="30">Default Shade</text>
+              <group data-height="50"></group>
             </group>
           </Ripple>
 
@@ -400,9 +294,11 @@ const Miscellaneous: React.FC = () => {
               data-radius="30"
               data-contain=""
               data-space="30"
+              data-interactive=""
             >
-              <text data-weight="600">Interact</text>
+              <text data-weight="700">Interact</text>
               <text data-opacity="30">Primary Color</text>
+              <group data-height="50"></group>
             </group>
           </Ripple>
         </group>
@@ -418,6 +314,7 @@ const Miscellaneous: React.FC = () => {
           <group data-direction="column" data-gap="30" data-align="start">
             <ConfigSwap
               label="Mode"
+              hint={rippleMode === "slow" ? "For demo" : undefined}
               options={RIPPLE_MODES}
               value={rippleMode}
               onSelect={(v) => setRippleMode(v as "slow" | "default")}
@@ -428,89 +325,18 @@ const Miscellaneous: React.FC = () => {
             </text>
           </group>
 
-          <group data-direction="column" data-gap="15">
-          <group
-            data-opacity={rippleMode === "slow" ? undefined : "40"}
-            data-disabled={rippleMode === "slow" ? undefined : "true"}
-            data-space="3"
-            data-radius="15"
-            data-border=""
-            data-contain=""
-          >
-            <group
-              data-position="absolute"
-              data-width="fit"
-              data-left="0"
-              data-top="0"
-              data-space-horizontal="25"
-              data-height="fit"
-              data-align="center"
-              data-mask="left-right"
-              data-pointer-event="none"
-            >
-              <TickComponent
-                tickCount={18}
-                emphasizeCenter={false}
-                data-opacity="70"
-                data-align="center"
-                heights={{ minor: 8, major: 8, center: 30 }}
-              ></TickComponent>
-            </group>
-
-            <group data-radius="12" data-contain="">
-              <CustomSlider
-                label=""
-                start={RIPPLE_SPEED_MIN}
-                end={RIPPLE_SPEED_MAX}
-                step={0.1}
-                value={rippleSpeed}
-                onValueChange={(value) =>
-                  setRippleSpeed(Math.round(value * 10) / 10)
-                }
-                handlerProps={{
-                  "data-height": "40",
-                  "data-background": "none",
-                }}
-                fillProps={{
-                  "data-background": "neutral-light",
-                  "data-height": "40",
-                  "data-radius": "12",
-                  "data-opacity": "80",
-                }}
-                trackLeftProps={{ "data-background": "none" }}
-                trackRightProps={{ "data-background": "none" }}
-              />
-            </group>
-
-            <group
-              data-position="absolute"
-              data-pointer-event="none"
-              data-height="fit"
-              data-left="0"
-              data-top="0"
-              data-width="auto"
-              data-align="center"
-              data-space-horizontal="15"
-              data-justify="center"
-            >
-              <text>Duration</text>
-            </group>
-
-            <group
-              data-position="absolute"
-              data-pointer-event="none"
-              data-height="fit"
-              data-right="0"
-              data-top="0"
-              data-width="auto"
-              data-align="center"
-              data-space-horizontal="15"
-              data-justify="center"
-            >
-              <text>{rippleSpeed}s</text>
-            </group>
-          </group>
-          </group>
+          <ConfigSlider
+            label="Duration"
+            start={RIPPLE_SPEED_MIN}
+            end={RIPPLE_SPEED_MAX}
+            step={0.1}
+            value={rippleSpeed}
+            onValueChange={(value) =>
+              setRippleSpeed(Math.round(value * 10) / 10)
+            }
+            format={(value) => `${value}s`}
+            disabled={rippleMode !== "slow"}
+          />
 
           {/* Replaced by ConfigSwap above. Kept for reference:
           Segmented toggle, same as the (commented) Blob Generator mode toggle

@@ -499,8 +499,9 @@ const Divider: React.FC = () => {
             <img src={sectionImage} alt="" />
           </picture>
 
-          <group data-space="15" data-width="auto">
+          <group data-space="15">
             <group
+              data-length="autofit-600"
               data-direction="column"
               data-radius="35"
               data-background="main-background"

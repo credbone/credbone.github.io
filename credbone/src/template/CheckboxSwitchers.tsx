@@ -129,7 +129,7 @@ const CheckboxAndSwitchers: React.FC = () => {
                 data-color="main-text"
                 //   data-wrap="no"
                 data-contain=""
-                data-width="auto"
+                data-length="autofit-600"
 
                 // data-direction="column"
               >

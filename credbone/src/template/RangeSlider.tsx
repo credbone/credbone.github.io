@@ -45,8 +45,9 @@ const RangeSlider: React.FC = () => {
           />
         </picture>
 
-        <group data-space="15" data-width="auto">
+        <group data-space="15">
           <group
+            data-length="autofit-600"
             data-direction="column"
             data-radius="35"
             data-background="main-background"
@@ -56,8 +57,8 @@ const RangeSlider: React.FC = () => {
             data-gap="20"
             data-backdrop="20-adaptive"
           >
-            <group data-length="360" >
-              <group data-space="15">
+            <group  >
+              <group data-space="15" data-length="360">
                 <text data-wrap="wrap"  data-line="1.5">
                   By default, the slider is configured to fit the available
                   space, use a neutral palette, and display the current value on

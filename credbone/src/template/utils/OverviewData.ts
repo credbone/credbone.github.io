@@ -56,15 +56,15 @@ export const groupedLinksArray = [
   },
 
   {
-    title: "Miscellaneous\n& Demos",
+    title: "Effects\n& Demos",
     image: sectionImage_4,
     description:
-      "Examples designed to showcase flexibility and additional interface functionalities.",
+      "Animated and visual effects, plus demos that put the components to work.",
     items: [
-      { title: "Miscellaneous", description: "Encompasses a variety of small, diverse UI components.", to: "/Components/Miscellaneous", },
-      { title: "Marquee", description: "Scrolls its children in an endless loop, with drag and flick, in LTR and RTL.", to: "/Components/Miscellaneous#marquee", },
+      { title: "Miscellaneous", description: "Small visual effects that add depth, motion and feedback.", to: "/Components/Miscellaneous", },
+      { title: "Marquee", description: "Scrolls its children in an endless loop, with drag and flick, in LTR and RTL.", to: "/Components/Marquee", },
+      { title: "Count", description: "Animates a number from one value to another, with formatting and easing.", to: "/Components/Count", },
       { title: "Liquid\nGlass", description: "Glass surface that bends, splits and frosts whatever sits behind it.", to: "/Components/Miscellaneous#glass", },
-      { title: "Count", description: "Animates a number from one value to another, with formatting and easing.", to: "/Components/Miscellaneous#count", },
       { title: "Morph\nText", description: "Melts one text into the next with a gooey blur effect.", to: "/Components/Miscellaneous#morph-text", },
       { title: "Ripple", description: "Visual feedback effect for touch interactions.", to: "/Components/Miscellaneous#ripple", },
       { title: "Dashboard", description: "Demo features a simple dashboard interface designed for monitoring hardware.", to: "/Components/Dashboard", },

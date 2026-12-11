@@ -95,8 +95,8 @@ export const routesData: RouteData[] = [
   {
     "path": "../Components/Miscellaneous",
     "title": "Miscellaneous",
-    "description": "Various unique UI components and handy design tools.",
-    "tags": ["miscellaneous","component", "marquee", "counter", "morph", "ripple", "glass"]
+    "description": "Small visual effects that add depth, motion and feedback to any interface.",
+    "tags": ["miscellaneous","component", "morph", "ripple", "glass"]
   },
   {
     // Not a route: #glass scrolls Miscellaneous to its Glass section
@@ -114,18 +114,16 @@ export const routesData: RouteData[] = [
     "tagsVisible": false
   },
   {
-    "path": "/Components/Miscellaneous#marquee",
+    "path": "../Components/Marquee",
     "title": "Marquee",
     "description": "Scrolling marquee for its children, with speed control, pause on hover, drag and flick, in LTR and RTL directions.",
-    "tags": ["marquee", "ticker", "scroll", "drag", "swipe", "text", "component"],
-    "tagsVisible": false
+    "tags": ["marquee", "ticker", "scroll", "drag", "swipe", "text", "component"]
   },
   {
-    "path": "/Components/Miscellaneous#count",
+    "path": "../Components/Count",
     "title": "Count",
     "description": "Smoothly transitions a number from a starting value to an ending value.",
-    "tags": ["counter", "count", "digit", "number", "component"],
-    "tagsVisible": false
+    "tags": ["counter", "count", "digit", "number", "component"]
   },
   {
     "path": "/Components/Miscellaneous#morph-text",

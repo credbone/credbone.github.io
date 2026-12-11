@@ -628,7 +628,7 @@ const Dashboard: React.FC = () => {
 
         <group data-space="15">
           <group
-            data-width="auto"
+            data-length="autofit-600"
             data-background="context"
             data-direction="column"
             data-space="40"

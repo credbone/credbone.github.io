@@ -27,6 +27,8 @@ import VerticalSubNav from "../pages/navigation/verticalSubNav";
 import QuickDemos from "./quickDemos";
 import CarouselPage from "./Carousel";
 import TiltedCardPage from "./TiltedCard";
+import MarqueePage from "./Marquee";
+import CountPage from "./Count";
 import Overview from "./Overview";
 import Snackbar from "./Snackbar";
 import RangeSlider from "./RangeSlider";
@@ -160,6 +162,8 @@ useEffect(() => {
               <Route path="QuickDemos" element={<QuickDemos/>} />
               <Route path="Carousel" element={<CarouselPage />} />
               <Route path="TiltedCard" element={<TiltedCardPage />} />
+              <Route path="Marquee" element={<MarqueePage />} />
+              <Route path="Count" element={<CountPage />} />
 
             </Routes>
 

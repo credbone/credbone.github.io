@@ -34,7 +34,7 @@ function Tools() {
               data-space="40"
               data-position="bottom"
               data-backdrop="20-adaptive"
-              data-width="auto"
+              data-length="autofit-600"
               data-radius="35"
             >
               <group data-gap="30" data-direction="column" data-align="start">

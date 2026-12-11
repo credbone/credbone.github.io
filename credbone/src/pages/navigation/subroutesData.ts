@@ -28,6 +28,8 @@ export const navItems = [
 
 
   { to: "Components/Miscellaneous",  label: "Miscellaneous",separator:"true"  },
+  { to: "Components/Marquee",  label: "Marquee" },
+  { to: "Components/Count",  label: "Count" },
   { to: "Components/Dashboard",  label: "Dashboard"  },
   { to: "Components/QuickDemos",  label: "Quick Demos",new:"true"},
 

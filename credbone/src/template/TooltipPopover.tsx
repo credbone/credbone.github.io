@@ -217,12 +217,12 @@ const TooltipPopover: React.FC = () => {
 
         <group
           data-space="15"
-          data-width="auto"
           data-direction="column"
           data-align="start"
           data-gap="15"
         >
           <group
+            data-length="autofit-600"
             data-direction="column"
             data-radius="35"
             data-background="main-background"

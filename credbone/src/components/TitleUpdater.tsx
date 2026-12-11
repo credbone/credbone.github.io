@@ -46,6 +46,8 @@ const routeTitles: {
   Dashboard: { title: "Dashboard", header: "Dashboard" },
   QuickDemos: { title: "Quick Demos", header: "Quick Demos" },
   Carousel: { title: "3D Carousel", header: "3D Carousel" },
+  Marquee: { title: "Marquee", header: "Marquee" },
+  Count: { title: "Count", header: "Count" },
   Modal: { title: "Modal", header: "Modal" },
   Overview: { title: "Overview", header: "Overview" },
   SideBar: { title: "Sidebar", header: "Sidebar" },
