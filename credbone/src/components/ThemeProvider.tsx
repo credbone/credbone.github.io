@@ -66,9 +66,23 @@ const validateAndNormalizeColor = (color: string, fallback: string): string => {
 const ThemeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { addSnackbar } = useSnackbar();
 
-  const [theme, setTheme] = useState<ColorPalette>(() =>
-    getPalette(defaultPrimaryColor, defaultSecondaryColor),
-  );
+  // Start from the saved colors so the first render already has them (no defaults → saved jump).
+  // Silent here: the load effect below still reports and clears invalid saved data.
+  const [theme, setTheme] = useState<ColorPalette>(() => {
+    try {
+      const stored = localStorage.getItem("selectedColors");
+      if (stored) {
+        const parsed = JSON.parse(stored) as ColorPalette;
+        return getPalette(
+          validateAndNormalizeColor(parsed.colorPrimary, defaultPrimaryColor),
+          validateAndNormalizeColor(parsed.colorSecondary, defaultSecondaryColor),
+        );
+      }
+    } catch {
+      // Fall through to defaults; the load effect handles the error message
+    }
+    return getPalette(defaultPrimaryColor, defaultSecondaryColor);
+  });
   const [themeMode, setThemeMode] = useState<string>(() => {
     const savedMode = localStorage.getItem("themeMode");
     return savedMode || "light";

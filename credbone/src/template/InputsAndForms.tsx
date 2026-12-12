@@ -156,7 +156,7 @@ const InputsAndForms: React.FC = () => {
       <separator data-horizontal="dotted" data-opacity="20"></separator>
 
       <group data-direction="column" data-gap="10" data-space="30">
-        <text data-font-type="hero" data-text-size="large" data-ellipsis="">
+        <text data-font-type="hero" data-text-size="large" data-ellipsis="" data-line="1">
           Demo Forms
         </text>
         <text

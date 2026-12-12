@@ -362,7 +362,7 @@ const resetValues = () => {
                       <group
                         onClick={() => handleIconClick(icon.title)}
                         data-ink-color={
-                          isSelected(icon.title) ? "main-dark" : ""
+                          isSelected(icon.title) ? "main-deep" : ""
                         }
                         data-background={isSelected(icon.title) ? "main" : ""}
                         data-color={isSelected(icon.title) ? "main-text" : ""}
@@ -466,7 +466,7 @@ const resetValues = () => {
                       <group
                         onClick={() => handleIconClick(icon.title)}
                         data-ink-color={
-                          isSelected(icon.title) ? "main-dark" : ""
+                          isSelected(icon.title) ? "main-deep" : ""
                         }
                         data-background={isSelected(icon.title) ? "main" : ""}
                         data-color={isSelected(icon.title) ? "main-text" : ""}

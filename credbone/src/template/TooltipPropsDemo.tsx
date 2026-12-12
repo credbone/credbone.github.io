@@ -231,8 +231,8 @@ const TooltipPropsDemo: React.FC = () => {
 
 
 
-<group data-direction="column" data-gap="15" data-space-horizontal="30">
-  <text data-weight="700" data-text-size="large" data-font-type="hero">Configure</text>
+<group data-direction="column" data-gap="10" data-space-horizontal="30">
+  <text data-text-size="large" data-font-type="hero" data-line="1">Configure</text>
 
         <text data-wrap="wrap" data-line="1.5" data-max-length="400">
           Set where the tooltip appears, how quickly and how it looks. The code

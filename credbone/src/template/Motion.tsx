@@ -58,8 +58,8 @@ const Motion: React.FC = () => {
       />
 
       <group data-gap="30">
-        <group data-gap="15" data-direction="column" data-space="30">
-          <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+        <group data-gap="10" data-direction="column" data-space="30">
+          <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
             Foundations
           </text>
           <text
@@ -184,8 +184,8 @@ const Motion: React.FC = () => {
               </group>
             </group>
 
-            <group data-direction="column" data-gap="15">
-              <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <group data-direction="column" data-gap="10">
+              <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
                 Purpose & Intent
               </text>
               <text
@@ -271,8 +271,8 @@ const Motion: React.FC = () => {
               </group>
             </group>
 
-            <group data-direction="column" data-gap="15" data-align="start">
-              <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <group data-direction="column" data-gap="10" data-align="start">
+              <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
                 Harmony & Continuity
               </text>
               <text

@@ -172,12 +172,9 @@ const CustomColorPicker: React.FC<CustomColorPickerProps> = ({ target }) => {
       content={(closePopover) => (
         <group data-width="auto" data-direction="column" data-gap="5">
           <group
-
-
-              data-animation-name="appear-bottom"
-                    data-fill-mode="backwards"
-                    data-animation-duration="2.25"
-
+            data-animation-name="appear-bottom"
+            data-fill-mode="backwards"
+            data-animation-duration="2.25"
             data-elevation="2"
             data-index="2"
             data-background="context"
@@ -192,13 +189,9 @@ const CustomColorPicker: React.FC<CustomColorPickerProps> = ({ target }) => {
           </group>
 
           <group
-
-
-              data-animation-name="appear-top"
-                    data-fill-mode="backwards"
-                    data-animation-duration="3.75"
-           
-
+            data-animation-name="appear-top"
+            data-fill-mode="backwards"
+            data-animation-duration="3.75"
             data-space="5"
             data-radius="20"
             data-elevation="2"
@@ -223,8 +216,7 @@ const CustomColorPicker: React.FC<CustomColorPickerProps> = ({ target }) => {
                     // data-length="80"
                   >
                     <HexColorInput
-
-                //   data-opacity={isValidHex ? "" : "30"}
+                      //   data-opacity={isValidHex ? "" : "30"}
                       data-text-transform="uppercase"
                       data-length="content"
                       color={customColor}
@@ -312,9 +304,23 @@ const CustomColorPicker: React.FC<CustomColorPickerProps> = ({ target }) => {
         data-cursor="pointer"
         data-align="center"
         data-wrap="no"
-        data-gap="15"
+      //  data-gap="10"
         data-autofit="1-800"
       >
+        <group
+          data-ink-color="neutral"
+          data-contain=""
+          data-width="auto"
+          data-over-color="neutral"
+          data-space="10"
+       //   data-interactive=""
+          data-cursor="pointer"
+          data-align="center"
+          data-wrap="no"
+          data-radius="30"
+          data-shrink="no"
+        >
+
         <group
           data-interact=""
           data-length="30"
@@ -324,17 +330,24 @@ const CustomColorPicker: React.FC<CustomColorPickerProps> = ({ target }) => {
           style={{ backgroundColor: customColor }}
         ></group>
 
-        <group
+        </group>
+
+
+<Ripple>
+          <group
           data-interact=""
           data-direction="column"
           data-react="background"
           data-over-color="neutral"
-          data-space="15"
-          data-radius="15"
+          data-space="20"
+          data-radius="20"
+          data-contain=""
+          data-ink-color="neutral"
         >
           <text data-weight="700">Custom</text>
           <text data-opacity="30">Design your own</text>
         </group>
+</Ripple>
       </group>
     </Popover>
   );

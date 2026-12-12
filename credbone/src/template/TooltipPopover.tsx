@@ -19,7 +19,7 @@ const SimplePopover = (
     data-length="200"
     data-space="20"
   >
-    <text data-weight="700" data-font-type="hero" data-text-size="medium">
+    <text data-font-type="hero" data-text-size="medium">
       Popover
     </text>
     <text data-wrap="wrap" data-line="1.3">

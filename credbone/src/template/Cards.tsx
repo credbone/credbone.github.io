@@ -887,7 +887,7 @@ const CarouselTemplate: React.FC<TemplateProps> = ({
     ),
     caption: (
       <group data-direction="column" data-align="center" data-gap="10">
-        <text data-weight="700" data-text-size="medium" data-font-type="hero" data-wrap="wrap">
+        <text data-text-size="medium" data-font-type="hero" data-wrap="wrap">
           {item.title}
         </text>
         <text data-wrap="wrap" data-line="1.3" data-opacity="40">

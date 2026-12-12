@@ -607,7 +607,7 @@ const UnitConverter: React.FC = () => {
               data-direction="column"
               data-align="start"
             >
-              <text data-weight="700"  data-font-type="hero" data-line="1" data-text-size="medium-small">Formula</text>
+              <text data-font-type="hero" data-line="1" data-text-size="medium-small">Formula</text>
               <text data-wrap="wrap" data-line="1.3">
                 {getFormula()}
               </text>

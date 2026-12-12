@@ -176,7 +176,7 @@ const SliderAnatomy: React.FC = () => {
       </group>
 
       <group data-direction="column" data-gap="15" data-space-horizontal="30">
-        <text data-weight="700" data-text-size="large" data-font-type="hero">
+        <text data-text-size="large" data-font-type="hero">
           Anatomy
         </text>
         <text data-wrap="wrap" data-line="1.5" data-max-length="400">

@@ -224,6 +224,7 @@
 
 
 
+[data-delay="0.5"] {transition-delay: 0.05s;}
 [data-delay="1"] {transition-delay: 0.1s;}
 [data-delay="1.25"] {transition-delay: 0.125s;}
 [data-delay="1.5"] {transition-delay: 0.15s;}

@@ -4,10 +4,9 @@ import { SvgHamburgerToRight, SvgPlus } from "../components/svg";
 import Switchable from "../components/Switchable";
 import { Columns2 } from "lucide-react";
 import TemplatePageHeader from "./TemplatePageHeader";
-import CustomSlider from "../components/inputs/slider";
 import StuckReporter from "../components/StuckReporter";
 import Ripple from "../components/Ripple";
-import TickComponent from "../components/inputs/TickComponent";
+import ConfigSlider from "../components/inputs/ConfigSlider";
 import ConfigSelect from "../components/inputs/ConfigSelect";
 
 const Layout: React.FC = () => {
@@ -192,9 +191,9 @@ const Layout: React.FC = () => {
         </StuckReporter>
 
         <separator data-horizontal=""></separator>
-        <group data-gap="15" data-align="center" data-space="30">
+        <group data-gap="10" data-align="center" data-space="30">
           <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Auto grid layout example
             </text>
           </group>
@@ -214,15 +213,15 @@ const Layout: React.FC = () => {
 
         <group
           data-elevation="2"
-          data-background="context"
-          data-radius="30"
+          data-backdrop="20-adaptive"
+          data-radius="25"
           data-contain=""
         >
           <group
             data-type="grid"
             data-grid-template="300"
-            data-gap="15"
-            data-space="15"
+            data-gap="10"
+            data-space="10"
           >
             <ConfigSelect
               label="Grid Gap"
@@ -235,151 +234,23 @@ const Layout: React.FC = () => {
               onSelect={(v) => setgap(Number(v))}
             />
 
-            <group data-space="3" data-radius="15" data-border="" data-contain="">
-              <group
-                data-position="absolute"
-                data-width="fit"
-                data-left="0"
-                data-top="0"
-                data-space-horizontal="25"
-                data-height="fit"
-                data-align="center"
-                data-mask="left-right"
-                data-pointer-event="none"
-              >
-                <TickComponent
-                  tickCount={18}
-                  emphasizeCenter={false}
-                  data-opacity="70"
-                  data-align="center"
-                  heights={{ minor: 8, major: 8, center: 30 }}
-                ></TickComponent>
-              </group>
+            <ConfigSlider
+              label="Items"
+              start={1}
+              end={20}
+              step={1}
+              value={count}
+              onValueChange={setCount}
+            />
 
-              <group data-radius="12" data-contain="">
-                <CustomSlider
-                  label=""
-                  start={1}
-                  end={20}
-                  step={1}
-                  value={count}
-                  onValueChange={(value) => setCount(value)}
-                  handlerProps={{
-                    "data-height": "40",
-                    "data-background": "none",
-                  }}
-                  fillProps={{
-                    "data-background": "neutral-light",
-                    "data-height": "40",
-                    "data-radius": "12",
-                    "data-opacity": "80",
-                  }}
-                  trackLeftProps={{ "data-background": "none" }}
-                  trackRightProps={{ "data-background": "none" }}
-                />
-              </group>
-
-              <group
-                data-position="absolute"
-                data-pointer-event="none"
-                data-height="fit"
-                data-left="0"
-                data-top="0"
-                data-width="auto"
-                data-align="center"
-                data-space-horizontal="15"
-                data-justify="center"
-              >
-                <text>Items</text>
-              </group>
-
-              <group
-                data-position="absolute"
-                data-pointer-event="none"
-                data-height="fit"
-                data-right="0"
-                data-top="0"
-                data-width="auto"
-                data-align="center"
-                data-space-horizontal="15"
-                data-justify="center"
-              >
-                <text>{count}</text>
-              </group>
-            </group>
-
-            <group data-space="3" data-radius="15" data-border="" data-contain="">
-              <group
-                data-position="absolute"
-                data-width="fit"
-                data-left="0"
-                data-top="0"
-                data-space-horizontal="25"
-                data-height="fit"
-                data-align="center"
-                data-mask="left-right"
-                data-pointer-event="none"
-              >
-                <TickComponent
-                  tickCount={18}
-                  emphasizeCenter={false}
-                  data-opacity="70"
-                  data-align="center"
-                  heights={{ minor: 8, major: 8, center: 30 }}
-                ></TickComponent>
-              </group>
-
-              <group data-radius="12" data-contain="">
-                <CustomSlider
-                  label=""
-                  start={60}
-                  end={300}
-                  step={20}
-                  value={template}
-                  onValueChange={(value) => settemplate(value)}
-                  handlerProps={{
-                    "data-height": "40",
-                    "data-background": "none",
-                  }}
-                  fillProps={{
-                    "data-background": "neutral-light",
-                    "data-height": "40",
-                    "data-radius": "12",
-                    "data-opacity": "80",
-                  }}
-                  trackLeftProps={{ "data-background": "none" }}
-                  trackRightProps={{ "data-background": "none" }}
-                />
-              </group>
-
-              <group
-                data-position="absolute"
-                data-pointer-event="none"
-                data-height="fit"
-                data-left="0"
-                data-top="0"
-                data-width="auto"
-                data-align="center"
-                data-space-horizontal="15"
-                data-justify="center"
-              >
-                <text>Column Size</text>
-              </group>
-
-              <group
-                data-position="absolute"
-                data-pointer-event="none"
-                data-height="fit"
-                data-right="0"
-                data-top="0"
-                data-width="auto"
-                data-align="center"
-                data-space-horizontal="15"
-                data-justify="center"
-              >
-                <text>{template}</text>
-              </group>
-            </group>
+            <ConfigSlider
+              label="Column Size"
+              start={60}
+              end={300}
+              step={20}
+              value={template}
+              onValueChange={settemplate}
+            />
           </group>
         </group>
 
@@ -687,9 +558,9 @@ const Layout: React.FC = () => {
           </group>
         </group>
 
-        <group data-gap="15" data-align="center" data-space="30">
+        <group data-gap="10" data-align="center" data-space="30">
           <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Basic page layout example
             </text>
           </group>

@@ -9,7 +9,7 @@ import TemplatePageHeader from "./TemplatePageHeader";
 import { usePaletteActions } from "../styles/paletteUtils";
 import { useTheme } from "../components/ThemeProvider";
 import { ArrowDown, Copy } from "lucide-react";
-import { getPalette } from "../styles/skin";
+import { getPalette, isColorLight } from "../styles/skin";
 import { useSnackbar } from "../components/snackbar/SnackbarContainer";
 import Ripple from "../components/Ripple";
 import MenuItem from "../components/MenuItem";
@@ -81,83 +81,160 @@ export const ColorPalette = [
   },
 ];
 
+type Palette = ReturnType<typeof getPalette>;
+type SwatchGroup = "Primary" | "Secondary";
+
+const paletteHex = (palette: Palette, group: SwatchGroup, key: string): string =>
+  (palette[`color${group}${key}` as keyof Palette] as string) ?? "";
+
+// Hex behind a textcolor suffix, matching the tokens skin.ts writes ("-text" follows the base lightness)
+const textHex = (palette: Palette, group: SwatchGroup, textcolor: string): string => {
+  if (textcolor === "-text") {
+    return isColorLight(paletteHex(palette, group, ""))
+      ? paletteHex(palette, group, "Darkest")
+      : paletteHex(palette, group, "UltraLight");
+  }
+  return paletteHex(palette, group, textcolor.charAt(1).toUpperCase() + textcolor.slice(2));
+};
+
 interface SwatchGridProps {
-  group: "Primary" | "Secondary";
+  group: SwatchGroup;
+  palette: Palette;
   onCopy: (hex: string, label: string) => void;
-  getHex: (group: "Primary" | "Secondary", paletteKey: string) => string;
 }
 
-const SwatchGrid: React.FC<SwatchGridProps> = ({ group, onCopy, getHex }) => (
-  <group
-    data-type="grid"
-    data-grid-template="110/columns-3"
-    data-gap="5"
-    data-contain=""
-  >
-    {ColorPalette.map((color, index) => {
-      const hex = getHex(group, color.paletteKey);
-      const prefix = group === "Primary" ? "main" : "secondary";
-      return (
-        <Ripple key={index}>
-          <group
-            key={index}
-            data-ink-color="neutral"
-            data-over-color="none"
-            data-contain=""
-            data-length="auto"
-            data-shrink="no"
-            data-direction="column"
-            data-justify="end"
-            data-gap="15"
-            data-width="auto"
-            data-space="20"
-            data-background={prefix + color.code}
-            data-color={prefix + color.textcolor}
-            data-wrap="no"
-            data-radius="25"
-            data-interactive=""
-            data-align="start"
-            data-cursor="pointer"
-            data-react="brightness"
-            onClick={() => onCopy(hex, `${group} ${color.name}`)}
-          >
-            <group data-height="20" data-align="start">
-              {color.name === "Base" && (
-                <group
-                  data-interact=""
-                  data-space="3"
-                  data-background={prefix + color.textcolor}
-                  data-width="auto"
-                  data-radius="10"
-                />
-              )}
-            </group>
+// Each swatch is a two-faced card. On a color change the card turns over: the face turning away
+// is frozen with the previous palette (inline hex), the face coming in reads the live tokens.
+const SwatchGrid: React.FC<SwatchGridProps> = ({ group, palette, onCopy }) => {
+  const base = paletteHex(palette, group, "");
+  const [flip, setFlip] = React.useState({ base, live: palette, prev: palette, back: false });
 
-            <group data-direction="column" data-width="auto">
-              <text data-ellipsis="" data-light="">
-                {color.description}
-              </text>
-              <text data-ellipsis="" data-font-type="hero" data-weight="700">
-                {color.name}
-              </text>
-            </group>
-            <group data-width="auto" data-gap="15">
-              <separator data-horizontal="" data-interact=""></separator>
-              <text
-                data-ellipsis=""
-                data-text-transform="uppercase"
-                data-font-feature="tnum"
-                data-opacity="50"
+  // A new base color turns every card over (derived state: no flip on mount or theme-mode change)
+  if (flip.base !== base) {
+    setFlip({ base, live: palette, prev: flip.live, back: !flip.back });
+  }
+
+  // The turn starts two frames after the faces are recolored, so the incoming face (and the
+  // theme CSS ThemeProvider writes in its effect) is painted while still hidden: no blank faces
+  const [rotated, setRotated] = React.useState(flip.back);
+  React.useEffect(() => {
+    if (rotated === flip.back) return;
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setRotated(flip.back));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [flip.back, rotated]);
+
+  const prefix = group === "Primary" ? "main" : "secondary";
+
+  return (
+    <group
+      data-type="grid"
+      data-grid-template="110/columns-3"
+      data-gap="5"
+      data-contain=""
+    >
+      {ColorPalette.map((color, index) => {
+        const hex = paletteHex(palette, group, color.paletteKey);
+
+        const renderFace = (isBack: boolean) => {
+          // showing: holds the live colors; visible: currently turned toward the viewer
+          const showing = flip.back === isBack;
+          const visible = rotated === isBack;
+          // The hidden face holds the previous palette, painted with its literal values
+          const faceHex = showing ? hex : paletteHex(flip.prev, group, color.paletteKey);
+          const frozenText = showing ? undefined : textHex(flip.prev, group, color.textcolor);
+
+          return (
+            <Ripple key={isBack ? "back" : "front"}>
+              <group
+                data-ink-color="neutral"
+                data-over-color="none"
+                data-contain=""
+                data-shrink="no"
+                data-direction="column"
+                data-justify="end"
+                data-gap="15"
+                data-space="20"
+                data-background={showing ? prefix + color.code : undefined}
+                data-color={showing ? prefix + color.textcolor : undefined}
+                style={showing ? undefined : { backgroundColor: faceHex, color: frozenText }}
+                data-wrap="no"
+                data-radius="25"
+                data-interactive=""
+                data-align="start"
+                data-cursor="pointer"
+                data-react="brightness"
+                data-backface-visibility="hidden"
+                data-rotate-y={isBack ? "180" : undefined}
+                data-pointer-event={visible ? undefined : "none"}
+                aria-hidden={!visible}
+                onClick={() => onCopy(hex, `${group} ${color.name}`)}
               >
-                {hex.replace("#", "")}
-              </text>
+                <group data-height="20" data-align="start">
+                  {color.name === "Base" && (
+                    <group
+                      data-interact=""
+                      data-space="3"
+                      data-background={showing ? prefix + color.textcolor : undefined}
+                      style={showing ? undefined : { backgroundColor: frozenText }}
+                      data-width="auto"
+                      data-radius="10"
+                    />
+                  )}
+                </group>
+
+                <group data-direction="column" data-width="auto">
+                  <text data-ellipsis="" data-light="">
+                    {color.description}
+                  </text>
+                  <text data-ellipsis="" data-font-type="hero">
+                    {color.name}
+                  </text>
+                </group>
+                <group data-width="auto" data-gap="15">
+                  <separator data-horizontal="" data-interact=""></separator>
+                  <text
+                    data-ellipsis=""
+                    data-text-transform="uppercase"
+                    data-font-feature="tnum"
+                    data-opacity="50"
+                  >
+                    {faceHex.replace("#", "")}
+                  </text>
+                </group>
+              </group>
+            </Ripple>
+          );
+        };
+
+        return (
+          <group key={index} data-perspective="1500">
+            <group
+              data-type="stack"
+              data-height="fit"
+              data-transform-style="preserve-3d"
+              data-transition-prop="transform"
+              data-duration="4.5"
+              // Kept on its own GPU layer, so a turn never starts by building one
+              data-will-change="transform"
+              // Wave out from 500 (Base, index 4): each step away starts 0.1s later
+              data-delay={index === 4 ? undefined : String(Math.abs(index - 4))}
+              data-rotate-y={rotated ? "180" : undefined}
+            >
+              {renderFace(false)}
+              {renderFace(true)}
             </group>
           </group>
-        </Ripple>
-      );
-    })}
-  </group>
-);
+        );
+      })}
+    </group>
+  );
+};
 
 // Tints & Blend — tokens defined in styles/controls/color.css
 
@@ -236,7 +313,7 @@ const MixSwatch: React.FC<MixSwatchProps> = ({ item, onCopy }) => {
           <text data-ellipsis="" data-light="">
             {item.description}
           </text>
-          <text data-ellipsis="" data-font-type="hero" data-weight="700">
+          <text data-ellipsis="" data-font-type="hero">
             {item.name}
           </text>
         </group>
@@ -257,14 +334,6 @@ const Colors: React.FC = () => {
   const { addSnackbar } = useSnackbar();
 
   const palette = getPalette(theme.colorPrimary, theme.colorSecondary);
-
-  const getHex = (
-    group: "Primary" | "Secondary",
-    paletteKey: string,
-  ): string => {
-    const key = `color${group}${paletteKey}` as keyof typeof palette;
-    return (palette[key] as string) ?? "";
-  };
 
   const copyHex = async (hex: string, label: string) => {
     try {
@@ -363,14 +432,14 @@ const Colors: React.FC = () => {
       />
 
       <group data-gap="30">
-        <group data-gap="15" data-align="center" data-space="30">
-          <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+        <group data-gap="30" data-align="end" data-justify="space-between" data-space="30" >
+
+
+          <group data-direction="column" data-gap="10" data-width="auto">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Primary Color
             </text>
-          </group>
-          <group data-gap="30">
-            <text
+                        <text
               data-wrap="wrap"
               data-light=""
               data-line="20"
@@ -379,7 +448,13 @@ const Colors: React.FC = () => {
               The selected color will define the UI, with additional shades
               generated automatically.
             </text>
-            <separator data-vertical="adaptive-1200" data-height=""></separator>
+          </group>
+
+
+
+          <group data-gap="20" data-width="auto" data-align="center">
+
+            <separator data-vertical="adaptive-1200" data-height="30"></separator>
             <Popover
               data-direction="row"
               content={
@@ -406,22 +481,26 @@ const Colors: React.FC = () => {
                 data-gap="15"
                 data-autofit="1-800"
               >
-                <group
+<Ripple>
+                  <group
                   data-interact=""
                   data-direction="column"
                   data-react="background"
                   data-over-color="neutral"
-                  data-space="15"
-                  data-radius="15"
+                  data-space="20"
+                  data-radius="20"
+                                    data-contain=""
+                  data-ink-color="neutral"
                 >
                   <text data-weight="700">Swatches</text>
                   <text data-opacity="30">Select from presets</text>
                 </group>
+</Ripple>
               </group>
             </Popover>
-            <separator data-vertical="adaptive" data-height=""></separator>
+            <separator data-vertical="adaptive" data-height="30"></separator>
             <CustomColorPicker target="primary" />
-            <separator data-vertical="adaptive" data-height=""></separator>
+            <separator data-vertical="adaptive" data-height="30"></separator>
             <Popover
 
 bottomsheet
@@ -542,42 +621,49 @@ bottomsheet
                 data-gap="5"
                 data-autofit="1-800"
               >
-                <group
+<Ripple>
+                  <group
                   data-interact=""
                   data-direction="column"
                   data-react="background"
                   data-over-color="neutral"
-                  data-space="15"
-                  data-radius="15"
+                  data-space="20"
+                  data-radius="20"
+                  data-contain=""
+                  data-ink-color="neutral"
                 >
                   <text data-weight="700">Export</text>
                   <text data-opacity="30">Grab palette files</text>
                 </group>
+</Ripple>
               </group>
             </Popover>
           </group>
         </group>
-        <SwatchGrid group="Primary" onCopy={copyHex} getHex={getHex} />
+        <SwatchGrid group="Primary" palette={palette} onCopy={copyHex} />
       </group>
 
       <group data-gap="30">
-        <group data-gap="15" data-align="center" data-space="30">
-          <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+        <group data-gap="30" data-align="end" data-justify="space-between" data-space="30"  >
+          <group data-direction="column" data-gap="10" data-width="auto">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Secondary Color
             </text>
-          </group>
-          <group data-gap="30">
+
             <text
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="240"
+              data-max-length="280"
             >
               The selected color will define the UI, with additional shades
               generated automatically.
             </text>
-            <separator data-vertical="adaptive-1200" data-height=""></separator>
+
+          </group>
+          <group data-gap="20" data-width="auto" data-align="center" >
+
+            <separator data-vertical="adaptive-1200" data-height="30"></separator>
             <Popover
             data-direction="row"
               content={
@@ -604,30 +690,34 @@ bottomsheet
                 data-gap="5"
                 data-autofit="1-800"
               >
-                <group
+<Ripple>
+                  <group
                   data-interact=""
                   data-direction="column"
                   data-react="background"
                   data-over-color="neutral"
-                  data-space="15"
-                  data-radius="15"
+                  data-space="20"
+                  data-radius="20"
+                  data-ink-color="neutral"
+                  data-contain=""
                 >
                   <text data-weight="700">Swatches</text>
                   <text data-opacity="30">Select from presets</text>
                 </group>
+</Ripple>
               </group>
             </Popover>
-            <separator data-vertical="adaptive" data-height=""></separator>
+            <separator data-vertical="adaptive" data-height="30"></separator>
             <CustomColorPicker target="secondary" />
           </group>
         </group>
-        <SwatchGrid group="Secondary" onCopy={copyHex} getHex={getHex} />
+        <SwatchGrid group="Secondary" palette={palette} onCopy={copyHex} />
       </group>
 
       <group data-gap="30">
-        <group data-gap="15" data-align="center" data-space="30">
+        <group data-gap="10" data-align="center" data-space="30">
           <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Tints & Blend
             </text>
           </group>
@@ -636,7 +726,7 @@ bottomsheet
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="300"
+              data-max-length="400"
             >
               Theme colors washed into the surface, adapting to dark mode, and
               blended into each other in OKLCH for clean midtones.
@@ -656,9 +746,9 @@ bottomsheet
       </group>
 
       <group data-gap="30">
-        <group data-gap="15" data-align="center" data-space="30">
+        <group data-gap="10" data-align="center" data-space="30">
           <group data-direction="column" data-gap="10">
-            <text data-wrap="wrap" data-font-type="hero" data-text-size="large">
+            <text data-wrap="wrap" data-font-type="hero" data-text-size="large" data-line="1">
               Neutral Scale
             </text>
           </group>
@@ -667,7 +757,7 @@ bottomsheet
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="300"
+              data-max-length="400"
             >
               Neutral shades automatically adapt to light and dark mode,
               ensuring consistent contrast and readability across the entire UI.
@@ -740,8 +830,8 @@ bottomsheet
       </group>
 
       <group data-gap="30">
-        <group data-direction="column" data-gap="15" data-space="30">
-          <text data-font-type="hero" data-text-size="large" data-wrap="wrap">
+        <group data-direction="column" data-gap="10" data-space="30">
+          <text data-font-type="hero" data-text-size="large" data-wrap="wrap" data-line="1">
             Base Colors
           </text>
           <text

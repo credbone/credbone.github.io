@@ -291,7 +291,7 @@ data-width="auto"
     <group data-length="120" data-adaptive="mobile-600"></group>
 <separator data-vertical="" data-height=""></separator>
  <group data-contain="" data-direction="column" data-gap="10" data-space="30">
-  <text data-text-size="large" data-font-type="hero">Sidebar</text>
+  <text data-text-size="large" data-font-type="hero" data-line="1">Sidebar</text>
   <text data-wrap="wrap" data-length="200" data-line="1.3" data-opacity="50">Example Sidebar Navigation, customizable to display advanced UI for specific requirements.</text>
   </group>
 </group>

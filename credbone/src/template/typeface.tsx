@@ -114,7 +114,7 @@ const Typeface: React.FC = () => {
 <group data-height="20"></group>
       <group data-direction="column" data-gap="10" data-space-horizontal="20">
         
-<text  data-font-type="hero" data-text-size="large">
+<text  data-font-type="hero" data-text-size="large" data-line="1">
                   Preview
                 </text>
                 <text data-wrap="wrap" data-line="1.5" data-opacity="60" >
@@ -277,7 +277,7 @@ trackRightProps={{"data-opacity":"10"}}
 
 
 <group data-direction="column" data-gap="10" data-space="20">
-<text  data-font-type="hero" data-text-size="large">
+<text  data-font-type="hero" data-text-size="large" data-line="1">
 Character
                 </text>
                 <text data-wrap="wrap" data-line="1.5" data-opacity="60" >
