@@ -38,7 +38,7 @@ export const ColorPalette = [
     paletteKey: "Light",
   },
   {
-    textcolor: "-darker",
+    textcolor: "-text",
     code: "-soft",
     name: "Soft",
     description: "400",
@@ -374,7 +374,7 @@ const Colors: React.FC = () => {
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="240"
+              data-max-length="320"
             >
               The selected color will define the UI, with additional shades
               generated automatically.

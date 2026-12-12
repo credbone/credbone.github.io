@@ -2,24 +2,26 @@
 export const colors = [
   { code: "#934f9a", name: "Purple", description: "A rich shade of purple." },
   { code: "#544f9a", name: "Indigo", description: "A deep blueish-purple color." },
-  { code: "#0066ff", name: "Blue", description: "A vibrant blue color." },
+  { code: "#4a72c9", name: "Denim", description: "A muted, slightly dusty blue." },
   { code: "#598b7f", name: "Teal", description: "A greenish-blue shade." },
-  { code: "#8fa17b", name: "Sage", description: "A soft gray-green that bridges teal and green." },
-  { code: "#adbb88", name: "Green", description: "A classic green color." },
-  { code: "#7a7b53", name: "Moss", description: "A muted earthy tone leading toward olive." },
-  { code: "#5f6040", name: "Olive", description: "A grounded, natural greenish-brown." },
+  { code: "#8fa17b", name: "Sage", description: "A soft gray-green that bridges teal and olive." },
+  // { code: "#adbb88", name: "Green", description: "A classic green color." },
+  // { code: "#7a7b53", name: "Moss", description: "A muted earthy tone leading toward olive." },
+  { code: "#7b7c50", name: "Olive", description: "A grounded, natural greenish-brown." },
   { code: "#b7a15c", name: "Sand", description: "A warm tan tone between olive and yellow." },
   { code: "#ebd187", name: "Yellow", description: "A bright yellow hue." },
   { code: "#e7a35f", name: "Amber", description: "A golden-orange bridging yellow and copper." },
   // { code: "#cf6a37", name: "Rust", description: "A darker orange-brown blending amber and copper." },
   // { code: "#c35731", name: "Copper", description: "A warm reddish-brown tone with metallic depth." },
   { code: "#d46a3d", name: "Clay", description: "A soft earthy orange easing transition from copper." },
-  { code: "#e97a56", name: "Terracotta", description: "A clay-red shade connecting copper and coral." },
+  { code: "#b5513f", name: "Brick", description: "A deep, fired red-brown one step past clay." },
+  // { code: "#b85a73", name: "Rose", description: "A dusty rose bridging brick and peach." },
   // { code: "#ff8c6a", name: "Coral", description: "A warm orange-pink shade." },
   // { code: "#ffa88a", name: "Salmon", description: "A soft pinkish-orange bridging coral and peach." },
   { code: "#ffb497", name: "Peach", description: "A soft, pastel peach shade.", separator: "true" },
-  { code: "#03dac5", name: "Mint", description: "A refreshing greenish-blue color." },
-  { code: "#e0e721", name: "Neon Yellow", description: "A bright, high-energy yellow hue." },
+  { code: "#0066ff", name: "Blue", description: "A vibrant blue color." },
+  { code: "#1fcbb8", name: "Mint", description: "A refreshing greenish-blue color." },
+  { code: "#d6dc3c", name: "Neon Yellow", description: "A bright, high-energy yellow hue." },
 ];
 
 
@@ -30,20 +32,20 @@ export const seccolors = [
   { "code": "#2D3E75", "name": "Midnight Blue", "description": "A very dark, muted blue." },
   { "code": "#4568B3", "name": "Steel Blue", "description": "A soft grayish blue." },
   // { "code": "#6A8EAE", "name": "Steel Blue", "description": "A muted blue with gray." },
-  { "code": "#709CD0", "name": "Sky Blue", "description": "A light, muted blue." },
-  { "code": "#9BD1E5", "name": "Aqua Breeze", "description": "A fresh blue-green tone." },
+  { "code": "#709CD0", "name": "Sky Blue", "description": "A light, muted blue.", "separator": "true" },
+  // { "code": "#9BD1E5", "name": "Aqua Breeze", "description": "A fresh blue-green tone." },
+
   { "code": "#49c5b6", "name": "Turquoise", "description": "A vibrant turquoise shade." },
-
   { "code": "#57A773", "name": "Emerald Leaf", "description": "A vibrant, lush green." },
-  { "code": "#157145", "name": "Pine Forest", "description": "A rich, deep green." },
+  { "code": "#157145", "name": "Pine Forest", "description": "A rich, deep green.", "separator": "true" },
 
-  { "code": "#EBD494", "name": "Golden Sand", "description": "A warm, creamy beige.", "separator": "true" },
-  { "code": "#AA562C", "name": "Copper", "description": "A warm reddish-brown." },
+  { "code": "#EBD494", "name": "Golden Sand", "description": "A warm, creamy beige." },
+  // { "code": "#AA562C", "name": "Copper", "description": "A warm reddish-brown." },
   // { "code": "#A85751", "name": "Rustic Red", "description": "A bold red with earthy tones." },
 
   { "code": "#C97B84", "name": "Blush Rose", "description": "A muted rose pink." },
   { "code": "#7D2E68", "name": "Royal Plum", "description": "A deep, regal purple." },
-  { "code": "#251351", "name": "Midnight Violet", "description": "A dark, mysterious violet.", "separator": "true" },
+  { "code": "#33206b", "name": "Midnight Violet", "description": "A dark, mysterious violet.", "separator": "true" },
 
   { "code": "#2F3E46", "name": "Deep Onyx", "description": "A rich, dark charcoal." }
 
@@ -78,24 +80,25 @@ export const democolors = [
 
 
 { code: "#6A2333", name: "Garnet Earth" },
-{ code: "#8E4A57", name: "Clay Plum" },
-{ code: "#B96A6E", name: "Desert Rose" },
-{ code: "#D89A8F", name: "Sunbaked Blush" },
-{ code: "#F2C6B8", name: "Warm Petal" },
+{ code: "#944251", name: "Clay Plum" },
+{ code: "#c26169", name: "Desert Rose" },
+{ code: "#dd9388", name: "Sunbaked Blush" },
+{ code: "#f4c4b8", name: "Warm Petal" },
 
-{ code: "#E96A4E", name: "Terracotta Flame" },
-{ code: "#D97A3A", name: "Copper Clay" },
+{ code: "#cc4c3e", name: "Ember Red" },
 { code: "#C46A2E", name: "Burnt Sienna" },
+// { code: "#E96A4E", name: "Terracotta Flame" },
+// { code: "#D97A3A", name: "Copper Clay" },
 { code: "#D89A3C", name: "Amber Grain" },
 { code: "#F2B35C", name: "Golden Ochre" },
 { code: "#F6CF8A", name: "Honey Dune" },
-{ code: "#E6B96B", name: "Harvest Sand" },
+// { code: "#E6B96B", name: "Harvest Sand" },
 
 { code: "#B7B24A", name: "Olive Bloom" },
 { code: "#8FA046", name: "Moss Field" },
 { code: "#5E6A3D", name: "Deep Olive" },
 { code: "#3E5A2F", name: "Forest Moss" },
-{ code: "#2F4A28", name: "Woodland Green" },
+// { code: "#2F4A28", name: "Woodland Green" },
 { code: "#1F3A22", name: "Evergreen Shade" }
 
 
