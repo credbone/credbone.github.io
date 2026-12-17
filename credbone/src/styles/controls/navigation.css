@@ -141,6 +141,7 @@ nav[launcher][data-normal] .button.menu { height: 60px; width: 60px; }
 {
    [data-name="side_nav"]{position: absolute;}
    [data-name="side_nav"][data-expanded="open"] { box-shadow: var(--elevation_2);}
+   [data-expanded="open"][data-sub-expanded="close"] [data-adaptive="sub-open-state"] {display: none;}
    /* [dir="rtl"] [data-name="side_nav"]{left:0; right:initial} */
 
 
@@ -210,9 +211,9 @@ nav[launcher][data-normal] .button.menu { height: 60px; width: 60px; }
 @media (max-width: 800px) 
 
 {
-    [data-name="side_nav-inner"]{width: 300px; min-width: 70px; transition:  .225s; transition-property: width, transform,flex-basis;}
+    [data-name="side_nav-inner"]{width: 300px; min-width: 90px; transition:  .225s; transition-property: width, transform,flex-basis;}
     [data-sub-expanded="open"][data-expanded="open"][data-name="side_nav"]{width: 370px;}
-    [data-sub-expanded="open"][data-expanded="open"][data-name="side_nav"] [data-name="side_nav-inner"]{width: 70px; }
+    [data-sub-expanded="open"][data-expanded="open"][data-name="side_nav"] [data-name="side_nav-inner"]{width: 90px; }
 
 
     /* [data-sub-expanded="close"][data-expanded="open"]  [data-name="side_nav-wrapper"]{padding: 25px;} */
@@ -260,7 +261,7 @@ nav[launcher][data-normal] .button.menu { height: 60px; width: 60px; }
 
 
 [data-expanded="open"][data-name="side_nav"]{width: 300px;}
-[data-expanded="close"][data-name="side_nav"]{width: 70px;}
+[data-expanded="close"][data-name="side_nav"]{width: 90px;}
 
 
 

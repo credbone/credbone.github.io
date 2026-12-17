@@ -8,11 +8,11 @@ const ThemePickerNav: React.FC = () => {
     data-position="bottom"
     // data-sticky="bottom"
   >
-    <group data-space-horizontal="30">
+    <group data-space-horizontal="20">
       <separator data-horizontal=""></separator>
     </group>
 
-    <group data-space="30" data-background="main-background">
+    <group data-space="20" data-background="main-background">
       <Popover
       data-direction="row"
         placement="top"
@@ -32,11 +32,12 @@ const ThemePickerNav: React.FC = () => {
       >
         <group
           data-cursor="pointer"
-          data-radius="10"
+          data-radius="15"
           data-align="center"
           data-interactive=""
           data-gap="10"
-          data-space="15"
+          data-space-vertical="15"
+          data-space-horizontal="20"
         >
           <text data-weight="700" data-ellipsis="">
             Change Theme

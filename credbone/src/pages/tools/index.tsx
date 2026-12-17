@@ -250,7 +250,7 @@ data-contain=""
       >
         <group
           ref={railRef}
-          data-space="30"
+          data-space="20"
           data-scroll=""
           data-scrollbar="none"
           data-align="start"

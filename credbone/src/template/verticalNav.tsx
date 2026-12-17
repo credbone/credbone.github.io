@@ -232,8 +232,8 @@ return () => {
         data-placement="left"
         data-shrink="no"
         data-name="side_nav"
-        data-radius={isNavOpen ? "25-desktop" : "20-desktop"}
-        data-float="30-desktop"
+      //  data-radius={isNavOpen ? "25-desktop" : "20-desktop"}
+    //    data-float="30-desktop"
         data-margin-right="0"
         data-background="main-background"
         data-expanded={isNavOpen ? "open" : "close"}
@@ -242,12 +242,13 @@ return () => {
         //data-length={isNavOpen ? "300" : "70"}
         data-height="fit"
         //data-elevation={isNavOpen ? "2" : ""}
-        data-border=""
+     //   data-border=""
         data-index="104"
         data-align="start"
         data-wrap="no"
         //data-direction="column"
         data-contain=""
+        
         
        // data-transition-prop="border-radius"
         {...props}
@@ -260,7 +261,7 @@ return () => {
           data-scroll=""
           data-scrollbar="none"
           data-direction="column"
-          data-border=""
+         // data-border=""
           data-index="2"
           data-overscroll-behavior="contain"
         >
@@ -271,7 +272,7 @@ return () => {
             data-weight="600"
            // data-space={isNavOpen && !isSubNavOpen ? "20" : "10"}
 
-            data-space="nav-space-10-20"
+            data-space="20"
            // data-special-space={isSubNavOpen ? "10" : undefined}
 
 
@@ -299,7 +300,7 @@ return () => {
                     data-interactive=""
                     data-space="10"
                     data-gap="10"
-                    data-radius="10"
+                    data-radius="15"
                     data-align="center"
                     data-wrap="no"
                   >
@@ -315,7 +316,7 @@ return () => {
             </Tooltip>
             <separator
               data-horizontal=""
-              data-interval="nav-interval-5-15"
+              data-interval="10"
 
                data-duration="2.25"
             data-transition-prop="margin"
@@ -337,7 +338,7 @@ return () => {
               content={isSubNavOpen && isNavOpen ? <group ref={toggleRef} data-option-radius="15"> <ThemeToggle /></group> : ""}
             >
 
-<group            data-position="bottom"       data-adaptive="mobile">
+<group            data-position="bottom" data-option-radius="15"      data-adaptive="mobile">
 {isSubNavOpen ? 
                 
                
@@ -351,9 +352,11 @@ return () => {
                 data-contain=""
                 data-space="10"
                 data-gap="10"
-                data-radius="10"
+                data-radius="15"
                 data-align="center"
                 data-wrap="no"
+
+                
 
               >
                 <ThemeIcon /> </group>
@@ -383,11 +386,13 @@ return () => {
                 data-align="center"
                 data-wrap="no"
                 data-adaptive="desktop"
+              //  data-background="red"
+                data-option-radius="15"
               >
                 {isNavOpen ? <ThemeToggle /> : <>
                 
                 <Ripple>
-                  <group data-cursor="pointer" data-contain="" data-interactive="color" data-space="10" data-gap="10"  data-radius="10"><ThemeIcon /></group>
+                  <group data-cursor="pointer"  data-contain="" data-interactive="color" data-space="10" data-gap="10"  data-radius="15"><ThemeIcon /></group>
                 </Ripple>
                 </>}
                 {/* {isSubNavOpen && isNavOpen ? <ThemeIcon /> : isNavOpen ? <ThemeToggle /> : <ThemeIcon />} */}
@@ -397,7 +402,7 @@ return () => {
 
             <separator
               data-horizontal=""
-                            data-interval="nav-interval-5-15"
+                            data-interval="10"
 
                data-duration="2.25"
             data-transition-prop="margin"
@@ -425,7 +430,7 @@ return () => {
                 data-contain=""
                 data-space="10"
                 data-gap="10"
-                data-radius="10"
+                data-radius="15"
                 data-align="center"
                 data-wrap="no"
                 onClick={handleTap}
@@ -470,6 +475,10 @@ return () => {
           </group>
         </group>
 
+<group data-adaptive="sub-open-state" data-space-vertical="30" data-height="fit" data-width="auto">
+  <separator data-vertical="" data-height="fit"></separator>
+</group>
+
         <group
           data-width="auto"
           data-adaptive="mobile"
@@ -493,7 +502,7 @@ return () => {
 
       <group
         data-name="side_nav-space"
-        data-length="100"
+        data-length="90"
         data-adaptive="desktop"
       ></group>
     </>

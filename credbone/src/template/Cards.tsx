@@ -1060,7 +1060,7 @@ const Cards: React.FC = () => {
               data-index="3"
               data-width="auto"
               data-space-top="30"
-              data-space-horizontal={isSticky ? "60" : "30"}
+              data-space-horizontal="30"
               data-duration=".125"
             >
               <group

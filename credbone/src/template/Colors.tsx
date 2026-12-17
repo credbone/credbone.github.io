@@ -654,7 +654,7 @@ bottomsheet
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="280"
+              data-max-length="320"
             >
               The selected color will define the UI, with additional shades
               generated automatically.
@@ -726,7 +726,7 @@ bottomsheet
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="400"
+              data-max-length="500"
             >
               Theme colors washed into the surface, adapting to dark mode, and
               blended into each other in OKLCH for clean midtones.
@@ -757,7 +757,7 @@ bottomsheet
               data-wrap="wrap"
               data-light=""
               data-line="20"
-              data-max-length="400"
+              data-max-length="500"
             >
               Neutral shades automatically adapt to light and dark mode,
               ensuring consistent contrast and readability across the entire UI.

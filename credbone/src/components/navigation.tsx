@@ -9,6 +9,7 @@ import { SvgHamburger, SvgPlus } from "./svg";
 import {
   ArrowLeft,
   PencilRuler,
+  PlusIcon,
   Search,
 } from "lucide-react";
 import { useCurrentHeader } from "./TitleUpdater";
@@ -468,7 +469,7 @@ const LeftNavigation: React.FC<{
             data-color={isSubNavOpen ? "main-text" : ""}
             data-width="auto"
             data-name="nav-item"
-            data-radius="10"
+            data-radius="15"
             data-contain=""
             data-interactive=""
             data-adaptive={item.adaptive}
@@ -502,8 +503,9 @@ const LeftNavigation: React.FC<{
                     {item.label}
                   </text>
                   <group data-width="auto" data-position="right">
-                    <icon data-length="30">
-                      <SvgPlus />
+                    <icon data-length="30" data-opacity="40">
+                      {/* <SvgPlus/> */}
+                      <PlusIcon size={20} strokeWidth={1.5} />
                     </icon>
                   </group>
                   {item.vertical === "true" && (
@@ -516,7 +518,7 @@ const LeftNavigation: React.FC<{
         ) : item.type === "separator" ? (
           <group key={index}>
             <separator
-              data-interval="nav-interval-5-15"
+              data-interval="10"
               data-duration="2.25"
               data-transition-prop="margin"
               data-horizontal=""
@@ -534,7 +536,7 @@ const LeftNavigation: React.FC<{
             data-type="group"
             data-width="auto"
             data-name="nav-item"
-            data-radius="10"
+            data-radius="15"
             data-contain=""
             data-interactive=""
             // className={({ isActive }) => isActive ? 'active' : ''}

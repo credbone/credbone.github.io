@@ -110,7 +110,7 @@ const VerticalSubNav: React.FC<VerticalSubNavProps> = ({ isOpen, onClose }) => {
            
             data-wrap="no"
             data-gap="5"
-            data-space="30"
+            data-space="20"
             data-direction="column"
           >
             {/* <group
@@ -133,7 +133,7 @@ data-cursor="pointer"
             {navItems.map((item, index) => (
               <group key={index}  data-weight="600" data-gap="5">
                 {item.separator === "true" && (
-                  <separator data-horizontal="" data-interval="20"></separator>
+                  <separator data-horizontal="" data-interval="15"></separator>
                 )}
                 <NavLink
                 aria-label={item.label}
@@ -150,7 +150,7 @@ data-cursor="pointer"
                   data-contain=""
                   data-shrink="no"
                   data-interactive=""
-                  data-radius="10"
+                  data-radius="15"
                   onClick={() => {
                     //   onClose();
                     handleItemClick();
@@ -158,7 +158,8 @@ data-cursor="pointer"
                 >
                   <Ripple>
                     <group
-                      data-space="15"
+                      data-space-vertical="15"
+                      data-space-horizontal="20"
                       data-wrap="no"
                       data-align="center"
                       data-gap="5"

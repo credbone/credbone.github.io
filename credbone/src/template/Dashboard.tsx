@@ -459,9 +459,9 @@ const Dashboard: React.FC = () => {
           <group>
             <text
               data-text-align="center"
-              data-opacity="60"
+              data-opacity="50"
               data-wrap="wrap"
-              data-line="1.5"
+              data-line="1.3"
             >
               Tap a widget for details. Drag to rearrange.
             </text>
@@ -529,7 +529,7 @@ const Dashboard: React.FC = () => {
                   data-rotate-y="180"
                   //    data-background="context"
                   //   data-border=""
-                  data-space="20"
+                  data-space="10"
                   // data-gap="15"
                   aria-hidden={!isFlipped}
                 >
@@ -539,6 +539,7 @@ const Dashboard: React.FC = () => {
                     data-justify="center"
                     data-direction="column"
                     data-gap="15"
+                    data-space="5"
                   >
                     <group data-width="auto">
                       <group data-space="15">
@@ -550,9 +551,9 @@ const Dashboard: React.FC = () => {
                     </group>
                     <text
                       data-text-align="center"
-                      data-opacity="60"
+                      data-opacity="50"
                       data-wrap="wrap"
-                      data-line="1.5"
+                      data-line="1.3"
                     >
                       {item.description}
                     </text>
@@ -564,7 +565,7 @@ const Dashboard: React.FC = () => {
                     data-space-horizontal="20"
                     data-interactive=""
                     data-cursor="pointer"
-                    data-radius="15"
+                    data-radius="20"
                     //  data-width="auto"
                     data-align="center"
                     data-direction="column"

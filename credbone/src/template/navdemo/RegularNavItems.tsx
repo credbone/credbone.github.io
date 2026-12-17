@@ -162,7 +162,7 @@ const RegularNavItems: React.FC = () => {
         data-align="start"
       >
         <group data-direction="column" data-gap="10" data-space="30">
-          <text data-font-type="hero" data-text-size="large" data-ellipsis="" data-line="1">
+          <text data-font-type="hero" data-text-size="large" data-wrap="wrap" data-line="1">
             Tile Navigation
           </text>
 
@@ -179,7 +179,7 @@ const RegularNavItems: React.FC = () => {
 
         <group
           data-elevation="2"
-          data-radius="25"
+          data-radius="30"
           data-border=""
           data-background="context"
           data-length="400"
@@ -211,7 +211,7 @@ const RegularNavItems: React.FC = () => {
               >
                   <group
                     data-contain=""
-                    data-radius="15"
+                    data-radius="20"
                     data-interactive=""
                     data-over-color="neutral"
                     data-cursor="pointer"
@@ -261,7 +261,7 @@ const RegularNavItems: React.FC = () => {
               }}
             >
               <group
-                data-radius="15"
+                data-radius="20"
                 data-background="main-alpha-15"
                 data-height="fit"
               ></group>
@@ -272,7 +272,7 @@ const RegularNavItems: React.FC = () => {
         <separator data-horizontal="dotted" data-opacity="20"></separator>
 
         <group data-direction="column" data-gap="10" data-space="30">
-          <text data-font-type="hero" data-text-size="large" data-ellipsis="" data-line="1">
+          <text data-font-type="hero" data-text-size="large" data-wrap="wrap" data-line="1">
             Pill Navigation
           </text>
 
