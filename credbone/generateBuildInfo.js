@@ -6,7 +6,15 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const buildInfo = {
-  buildDateTime: new Date().toLocaleString(),
+  // Fixed locale + 24-hour clock so the output is the same on every OS
+  buildDateTime: new Date().toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }),
   version: process.env.REACT_APP_VERSION || "Version not available"
 };
 
