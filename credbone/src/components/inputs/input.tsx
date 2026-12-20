@@ -1,5 +1,4 @@
 
-import classNames from "classnames";
 import React, {
   InputHTMLAttributes,
   PropsWithChildren,
@@ -39,7 +38,7 @@ export interface UncontrolledInputProps
   icon?: any;
   inputBox?: boolean;
   minimal?: boolean;
-  button?: ReactElement;
+  suffix?: ReactElement;
   rules?: any;
   name?: string;
   control?: never;
@@ -107,7 +106,7 @@ const InputInner: React.FC<InputProps> = React.forwardRef<
       icon,
       inputBox = false,
       placeholder = " ",
-      button,
+      suffix,
       invalid,
       isTouched,
       isDirty,
@@ -130,8 +129,6 @@ const InputInner: React.FC<InputProps> = React.forwardRef<
       ...rest,
     };
     const size = "compact";
-    // const antClassName = "form_field_ant";
-    // let isAnt = false;
 
     switch (type) {
 
@@ -202,18 +199,12 @@ const InputInner: React.FC<InputProps> = React.forwardRef<
 
     let content = ![InputType.Checkbox, InputType.Radio].includes(type) ? (
       <FormField
-        className={classNames(className, {
-          //   hasValue: (!isTouched && inputProps.defaultValue) || hasValue,
-          error: invalid,
-          touched: isTouched,
-          dirty: isDirty,
-        })}
+        invalid={!!invalid}
         label={label}
         translateLabel={translateLabel}
-        button={button}
+        suffix={suffix}
         icon={icon}
         dataLength={dataLength}
-       // isAnt={isAnt}
         labelPosition={labelPosition}
         error={error?.message}
         borderLess={borderLess}
@@ -260,24 +251,31 @@ export const Password: React.FC<InputProps> = React.forwardRef<
     <Input
       ref={ref}
       type={show ? "text" : "password"}
-      button={
+      suffix={
         <>
           <separator data-vertical="" data-height="input"></separator>
           <Tooltip
-            
+            motion="zoom"
             content={show ? ("Hide Password") : ("Show Password")}
           >
-            <div
-              className="button"
+            <group
+             data-interactive
               data-height="input"
               data-length="input"
+              data-align="center"
+              data-justify="center"
+              data-direction="column"
+              data-cursor="pointer"
+
+               data-radius-bottom-right="input" data-radius-top-right="input" 
+
               onClick={() => {
                 setShow((sh) => !sh);
                 clearTimeout(blurTimeout);
               }}
             >
-              <icon>{show ? <Eye size={20}/> : <EyeClosed size={20}/>}</icon>
-            </div>
+              <group data-width="auto" data-interact="">{show ? <Eye size={20} strokeWidth={1.5}/> : <EyeClosed strokeWidth={1.5} size={20}/>}</group>
+            </group>
           </Tooltip>
         </>
       }

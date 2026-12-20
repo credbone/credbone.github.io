@@ -42,15 +42,15 @@ function SearchFloating({
         >
           <label
             data-align="center"
-            className="field"
+            data-name="field"
             data-label="left"
             data-multi-element=""
             data-length="autofit"
             data-space-horizontal="15"
             data-space-right="10"
           >
-            <div className="form_fields">
-              <div className="field_cont" data-height="60" data-gap="15">
+            <group data-name="field-box">
+              <group data-name="field-content" data-wrap="no" data-height="60" data-gap="15">
                 <group
                   data-length="30"
                   data-align="center"
@@ -102,8 +102,8 @@ function SearchFloating({
                     </group>
                   </Tooltip>
                 )}
-              </div>
-            </div>
+              </group>
+            </group>
           </label>
         </group>
 

@@ -1,4 +1,3 @@
-import classNames from "classnames";
 import { ReactElement, HTMLAttributes, PropsWithChildren } from "react";
 //import useTranslation from "../../../utils/hooks/useTranslation";
 
@@ -6,15 +5,14 @@ export type LabelPosition = "left";
 
 export interface FormFieldProps {
   label?: string;
-  className?: string;
   dataLength?: string;
   translateLabel?: boolean;
-  isAnt?: boolean;
-  button?: ReactElement;
+  suffix?: ReactElement;
   icon?: any;
   labelPosition?: LabelPosition;
   borderLess?: boolean;
   error?: string;
+  invalid?: boolean;
   size?: string;
 }
 export const FormField: React.FC<
@@ -22,67 +20,63 @@ export const FormField: React.FC<
 > = ({
   icon,
   label,
-  className,
   translateLabel = true,
-  button,
+  suffix,
   children,
   dataLength,
-  isAnt,
   labelPosition,
   borderLess = false,
   error,
+  invalid,
   size,
   ...rest
 }) => {
  // const { t } = useTranslation();
   const labelText = label && translateLabel ? (label) : label;
   return (
-    <div
+    <group
+      data-name="field"
       data-label={labelPosition}
-      className={classNames("field", className, { third_part: isAnt })}
+      data-invalid={invalid ? "true" : undefined}
       data-length={dataLength}
       data-size={size}
       {...rest}
     >
       <label
-        className={
-          "form_fields " +
-          classNames({
-            validationError: error,
-          })
-        }
+        data-name="field-box"
+        data-error={error ? "true" : undefined}
       >
         {!labelPosition && labelText && (
-          <div className="data_label">
+          <group data-name="field-label" data-wrap="no" >
             <text data-ellipsis="">{labelText}</text>
-          </div>
+          </group>
         )}
 
-        <div className="field_cont">
+        <group data-name="field-content" data-wrap="no">
           {icon && (
             <>
-              <icon data-space-horizontal="input" data-length="input">{icon}</icon>
+              <group data-align="center" data-direction="column" data-length="input">{icon}</group>
               {!borderLess && (
                 <separator data-vertical="" data-height="20"></separator>
               )}
             </>
           )}
           {labelPosition === "left" && labelText && (
-            <div className="data_label">
+            <group data-name="field-label" data-wrap="no" data-width="auto">
               <text data-margin="input" data-ellipsis="">
                 {labelText}
               </text>
               <separator data-vertical="" data-height="20"></separator>
-            </div>
+            </group>
           )}
 
           {children}
-          {button}
+          {suffix}
 
-          {!borderLess && <i />}
-        </div>
+          {!borderLess && <group data-name="field-frame" />}
+        </group>
         {error ? <errormessage>{error}</errormessage> : null}
       </label>
-    </div>
+    </group>
   );
 };

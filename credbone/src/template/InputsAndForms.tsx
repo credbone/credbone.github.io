@@ -4,8 +4,9 @@ import Input, { Password } from "../components/inputs/input";
 import { IconHome, IconMore, IconSearch } from "../components/icon/credIcons";
 import Ripple from "../components/Ripple";
 import Tooltip from "../components/tooltip";
-import { Key } from "lucide-react";
+
 import TemplatePageHeader from "./TemplatePageHeader";
+import { Key } from "lucide-react";
 
 const InputsAndForms: React.FC = () => {
   return (
@@ -41,13 +42,14 @@ const InputsAndForms: React.FC = () => {
           <group data-direction="column" data-gap="10">
             <Input
               name="demo"
+             // borderLess={true}
               icon={<IconSearch size={20} />}
               size="large"
               type="text"
               label="Field Label"
               placeholder="Placeholder"
               dataLength="fit"
-              button={
+              suffix={
                 <>
                   <group
                     data-radius-bottom-right="input"
@@ -100,7 +102,7 @@ const InputsAndForms: React.FC = () => {
               label="Field Label"
               placeholder="Placeholder"
               dataLength="fit"
-              button={
+              suffix={
                 <>
                   <group
                     data-radius-bottom-right="input"
@@ -122,14 +124,16 @@ const InputsAndForms: React.FC = () => {
                     <separator data-vertical="" data-height="fit"></separator>
 
                     <Tooltip content="Action">
-                      <group data-width="auto" data-height="fit">
+                      <group data-length="input" data-height="fit">
                         <Ripple>
                           <group
-                            data-width="auto"
-                            data-space="10"
+                            //data-width="auto"
+                          //  data-length="10"
                             data-align="center"
                             data-height="fit"
                             data-cursor="pointer"
+                            data-direction="column"
+                            data-justify="center"
                             data-interactive=""
                             //  data-ink-color="main-deep"
                             // data-background="main"
@@ -137,7 +141,7 @@ const InputsAndForms: React.FC = () => {
                                                     data-over-color="neutral"
                         data-ink-color="neutral-light"
                           >
-                            <group>
+                            <group data-interact="" data-width="auto">
                               <IconMore size={20} />
                             </group>
                           </group>
@@ -218,7 +222,7 @@ const InputsAndForms: React.FC = () => {
             <group data-direction="column" data-gap="30">
               <Password
                 size="large"
-                icon={<Key size={20} />}
+                icon={<Key size={20} strokeWidth={1.5} />}
                 placeholder="Current Password"
                 dataLength="autofit"
                 name="password_1"
@@ -229,11 +233,11 @@ const InputsAndForms: React.FC = () => {
 
               <separator data-horizontal=""></separator>
 
-              <group data-gap="10" data-direction="column">
+              <group data-gap="15" data-direction="column">
                 <Input
                   type="password"
                   size="large"
-                  // icon="key"
+                 
                   placeholder="Create Password"
                   dataLength="autofit"
                   name="password_1"
@@ -321,6 +325,7 @@ const InputsAndForms: React.FC = () => {
               size="large"
               type="text"
               label="Name"
+              labelPosition="left"
               placeholder="Enter Your Full Name"
               dataLength="fit"
               name="name"
@@ -330,7 +335,8 @@ const InputsAndForms: React.FC = () => {
             <Input
               size="large"
               type="text"
-              label="E-Mail"
+              labelPosition="left"
+          //   label="E-Mail"
               dataLength="fit"
               placeholder="Enter Your Email Address"
               name="email"
@@ -340,10 +346,10 @@ const InputsAndForms: React.FC = () => {
             <Input
               size="large"
               type="textarea"
-              label="Message"
+             // label="Message"
               dataLength="fit"
               placeholder="Write Your Message"
-              data-min-height="120"
+              data-min-height="160"
               name="message"
             ></Input>
 

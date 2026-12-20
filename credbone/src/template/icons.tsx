@@ -229,16 +229,15 @@ const resetValues = () => {
                   <Ripple>
                     <label
                       data-align="center"
-                      className="field"
+                      data-name="field"
                       data-label="left"
                       data-multi-element=""
                       data-length="autofit"
                       data-space-horizontal="15"
        
                     >
-                      <div className="form_fields">
-                        <div
-                          className="field_cont"
+                      <group data-name="field-box">
+                        <group data-name="field-content" data-wrap="no"
                           data-height="50"
                           data-gap="5"
                         >
@@ -289,8 +288,8 @@ const resetValues = () => {
                               </group>
                             </Tooltip>
                           )}
-                        </div>
-                      </div>
+                        </group>
+                      </group>
                     </label>
                   </Ripple>
                 </group>

@@ -100,15 +100,15 @@ function SearchComponent({ showRandomTagsByDefault = true }: SearchComponentProp
           <Ripple>
             <label
               data-align="center"
-              className="field"
+              data-name="field"
               data-label="left"
               data-multi-element=""
               data-length="autofit"
               data-space-horizontal="10"
               data-space-right="5"
             >
-              <div className="form_fields">
-                <div className="field_cont" data-height="50" data-gap="10">
+              <group data-name="field-box">
+                <group data-name="field-content" data-wrap="no" data-height="50" data-gap="10">
                   <group data-length="30" data-align="center" data-justify="center">
                     <IconSearch size={20} stroke={1.5} />
                   </group>
@@ -150,8 +150,8 @@ function SearchComponent({ showRandomTagsByDefault = true }: SearchComponentProp
                       </group>
                     </Tooltip>
                   )}
-                </div>
-              </div>
+                </group>
+              </group>
             </label>
           </Ripple>
         </group>
