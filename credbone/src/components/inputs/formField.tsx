@@ -8,6 +8,7 @@ export interface FormFieldProps {
   dataLength?: string;
   translateLabel?: boolean;
   suffix?: ReactElement;
+  prefixContent?: ReactElement;
   icon?: any;
   labelPosition?: LabelPosition;
   borderLess?: boolean;
@@ -22,6 +23,7 @@ export const FormField: React.FC<
   label,
   translateLabel = true,
   suffix,
+  prefixContent,
   children,
   dataLength,
   labelPosition,
@@ -53,6 +55,7 @@ export const FormField: React.FC<
         )}
 
         <group data-name="field-content" data-wrap="no">
+          {prefixContent}
           {icon && (
             <>
               <group data-align="center" data-direction="column" data-length="input">{icon}</group>

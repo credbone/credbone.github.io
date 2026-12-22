@@ -12,7 +12,7 @@ export const navItems = [
   { to: "Components/CardsAndList",  label: "Cards & List",separator:"true",new:"true" },
   { to: "Components/CheckboxSwitchers",  label: "Checkbox & Switchers" },
   { to: "Components/Buttons",  label: "Buttons" },
-  { to: "Components/InputsAndForms",  label: "Input & Forms" },
+  { to: "Components/TextField",  label: "Text Field" },
   { to: "Components/RangeSlider",  label: "Range Slider"  },
 
   { to: "Components/TooltipAndPopover",  label: "Tooltip & Popover" },

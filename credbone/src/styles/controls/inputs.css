@@ -22,11 +22,16 @@
 
 [data-radius-bottom-right="input"]{border-bottom-right-radius: var(--input-radius);}
 [data-radius-top-right="input"]{border-top-right-radius: var(--input-radius);}
+[data-radius-bottom-left="input"]{border-bottom-left-radius: var(--input-radius);}
+[data-radius-top-left="input"]{border-top-left-radius: var(--input-radius);}
 
 
 [data-height="input"] {height:var(--input-size)}
 [data-margin="input"]{margin:0 var(--input-padding)}
 [data-length="input"]{width:var(--input-size)}
+[data-min-length="input"]{min-width:var(--input-size)}
+[data-space="input"]{padding:var(--input-padding)}
+[data-space-vertical="input"]{padding-top: var(--input-padding);padding-bottom: var(--input-padding);}
 [data-space-horizontal="input"]{padding-left: var(--input-padding);padding-right: var(--input-padding);}
 
 [data-name="field"] { display: flex; justify-content: flex-start; align-items: center; --gap: 10px; position: relative; flex-direction: column;  max-width: 100%;}

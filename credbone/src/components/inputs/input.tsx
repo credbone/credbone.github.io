@@ -11,6 +11,7 @@ import { CheckboxInner } from "./checkbox";
 import { FormField, FormFieldProps, LabelPosition } from "./formField";
 import { RadioInner } from "./radio";
 import Tooltip from "../tooltip";
+import Ripple from "../Ripple";
 import { Control, Controller } from "react-hook-form";
 import { EyeClosed, Eye } from "lucide-react";
 
@@ -107,6 +108,7 @@ const InputInner: React.FC<InputProps> = React.forwardRef<
       inputBox = false,
       placeholder = " ",
       suffix,
+      prefixContent,
       invalid,
       isTouched,
       isDirty,
@@ -203,6 +205,7 @@ const InputInner: React.FC<InputProps> = React.forwardRef<
         label={label}
         translateLabel={translateLabel}
         suffix={suffix}
+        prefixContent={prefixContent}
         icon={icon}
         dataLength={dataLength}
         labelPosition={labelPosition}
@@ -252,32 +255,40 @@ export const Password: React.FC<InputProps> = React.forwardRef<
       ref={ref}
       type={show ? "text" : "password"}
       suffix={
-        <>
-          <separator data-vertical="" data-height="input"></separator>
-          <Tooltip
-            motion="zoom"
-            content={show ? ("Hide Password") : ("Show Password")}
-          >
-            <group
-             data-interactive
-              data-height="input"
-              data-length="input"
-              data-align="center"
-              data-justify="center"
-              data-direction="column"
-              data-cursor="pointer"
-
-               data-radius-bottom-right="input" data-radius-top-right="input" 
-
-              onClick={() => {
-                setShow((sh) => !sh);
-                clearTimeout(blurTimeout);
-              }}
+        <group data-length="input" data-space="3" data-height="fit">
+          <group data-radius="10" data-shrink="no" data-contain="" data-height="fit">
+            <Tooltip
+              motion="zoom"
+              content={show ? "Hide Password" : "Show Password"}
             >
-              <group data-width="auto" data-interact="">{show ? <Eye size={20} strokeWidth={1.5}/> : <EyeClosed strokeWidth={1.5} size={20}/>}</group>
-            </group>
-          </Tooltip>
-        </>
+              <group data-height="fit">
+                <Ripple>
+                  <group
+                    data-align="center"
+                    data-height="fit"
+                    data-cursor="pointer"
+                    data-direction="column"
+                    data-justify="center"
+                    data-interactive=""
+                    data-over-color="neutral"
+                    data-ink-color="neutral-light"
+                    role="button"
+                    aria-label={show ? "Hide Password" : "Show Password"}
+                    aria-pressed={show}
+                    onClick={() => {
+                      setShow((sh) => !sh);
+                      clearTimeout(blurTimeout);
+                    }}
+                  >
+                    <group data-interact="" data-width="auto">
+                      <icon>{show ? <Eye size={20} /> : <EyeClosed size={20} />}</icon>
+                    </group>
+                  </group>
+                </Ripple>
+              </group>
+            </Tooltip>
+          </group>
+        </group>
       }
       {...props}
       onBlur={onBlur}

@@ -20,7 +20,7 @@ const TemplatePageHeader: React.FC<HeaderProps> = ({
       data-direction="column"
       data-gap="30"
       data-background="adaptive-gray"
-      
+      data-border=""
       data-radius="40"
       data-justify="end"
       data-space="30"
@@ -69,6 +69,7 @@ const TemplatePageHeader: React.FC<HeaderProps> = ({
           data-wrap="wrap"
           data-length="400"
        data-line="1.5"
+       data-opacity="50"
           {...descriptionProps}
         >
           {description}

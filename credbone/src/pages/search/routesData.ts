@@ -63,10 +63,10 @@ export const routesData: RouteData[] = [
     "tags": ["sidebar", "navigation", "menu", "tabs", "links", "navbar",]
   },
   {
-    "path": "../Components/InputsAndForms",
-    "title": "Inputs & Forms",
-    "description": "Input fields and forms for user interaction and data entry.",
-    "tags": ["inputs","component", "forms", "input fields", "data entry", "user input", "textarea", "password",]
+    "path": "../Components/TextField",
+    "title": "Text Field",
+    "description": "Text fields for user input and data entry, with icons, prefixes, suffixes and actions.",
+    "tags": ["text field", "inputs","component", "forms", "input fields", "data entry", "user input", "textarea", "password", "basics", "variants", "configurations",]
   },
   {
     "path": "../Components/RangeSlider",

@@ -150,7 +150,8 @@ useEffect(() => {
               <Route path="Navigation/*" element={<Landing />} />
              
 
-              <Route path="InputsAndForms" element={<InputsAndForms />} />
+              <Route path="TextField/*" element={<InputsAndForms />} />
+              <Route path="InputsAndForms/*" element={<Navigate replace to="/Components/TextField" />} />
               <Route path="RangeSlider" element={<RangeSlider />} />
 
               <Route path="TooltipAndPopover" element={<TooltipPopover />} />
