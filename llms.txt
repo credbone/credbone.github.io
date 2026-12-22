@@ -1,0 +1,70 @@
+# CredBone
+
+> CredBone is a personal site and UI design system by Ruben Sargsyan. It has three parts: Components, a showcase of the CredBone UI framework (an atomic, declarative, classless React component system); Tools, small creative web tools for making visuals; and About, the project and its author. The whole site is built with the framework it showcases.
+
+CredBone is a hybrid, atomic and declarative design system. It aims to bring flexibility, control and speed to projects of any size, from prototypes to enterprise apps. It is built with React 18 and TypeScript, runs as a client-side single-page app and is updated often.
+
+## Principles
+
+- CSS that does not grow: the stylesheet is a fixed set of shared, reusable tokens. Adding a feature, a page or a whole new UI adds no new CSS.
+- Components without definitions: most systems define each component as its own named block of styles. In CredBone, what other systems call a component is put together on the fly from shared tokens, right where it is used.
+- No footprint: since no component owns any styles, it can be dropped without leaving unused CSS behind, and changing one part never breaks another.
+- One source of truth: color, spacing, radius, type and motion come from the same tokens, so everything built with them stays consistent and follows the theme on its own.
+
+## Structure
+
+- [Home](https://credbone.com/): landing page and entry to the component system
+- [Components](https://credbone.com/Components/): framework showcase and documentation
+- [Tools](https://credbone.com/Tools/): creative web tools
+- [Search](https://credbone.com/Search/): search across all components and tools
+- [About](https://credbone.com/About/): project goals, features and design approach
+- [Settings](https://credbone.com/Settings/): theme color, light/dark mode, font size and other preferences
+
+## Components: Foundations
+
+- [Overview](https://credbone.com/Components/Overview/): every route and a summary of all components
+- [Typography](https://credbone.com/Components/Typography/): type scale, fonts and text tokens
+- [Icons](https://credbone.com/Components/Icons/): icon components for interface graphics
+- [Color System](https://credbone.com/Components/Colors/): palettes, theme building, light/dark shades and token export
+- [Divider & Space](https://credbone.com/Components/DividerAndSpace/): separators and spacing for structured layouts
+- [Motion & Animation](https://credbone.com/Components/Motion/): animations and transitions for interactions
+
+## Components: Controls
+
+- [Cards & List](https://credbone.com/Components/CardsAndList/): cards and lists for grouping and showing data
+- [Checkbox & Switchers](https://credbone.com/Components/CheckboxSwitchers/): checkboxes, radios, switches and toggles
+- [Buttons](https://credbone.com/Components/Buttons/): buttons for actions and controls
+- [Text Field](https://credbone.com/Components/TextField/): text inputs with icons, prefixes, suffixes and actions
+- [Range Slider](https://credbone.com/Components/RangeSlider/): sliders for adjusting values, with ticks
+- [Tooltip & Popover](https://credbone.com/Components/TooltipAndPopover/): tooltips, popovers and bottom sheets
+- [Snackbar](https://credbone.com/Components/Snackbar/): notifications for feedback and system messages
+- [Modal](https://credbone.com/Components/Modal/): dialogs and overlay windows
+
+## Components: Layout and Navigation
+
+- [Navigation & Tabs](https://credbone.com/Components/Navigation/): menus, tabs and navigation patterns
+- [Sidebar](https://credbone.com/Components/Navigation/SideBar/): example of sidebar navigation
+- [Layout & Switches](https://credbone.com/Components/Layout/): grid layouts and structural components
+- [3D Carousel](https://credbone.com/Components/Carousel/): looping 3D carousel in a row or around a cylinder, with live layout tuning
+- [Tilted Card](https://credbone.com/Components/TiltedCard/): a card that floats and tilts toward the pointer in 3D
+
+## Components: Effects and Demos
+
+- [Miscellaneous](https://credbone.com/Components/Miscellaneous/): liquid glass, ripple and morphing text effects
+- [Marquee](https://credbone.com/Components/Marquee/): scrolling marquee with speed control, pause on hover, drag and flick, in LTR and RTL
+- [Count](https://credbone.com/Components/Count/): animated number transitions
+- [Dashboard](https://credbone.com/Components/Dashboard/): dashboard widgets for hardware monitoring
+- [Quick Demos](https://credbone.com/Components/QuickDemos/): small interactive apps built with the framework, such as a calculator, converter, weather, paint and stopwatch
+
+## Tools
+
+- [Avatar Maker](https://credbone.com/Tools/AvatarMaker/): customize and export simple SVG avatars
+- [Icon Maker](https://credbone.com/Tools/DotIconMaker/): create 16x16 dotted icons and export raw data or optimized SVGs
+- [Blob Generator](https://credbone.com/Tools/BlobGenerator/): generate organic SVG blob shapes
+- [Pattern Maker](https://credbone.com/Tools/PatternMaker/): create seamless, repeatable SVG backgrounds
+- [Color Mixer](https://credbone.com/Tools/ColorMixer/): blend colors in OKLCH, LAB and RGB, and export swatches, tokens and CSS
+- [Path Builder](https://credbone.com/Tools/PathBuilder/): build and edit SVG paths visually from lines, curves and arcs
+
+## Optional
+
+- [Sitemap](https://credbone.com/sitemap.xml): machine-readable list of public pages
