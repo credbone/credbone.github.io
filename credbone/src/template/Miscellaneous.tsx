@@ -100,7 +100,7 @@ const Miscellaneous: React.FC = () => {
         data-direction="column"
         data-gap="30"
       >
-        <group id="glass" data-radius="50" data-contain="">
+        <group id="glass" data-radius="45" data-contain="" data-width="auto">
           <group data-direction="column" data-justify="end">
             <picture
               data-contain=""
@@ -111,7 +111,7 @@ const Miscellaneous: React.FC = () => {
               <img src={sampleImage_4} alt="" />
             </picture>
 
-            <group data-space="15">
+            <group data-space="10">
               <group
                 data-length="autofit-600"
                 data-background="context"
@@ -129,7 +129,7 @@ const Miscellaneous: React.FC = () => {
                   Liquid{"\n"}Glass
                 </text>
                 <separator data-vertical="adaptive" data-height=""></separator>
-                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                <text data-wrap="wrap" data-line="1.5" data-length="400">
                   Liquid glass surface that bends, splits and frosts whatever
                   sits behind it, lit by a movable <b>light</b> source.
                 </text>
@@ -143,7 +143,7 @@ const Miscellaneous: React.FC = () => {
 
         <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
 
-        <group id="morph-text" data-radius="50" data-contain="">
+        <group id="morph-text" data-radius="45" data-contain="" data-width="auto">
           <group data-direction="column" data-justify="end">
             <picture
               data-contain=""
@@ -154,7 +154,7 @@ const Miscellaneous: React.FC = () => {
               <img src={sampleImage_5} alt="" />
             </picture>
 
-            <group data-space="15">
+            <group data-space="10">
               <group
                 data-length="autofit-600"
                 data-background="context"
@@ -172,7 +172,7 @@ const Miscellaneous: React.FC = () => {
                   Morph{"\n"}Text
                 </text>
                 <separator data-vertical="adaptive" data-height=""></separator>
-                <text data-wrap="wrap" data-line="1.5" data-length="280">
+                <text data-wrap="wrap" data-line="1.5" data-length="400">
                   Melts one text into the next with a gooey blur and threshold
                   effect, whenever the text changes.
                 </text>
@@ -186,7 +186,7 @@ const Miscellaneous: React.FC = () => {
 
         <separator data-horizontal="dotted" data-opacity="20" data-interval="30"></separator>
 
-        <group id="ripple" data-radius="50" data-contain="">
+        <group id="ripple" data-radius="45" data-contain="" data-width="auto">
           <group  data-contain="">
             <group data-direction="column" data-justify="end">
               <picture
@@ -198,7 +198,7 @@ const Miscellaneous: React.FC = () => {
                 <img src={sampleImage_3} alt="" />
               </picture>
 
-            <group data-space="15">
+            <group data-space="10">
               <group
                 data-length="autofit-600"
                 data-background="context"
@@ -216,7 +216,7 @@ const Miscellaneous: React.FC = () => {
                   Ripple
                 </text>
                 <separator data-vertical="adaptive" data-height=""></separator>
-                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                <text data-wrap="wrap" data-line="1.5" data-length="400">
                   Ripple is a visual feedback effect for touch interactions,
                   giving users a clear indication that an element has been
                   touched.

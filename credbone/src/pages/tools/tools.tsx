@@ -18,10 +18,11 @@ function Tools() {
         data-wrap="no"
         data-direction="column"
         data-max-length="1200"
+        data-align="start"
       >
-        <group data-direction="column">
+        <group data-direction="column" data-width="auto">
           <picture
-            data-radius="50"
+            data-radius="45"
             data-brightness="adaptive"
             data-position="absolute"
             data-background="grey-light"
@@ -29,7 +30,7 @@ function Tools() {
             <img src={section_image} alt="" />
           </picture>
 
-          <group data-direction="column" data-space="15" data-align="start">
+          <group data-direction="column" data-space="10" data-align="start">
             <group
               data-space="40"
               data-position="bottom"

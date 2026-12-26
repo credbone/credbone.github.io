@@ -197,6 +197,34 @@ const SnackbarPropsDemo: React.FC = () => {
   return (
     // Adds no element, so it can hold both the preview and the controls
     <SnackbarProvider>
+      <group data-height="30"></group>
+
+      {/* Same look as the Tooltip demo tabs. Only one for now, so it isn't interactive */}
+      <group data-direction="column" data-align="start">
+        <group
+          data-wrap="no"
+          data-align="end"
+          data-space-horizontal="20"
+          
+        >
+          <group
+            data-contain=""
+            data-align="center"
+            data-space-vertical="15"
+            data-space-horizontal="40"
+            data-width="auto"
+            data-background="text"
+            data-color="main-background"
+            data-index="2"
+            data-clip="tab-top"
+            data-clip-size="12"
+          >
+            <text data-ellipsis="">Preview</text>
+          </group>
+        </group>
+        <group data-height="1" data-index="3" data-background="text"></group>
+      </group>
+
       <group
      //   data-background="context"
           // data-elevation="2"
@@ -207,6 +235,7 @@ const SnackbarPropsDemo: React.FC = () => {
         data-align="end"
         data-index="2"
       >
+
         {/* Behind the snackbars */}
         <group
           data-align="center"

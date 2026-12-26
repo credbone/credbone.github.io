@@ -10,8 +10,8 @@ const Landing: React.FC = () => {
   const tabAttrs = (path: string) => {
     const isActive = pathname.endsWith(`/${path}`);
     return {
-      "data-background": isActive ? "main" : undefined,
-      "data-color": isActive ? "main-text" : undefined,
+      "data-background": isActive ? "text" : undefined,
+      "data-color": isActive ? "main-background" : undefined,
       "data-index": isActive ? "2" : undefined,
     };
   };
@@ -56,6 +56,7 @@ const Landing: React.FC = () => {
                 data-clip="tab-top"
                 {...tabAttrs("BarsAndTiles")}
                 data-interactive=""
+                data-over-color="neutral"
                 data-space-vertical="15"
                 data-space-horizontal="30"
                 to="./BarsAndTiles"
@@ -73,6 +74,7 @@ const Landing: React.FC = () => {
                 data-clip="tab-top"
                 {...tabAttrs("SideBar")}
                 data-interactive=""
+                data-over-color="neutral"
                 data-space-vertical="15"
                 data-margin-left="-tab"
                 data-space-horizontal="30"
@@ -86,7 +88,7 @@ const Landing: React.FC = () => {
               </NavLink>
             </group>
 
-            <group data-background="main" data-height="2"></group>
+            <group data-background="text" data-height="1"></group>
           </group>
         )}
       </StuckReporter>

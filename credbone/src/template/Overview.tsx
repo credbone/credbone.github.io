@@ -17,7 +17,7 @@ const Overview: React.FC = () => {
 
       <group data-gap="30">
         {groupedLinksArray.map((group, index) => (
-          <group key={index} data-direction="column" data-gap="30">
+          <group key={index} data-direction="column" data-gap="30" data-align="start" >
             {/* {index !== 0 && (
               <group
                 data-wrap="no"
@@ -36,8 +36,12 @@ const Overview: React.FC = () => {
             <group
               data-direction="column"
               data-align="start"
-              data-radius="50"
+              data-radius="45"
               data-contain=""
+              data-width="auto"
+              
+
+              
             >
               <picture
                 data-brightness="adaptive"
@@ -48,10 +52,11 @@ const Overview: React.FC = () => {
               </picture>
 
               <group
-                data-space="15"
+                data-space="10"
                 data-gap="10"
                 data-direction="column"
                 data-align="start"
+                                
               >
                 {/* <group
                       data-space="20"
@@ -75,7 +80,7 @@ const Overview: React.FC = () => {
                   data-space="40"
                   //    data-width="auto"
                   data-radius="35"
-                  data-length="autofit-600"
+
                   // data-background="context"
                   data-backdrop="20-adaptive"
                   data-gap="30"
@@ -97,7 +102,7 @@ const Overview: React.FC = () => {
                   ></separator>
                   <text
                     data-wrap="wrap"
-                    data-max-length="200"
+                    data-max-length="300"
                     data-line="1.5"
                     //  data-weight="600"
                   >

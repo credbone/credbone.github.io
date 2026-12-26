@@ -26,8 +26,9 @@ const MarqueePage: React.FC = () => {
           id="marquee"
           data-height="auto"
           data-max-height="fit"
-          data-radius="50"
+          data-radius="45"
           data-contain=""
+          data-width="auto"
         >
           <group data-direction="column" data-justify="end">
             <picture
@@ -40,7 +41,7 @@ const MarqueePage: React.FC = () => {
               <img src={sampleImage} alt="" />
             </picture>
 
-            <group data-space="15">
+            <group data-space="10">
               <group
                 data-length="autofit-600"
                 data-background="context"

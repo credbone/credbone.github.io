@@ -203,10 +203,10 @@ const TooltipPopover: React.FC = () => {
         descriptionProps={{ "data-length": "600" }}
       />
 
-      <group>
+      <group data-width="auto">
         <picture
           data-object-position="left"
-          data-radius="50"
+          data-radius="45"
           data-contain=""
           data-brightness="adaptive"
           data-background="grey-light"
@@ -216,13 +216,13 @@ const TooltipPopover: React.FC = () => {
         </picture>
 
         <group
-          data-space="15"
+          data-space="10"
           data-direction="column"
           data-align="start"
           data-gap="15"
         >
           <group
-            data-length="autofit-600"
+          //  data-length="autofit-600"
             data-direction="column"
             data-radius="35"
             data-background="main-background"

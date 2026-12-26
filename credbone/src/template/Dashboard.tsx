@@ -615,9 +615,9 @@ const Dashboard: React.FC = () => {
         </group>
       )}
 
-      <group>
+      <group data-width="auto">
         <picture
-          data-radius="50"
+          data-radius="45"
           data-contain=""
           data-brightness="adaptive"
           data-background="grey-light"
@@ -627,7 +627,7 @@ const Dashboard: React.FC = () => {
           <img src={sampleImage} alt="" />
         </picture>
 
-        <group data-space="15">
+        <group data-space="10">
           <group
             data-length="autofit-600"
             data-background="context"

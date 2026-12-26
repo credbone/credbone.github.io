@@ -29,9 +29,9 @@ const RangeSlider: React.FC = () => {
         descriptionProps={{ "data-length": "500" }}
       />
 
-      <group>
+      <group data-width="auto">
         <picture
-          data-radius="50"
+          data-radius="45"
           data-contain=""
           data-brightness="adaptive"
           data-background="grey-light"
@@ -45,7 +45,7 @@ const RangeSlider: React.FC = () => {
           />
         </picture>
 
-        <group data-space="15">
+        <group data-space="10">
           <group
             data-length="autofit-600"
             data-direction="column"

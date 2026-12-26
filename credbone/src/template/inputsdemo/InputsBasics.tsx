@@ -5,7 +5,7 @@ import { IconSearch } from "../../components/icon/credIcons";
 import Ripple from "../../components/Ripple";
 
 import { ArrowRight, Key } from "lucide-react";
-import sectionImage from "../../styles/images/samples/wide_res_66.webp";
+import sectionImage from "../../styles/images/samples/wide_res_68.webp";
 
 const MESSAGE_MAX_LENGTH = 150;
 
@@ -14,9 +14,9 @@ const InputsBasics: React.FC = () => {
 
   return (
     <group data-gap="30" data-align="start">
-      <group>
+      <group data-width="auto">
         <picture
-          data-radius="50"
+          data-radius="45"
           data-contain=""
           data-brightness="adaptive"
           data-background="grey-light"
@@ -26,9 +26,9 @@ const InputsBasics: React.FC = () => {
           <img src={sectionImage} alt="" />
         </picture>
 
-        <group data-space="15">
+        <group data-space="10" >
           <group
-            data-length="autofit-600"
+           // data-length="autofit-600"
             data-radius="35"
             data-contain=""
             data-space="20"
@@ -39,13 +39,13 @@ const InputsBasics: React.FC = () => {
               data-direction="column"
               data-gap="10"
               data-space="15"
-              data-length="360"
+              data-length="280"
               data-max-length="fit"
             >
               <Input
                 name="demo"
                // borderLess={true}
-                icon={<IconSearch size={20} />}
+                icon={<IconSearch size={20}  stroke={1.5}/>}
                 size="large"
                 type="text"
                 placeholder="Placeholder"
@@ -67,7 +67,7 @@ const InputsBasics: React.FC = () => {
                           tabIndex={0}
                         >
                           <icon>
-                            <ArrowRight size={20} />
+                            <ArrowRight size={20} strokeWidth={1.5}/>
                           </icon>
                         </group>
                       </Ripple>
@@ -109,24 +109,24 @@ const InputsBasics: React.FC = () => {
         </text>
       </group>
 
-      <group data-column-gap="15" data-type="grid" data-grid-template="300" data-gap="30" data-align="start">
+      <group data-column-gap="15" data-type="grid" data-grid-template="280" data-gap="30" data-align="start">
         <group
-          data-radius="40"
-          data-contain=""
-          data-background="context"
-          data-elevation="2"
+         
+       //   data-contain=""
+         
+        
           data-shrink="no"
-          data-border=""
-          data-index="2"
+    data-gap="30"
         >
           <group
+           data-radius="40"
             //   data-radius="15"
             // data-space="30"
             data-direction="column"
             data-align="start"
             data-gap="10"
             //  data-color="main-text"
-            data-background="main-background"
+            data-background="adaptive-gray"
             data-space="40"
           >
             {/* <icon data-icon-size="x-large" data-icon-weight="700" data-cast-shadow="1">key</icon> */}
@@ -139,9 +139,11 @@ const InputsBasics: React.FC = () => {
             </text>
           </group>
 
-          <separator data-horizontal="" data-opacity="5"></separator>
+         
 
-          <form data-type="group" data-space="30" data-gap="30">
+          <form data-type="group"        data-border=""
+            data-elevation="2"
+          data-index="2" data-radius="40" data-space="30" data-gap="30">
             <group data-hidden="">
               <Input
                 type="text"
@@ -229,6 +231,7 @@ const InputsBasics: React.FC = () => {
                   data-cursor="pointer"
                   role="button"
                   tabIndex={0}
+                  data-weight="700"
                 >
                   <text>Update</text>
                 </group>
@@ -240,8 +243,8 @@ const InputsBasics: React.FC = () => {
         <group
           data-contain=""
           data-radius="40"
-       //   data-background="context"
-          data-border=""
+          data-background="adaptive-gray"
+        //  data-border=""
 
         >
 
@@ -316,6 +319,7 @@ const InputsBasics: React.FC = () => {
                 data-cursor="pointer"
                 role="button"
                 tabIndex={0}
+                data-weight="700"
               >
                 <text>Submit Feedback</text>
               </group>

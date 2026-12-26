@@ -107,10 +107,10 @@ const CheckboxAndSwitchers: React.FC = () => {
 
 
         <group data-gap="30">
-          <group>
+          <group data-width="auto">
             <picture
             data-object-position="right"
-              data-radius="50"
+              data-radius="45"
               data-contain=""
               data-brightness="adaptive"
               data-background="grey-light"
@@ -120,7 +120,7 @@ const CheckboxAndSwitchers: React.FC = () => {
               <img src={sectionImage} alt="" />
             </picture>
 
-            <group data-space="15">
+            <group data-space="10">
               <group
                 data-radius="35"
                 data-background="main"

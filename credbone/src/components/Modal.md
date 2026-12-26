@@ -93,15 +93,15 @@ The maximized state is local to each `Modal` and starts from `fullscreen`.
 
 `template/Modal.tsx` (page version 1.1.0).
 
-- **Hero "Open Configs" button:** opens the Configs modal (`id: "modal-config"`, `customAttributes: { "data-background": "main-background" }`, default entrance animation). Its content markup is written inline in `openConfigModal`, not built by `renderSampleContent`, so its design can be edited in place.
-- **`ConfigModalOptions`:** the live options inside the Configs modal. It holds its own state (see known issue 2) and calls `updateModal` on every change. Its initial state matches the modal's defaults, so the controls and the modal agree on open.
+- **Hero "Open Configs" button:** opens the Configs modal (`id: "modal-config"`, `customAttributes` with `data-background="main-background"` and the `zoom-in-9` entrance animation from `animationConfig`). Its content markup is written inline in `openConfigModal`, not built by `renderSampleContent`, so its design can be edited in place.
+- **`ConfigModalOptions`:** the live options inside the Configs modal. It holds its own state (see known issue 2) and calls `updateModal` on every change. Its initial state matches the modal's defaults, so the controls and the modal agree on open. The controls sit in a `data-grid-template="300"` grid as two column groups, which stack when narrow.
 
   | Control | Component | Option it sets | Notes |
   |---|---|---|---|
   | Header | `ConfigToggle` | `hasHeader` | Turning it off also sends `fullscreenbutton: false` (leaving fullscreen); turning it back on restores the Fullscreen setting |
   | Draggable | `ConfigToggle` | `draggable` | Disabled while the header is off |
   | Fullscreen | `ConfigToggle` | `fullscreenbutton` | Disabled while the header is off |
-  | Toolbar | `ConfigToggle` | `hasToolbar` | Below a dotted separator, with the options that don't need the header |
+  | Toolbar | `ConfigToggle` | `hasToolbar` | Starts the second column, with the options that don't need the header |
   | Dim | `ConfigToggle` | `dimAttributes` | Off sends `{ "data-background": "none" }` |
   | Backdrop close | `ConfigSelect` | `dimClose` | Auto (unset) / On (`true`) / Off (`false`); each option has a hint |
 

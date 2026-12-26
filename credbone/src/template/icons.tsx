@@ -400,9 +400,9 @@ const resetValues = () => {
             </group>
 
             <group data-name="icon-group" data-gap="50">
-              <group>
+              <group data-width="auto">
                 <picture
-                  data-radius="50"
+                  data-radius="45"
                   data-contain=""
                   data-brightness="adaptive"
                   data-background="grey-light"
@@ -415,7 +415,7 @@ const resetValues = () => {
 
 
 
-                <group data-space="15">
+                <group data-space="10">
                   <group
                     data-background="main-background"
                     data-space="40"

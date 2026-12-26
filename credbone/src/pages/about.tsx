@@ -137,9 +137,9 @@ function About() {
           </group>
         </group>
 
-        <group data-direction="column">
+        <group data-direction="column" data-width="auto">
           <picture
-            data-radius="50"
+            data-radius="45"
             data-brightness="adaptive"
             data-position="absolute"
             data-background="grey-light"
@@ -147,7 +147,7 @@ function About() {
             <img src={sampleImage_4} alt="" />
           </picture>
 
-          <group data-direction="column" data-space="15" data-align="start">
+          <group data-direction="column" data-space="10" data-align="start">
             <group
               data-space="40"
               data-position="bottom"

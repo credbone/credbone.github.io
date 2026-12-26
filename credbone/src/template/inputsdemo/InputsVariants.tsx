@@ -454,7 +454,7 @@ const InputsVariants: React.FC = () => {
           data-border=""
           data-space="40"
           data-gap="30"
-          data-min-height="240"
+      //    data-min-height="240"
        //  data-background="fg"
         >
           <group data-direction="column" data-gap="10" data-wrap="no">

@@ -36,9 +36,9 @@ const Snackbar: React.FC = () => {
 
 <group data-height="30"></group>
 
-      <group>
+      <group data-width="auto">
         <picture
-          data-radius="50"
+          data-radius="45"
           data-contain=""
           data-brightness="adaptive"
           data-background="grey-light"
@@ -47,25 +47,34 @@ const Snackbar: React.FC = () => {
           <img src={sectionImage} alt="" />
         </picture>
 
-        <group data-space="15" data-direction="column" data-align="start" data-gap="15">
+        <group data-space="10" data-direction="column" data-align="start" data-gap="15">
           <group
             data-length="autofit-600"
-            data-direction="column"
-            data-radius="35"
             data-background="main-background"
             data-contain=""
-            data-align="start"
-            data-space="15"
-            data-gap="20"
+            data-direction="column"
+            data-space="40"
+            data-gap="10"
+            data-radius="35"
             data-backdrop="20-adaptive"
           >
+            <group data-width="auto" data-gap="30">
+              <group data-gap="30" data-direction="column-1200">
+                <text data-wrap="wrap" data-line="1.5" data-length="200">
+                  Set what the snackbar says, how long it stays and where it
+                  shows.
+                </text>
 
+                <separator
+                  data-vertical="adaptive-1200"
+                  data-height=""
+                ></separator>
 
-            <group data-space="15">
-        <text data-wrap="wrap" data-line="1.5" data-max-length="400">
-          Set what the snackbar says, how long it stays and where it shows. The
-          code follows the controls below, and Preview lets you try the result.
-        </text>
+                <text data-wrap="wrap" data-line="1.5" data-length="300">
+                  The code follows the controls below, and Preview lets you try
+                  the result.
+                </text>
+              </group>
             </group>
 
 

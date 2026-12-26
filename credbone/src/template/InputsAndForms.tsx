@@ -11,8 +11,8 @@ const InputsAndForms: React.FC = () => {
   const tabAttrs = (path: string) => {
     const isActive = pathname.endsWith(`/${path}`);
     return {
-      "data-background": isActive ? "main" : undefined,
-      "data-color": isActive ? "main-text" : undefined,
+      "data-background": isActive ? "text" : undefined,
+      "data-color": isActive ? "main-background" : undefined,
       "data-index": isActive ? "2" : undefined,
     };
   };
@@ -62,6 +62,7 @@ const InputsAndForms: React.FC = () => {
                 to="./Basics"
                 data-align="center"
                 data-direction="column"
+                data-over-color="neutral"
               >
                 <text data-weight="600" data-ellipsis="">
                   Basics
@@ -80,6 +81,7 @@ const InputsAndForms: React.FC = () => {
                 to="./Variants"
                 data-align="center"
                 data-direction="column"
+                data-over-color="neutral"
               >
                 <text data-weight="600" data-ellipsis="">
                   Variants
@@ -87,7 +89,7 @@ const InputsAndForms: React.FC = () => {
               </NavLink>
             </group>
 
-            <group data-background="main" data-height="2"></group>
+            <group data-background="text" data-height="1"></group>
           </group>
         )}
       </StuckReporter>
